@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# Licensing control: vendor OS / VM images must NEVER be committed
+# ---------------------------------------------------------------
+*.qcow2
+*.vmdk
+*.vhd
+*.vhdx
+*.iso
+*.ova
+*.ovf
+*.img
+*.bin
+*.image
+*.tar
+*.tar.gz
+*.zip
+*.wsl
+
+# ---------------------------------------------------------------
+# Secrets: lab credentials, keys, vault passwords
+# ---------------------------------------------------------------
+.env
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.vault_pass*
+**/secrets/
+
+# ---------------------------------------------------------------
+# Runtime / tool artefacts
+# ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+clab-*/
+*.gns3.backup
+*.log
+.vscode/settings.json
+Thumbs.db
+desktop.ini

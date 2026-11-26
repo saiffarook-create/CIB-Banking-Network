@@ -1,0 +1,23 @@
+# Line-ending policy: Linux-side files must stay LF or they break inside WSL/containers.
+*.sh        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.py        text eol=lf
+*.j2        text eol=lf
+*.cfg       text eol=lf
+*.conf      text eol=lf
+*.clab.yml  text eol=lf
+*.proposed  text eol=lf
+# Windows-side scripts
+*.ps1       text eol=crlf
+# Documentation
+*.md        text
+*.txt       text
+*.csv       text
+*.drawio    text
+# Binary evidence
+*.pcap      binary
+*.pcapng    binary
+*.png       binary
+*.jpg       binary
+*.pkt       binary

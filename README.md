@@ -1,0 +1,71 @@
+# CIB-Banking-Network
+
+An enterprise banking network reference architecture, inspired by Commercial International Bank (CIB), Egypt, and engineered, emulated, tested and documented at CCIE level.
+
+> **Disclaimer.** This is an academic and engineering reference architecture. It is **not** a reconstruction of CIB's production network. Equipment, addressing, sites, providers, routing protocols and security policies are fictional engineering choices, unless a document explicitly cites a public CIB source. Every document separates **verified public information**, **engineering assumptions** and **proposed design decisions**.
+
+## Status
+
+| Phase | Title | Status |
+|---|---|---|
+| 0 | Workstation inspection and resource assessment | **Submitted for owner review** (approved with conditions by the examiner) |
+| 1 | Free software preparation and installation | Blocked: waiting on DEC-001, DEC-004, C: free space and backups |
+| 2 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
+
+Start with these documents:
+
+- [Phase 0 assessment](00_Project_Governance/PHASE-00_Workstation_Assessment.md)
+- [Phase 0 review](00_Project_Governance/PHASE-00_Examiner_Review.md)
+- [Decision log](00_Project_Governance/Decision_Log.md)
+
+## Lab platform (proposed in DEC-001, pending approval)
+
+| Layer | Component |
+|---|---|
+| Host | Dell Latitude 7430 · i7-1265U (2P + 8E) · 32 GB · 1 TB NVMe · Windows 11 Pro 26H2, with VBS and Memory Integrity **on** |
+| Hypervisor | Windows hypervisor only: Hyper-V VMs and WSL2 |
+| Primary engine | Containerlab 0.83 in WSL2, running FRRouting 10.7 and Linux nodes |
+| Appliance / GUI engine | GNS3 2.2.61 with the GNS3 VM on Hyper-V (nested KVM) |
+| Cisco IOS syntax | Cisco Packet Tracer 9.0 (simulator) |
+| Tooling | Wireshark 4.6 + Npcap, draw.io 32.7, VS Code, Git, Python 3.14, Ansible 15 (in WSL) |
+
+Every tool is free within its licence. No vendor OS image is stored in this repository; `.gitignore` enforces this.
+
+## Repository structure
+
+| Folder | Content |
+|---|---|
+| `00_Project_Governance/` | Phase reports, examiner reviews, decision log, progress report, change history |
+| `01_Research/` | Source register and research notes |
+| `02_Business_Requirements/` | Business and technical requirements (Phase 3) |
+| `03_High_Level_Design/` / `04_Low_Level_Design/` | HLD and LLD |
+| `05_IP_Addressing/` / `06_VLAN_and_VRF/` | Addressing plan, VLAN/VRF allocation, validators |
+| `07_Physical_Topology/` / `08_Logical_Topology/` | draw.io diagrams |
+| `09_Device_Configurations/` | One file per device, with a platform and version header |
+| `10_GNS3_Labs/` · `11_Packet_Tracer/` · `12_CML_Labs/` · `13_Containerlab/` | Lab sources per engine |
+| `14_Automation/` | Python, Ansible and host scripts |
+| `15_Testing/` · `16_Wireshark_Captures/` · `17_Troubleshooting/` | Test matrix, captures, runbooks |
+| `18_Screenshots_and_Evidence/` | Execution evidence per phase |
+| `19_Final_Documentation/` · `20_Final_Presentation/` | Final deliverables |
+
+## Conventions
+
+- **Evidence tags:**
+  - **[V]** verified on the host
+  - **[P]** published by the vendor
+  - **[I]** inferred
+  - **[E]** estimate
+  - **[U]** unverified
+- **Device configurations** (from Phase 7) start with a header block containing: device name, role, platform/image, OS version, lab, and **Validation Level**. The Validation Level is one of:
+  - `EMULATED`: run on a real NOS image
+  - `SIMULATED`: run in Packet Tracer
+  - `DOCUMENTED`: reference syntax only, not executed
+- **No test is reported as passed without saved evidence** in `18_Screenshots_and_Evidence/`.
+
+## Re-running the host inventory
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\14_Automation\host\Get-LabHostInventory.ps1 -OutFile .\18_Screenshots_and_Evidence\Phase01\host_inventory_pre.txt
+```
+
+The script is read-only and needs no administrator rights.

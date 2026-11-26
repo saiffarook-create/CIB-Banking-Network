@@ -1,0 +1,23 @@
+# -----------------------------------------------------------------------------
+# PROPOSED %USERPROFILE%\.wslconfig  -  NOT APPLIED (awaiting owner approval, plan step F.4)
+# Project : CIB-Banking-Network     Version: 1.0 (2026-11-27)
+# Target  : WSL 3.0.5 on Windows 11 Pro 26H2, i7-1265U, 32 GB RAM
+# Reference: https://learn.microsoft.com/en-us/windows/wsl/wsl-config
+#
+# Applies to ALL WSL2 distros (they share one utility VM). Takes effect after
+# `wsl --shutdown`. Path values must use escaped backslashes.
+# -----------------------------------------------------------------------------
+[wsl2]
+# Ceiling, not a reservation: WSL only takes what it uses (default would be 50% = ~15.7 GB).
+memory=14GB
+# Leave 2 of 12 threads for the Windows desktop (default would be all 12).
+processors=10
+# Default swap is 25% of RAM (8 GB) in %TEMP% on C:, which has no room. Keep the size, move the file.
+swap=8GB
+swapFile=E:\\WSL\\swap.vhdx
+# Default on Windows 11 is already true; stated explicitly because QEMU/KVM nodes depend on it.
+nestedVirtualization=true
+
+# Intentionally NOT set:
+#   networkingMode   - NAT (default) kept; mirrored mode is a Phase 2 decision.
+#   [experimental] sparseVhd - not enabled; WSL has warned of data-corruption risk with sparse VHDs.

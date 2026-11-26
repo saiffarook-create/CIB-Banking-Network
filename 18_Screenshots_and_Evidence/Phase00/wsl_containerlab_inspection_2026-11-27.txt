@@ -1,0 +1,73 @@
+CIB-Banking-Network :: Phase 0 evidence
+WSL2 distribution "Containerlab" - read-only inspection
+Captured : 2026-11-27 (Africa/Cairo, UTC+02:00)
+Method   : wsl.exe -d Containerlab -- sh <scratch>/wsl_inspect.sh  and  <scratch>/wsl_kvm_check.sh
+           (the two scripts were later merged into 14_Automation/host/wsl_lab_inspect.sh)
+Editing  : transcribed from the command output. ANSI colour codes and the containerlab ASCII
+           banner were removed, and the per-container table of the unrelated "mora" lab was
+           shortened to the first rows. No values were changed.
+
+---------------------------------------------------------------------------
+State before inspection : wsl -l -v  ->  "* Containerlab  Stopped  2"
+---------------------------------------------------------------------------
+
+kernel: 6.18.58.1-microsoft-standard-WSL2
+os: Debian GNU/Linux 12 (bookworm)
+vCPUs visible: 12
+               total        used        free      shared  buff/cache   available
+Mem:           15710         975       14062           5         873       14735
+
+--- KVM (nested virtualization) ---
+ls: cannot access '/dev/kvm': No such file or directory
+vmx flags in /proc/cpuinfo: 24
+CONFIG_KVM=m
+CONFIG_KVM_INTEL=m
+module files: kvm-amd.ko kvm-intel.ko kvm.ko
+loaded kvm modules: none loaded
+
+--- tools ---
+Docker version 27.5.1, build 9f9e405
+containerlab version: 0.83.0   commit: fb20edd45
+docker service: active
+
+--- disk ---
+/dev/sdd       1007G  2.8G  953G   1% /
+
+--- container images ---
+mora/node:1.0 367MB
+mora/router:1.0 377MB
+prom/prometheus:v3.5.0 313MB
+grafana/grafana:11.2.0 478MB
+
+--- existing labs (containerlab inspect --all), first rows ---
+Topology                      Lab   Name                 Kind/Image              State    IPv4
+/root/mora-lab/mora.clab.yml  mora  clab-mora-br-1       linux mora/router:1.0   running  172.20.20.71
+                                    clab-mora-br-2       linux mora/router:1.0   running  172.20.20.72
+                                    clab-mora-br1-pos    linux mora/node:1.0     running  172.20.20.73
+                                    clab-mora-br2-staff  linux mora/node:1.0     running  172.20.20.74
+                                    clab-mora-dmz-sw     linux mora/router:1.0   running  172.20.20.23
+                                    clab-mora-edge-1     linux mora/router:1.0   running  172.20.20.21
+                                    ... (27 running containers in total)
+
+---------------------------------------------------------------------------
+Side effect and restoration
+---------------------------------------------------------------------------
+Running the inspection booted the distro; Docker then auto-started the 27 containers
+of the existing "mora" lab. The distro was returned to its original state with:
+
+  wsl.exe --terminate Containerlab
+  wsl.exe -l -v   ->  "* Containerlab  Stopped  2"
+
+No files, packages, kernel modules or container definitions were changed.
+
+---------------------------------------------------------------------------
+Interpretation
+---------------------------------------------------------------------------
+1. The CPU exposes VT-x (vmx) to the WSL2 guest on all 12 vCPUs, so nested
+   virtualization is being passed through by the Windows hypervisor.
+2. KVM is compiled as loadable modules but is not loaded, so /dev/kvm is absent.
+   Phase 2 test V-03 will load kvm_intel (non-persistent, approval required) and
+   confirm whether /dev/kvm appears.
+3. The default WSL memory ceiling is in effect (15.7 GB = 50 % of RAM); no .wslconfig exists.
+4. The "mora" lab already uses containerlab's default management subnet
+   172.20.20.0/24. CIB labs must use a different management subnet (Phase 6).
