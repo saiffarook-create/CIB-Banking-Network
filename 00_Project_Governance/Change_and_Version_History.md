@@ -7,6 +7,7 @@ This log records every change made to the lab workstation. Each entry links to i
 | ID | Date | Change | Approved by | Pre-change evidence | Post-change evidence | Rollback |
 |---|---|---|---|---|---|---|
 | HCL-000 | 2026-11-27 | **Baseline: no change.** Read-only inventory only. The Containerlab distro was started for inspection and terminated again (no persistent change). | n/a | — | `18_Screenshots_and_Evidence/Phase00/host_inventory_2026-11-27.txt` | n/a |
+| HCL-001 | 2026-11-27 | **DEC-007, stage 1 of 2: copy and verify.** arian747 copied to `G:\VMs\arian747` (34 files, 20.57 GB) and Windows 7 x64 to `D:\VMs\Windows 7 x64` (28 files, 8.34 GB). Every file matches by SHA-256. The OneDrive originals are **still in place**. Stage 2 (boot test, then delete originals) waits for the VMware 26H1u1 upgrade. | Owner | `Phase00/c_drive_space_analysis_2026-11-27.txt` | `Phase01/HCL-001_vm_move_summary.txt`, `vm1_*`, `vm2_*` | Delete `G:\VMs\arian747` and `D:\VMs\Windows 7 x64`. The originals are untouched. |
 
 ## 2. Device configuration version history
 

@@ -1,0 +1,39 @@
+CIB-Banking-Network :: HCL-001  VMware VM relocation (DEC-007) - copy and verify stage
+Date     : 2026-11-27 (UTC+02:00)
+Tool     : 14_Automation/host/Copy-VerifiedFolder.ps1 v1.0 (robocopy /E /COPY:DT /DCOPY:T + per-file SHA-256)
+Approval : project owner, 2026-11-27 ("Approve the move")
+
+Mapping of evidence files
+  vm1 = arian747       C:\Users\Dell\OneDrive - <work-tenant>\Documents\Virtual Machines\arian747
+                       -> G:\VMs\arian747
+  vm2 = Windows 7 x64  C:\Users\Dell\OneDrive - <work-tenant>\Documents\Virtual Machines\Windows 7 x64
+                       -> D:\VMs\Windows 7 x64
+
+Pre-flight
+  - No vmware / vmware-vmx / vmplayer process running.
+  - Both destinations absent before copy (no overwrite).
+  - No cloud-only placeholders in either source.
+  - vm1 has an EMPTY lock folder arian747.vmx.lck (2026-04-11). The last vmware.log ends with
+    "VMX exit (0)" and there are no .vmss/.vmem files, so it is a stale leftover. It was copied
+    unchanged with -AllowEmptyLockFolders; nothing was deleted.
+
+Results
+  vm1  robocopy exit 1 (files copied, no failures)  34 files, 20.57 GB
+       SHA-256: 34 match / 0 mismatch / 0 extra                      -> PASS  (vm1_manifest.csv, vm1_robocopy.log)
+  vm2  robocopy exit 1 (files copied, no failures)  28 files, 8.335 GB (log: Files 28/28, Bytes 8.335 g/8.335 g)
+       First verification run: the hashing process was terminated externally
+       (exit 0x40010004, DBG_TERMINATE_PROCESS). No result was produced and none was claimed.
+       Re-verification with -VerifyOnly:
+       SHA-256: 28 match / 0 mismatch / 0 extra                      -> PASS  (vm2_manifest.csv, vm2_verify.log)
+
+Free space after copy (sources still in place)
+  C: 9.0 GB   D: 21.7 GB   E: 47.1 GB   G: 18.6 GB
+
+Remaining DEC-007 steps (not yet done)
+  4. After the VMware 26H1u1 upgrade: open each .vmx from its new path and choose "I Moved It". Boot-test.
+  5. Only after each boot test passes: delete the OneDrive originals (they go to the OneDrive recycle bin).
+     Expected result: C: about 38 GB free.
+  6. Re-run Get-LabHostInventory.ps1 and close HCL-001.
+
+Redaction check: a byte-level scan of every file in the repository found 0 occurrences of the
+work-tenant name.

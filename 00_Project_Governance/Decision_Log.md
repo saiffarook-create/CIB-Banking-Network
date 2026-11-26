@@ -10,7 +10,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Approved**: option (a), upgrade to 26H1u1 | 2026-11-27 |
 | DEC-005 | Ansible control node in a dedicated WSL distro without Docker | 0 | **Proposed** | 2026-11-27 |
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
-| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Proposed** | 2026-11-27 |
+| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved**; move in progress (HCL-001) | 2026-11-27 |
 
 ---
 
@@ -120,6 +120,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A volume falls below 10 GB. Stop labs, prune images, or move the GNS3 VM to C: (about 21 GB would remain). The inventory script reports free space per volume at every phase gate. A copy is corrupt: originals are only removed after a SHA-256 match **and** a successful boot from the new path. |
 | Validation approach | Pre- and post-move inventory; per-file SHA-256 comparison of source and destination; each VM boots from its new location after the VMware upgrade. |
 | Sources | Evidence `host_inventory_2026-11-27.txt`, `c_drive_space_analysis_2026-11-27.txt` |
+| Approval | **Approved by the project owner on 2026-11-27**, including removal of the OneDrive originals once verification and a test boot have passed. Execution is tracked as HCL-001. Pre-flight finding: `arian747` contains an **empty** `arian747.vmx.lck` folder (dated 2026-04-11). Its last `vmware.log` ends with a clean `VMX exit (0)` and there are no suspend files, so the lock is stale. It is copied unchanged (`-AllowEmptyLockFolders`), not deleted. |
 
 **Revised placement.** Sizes are in GB. Budgets marked [E] are estimates and are re-measured in V-09.
 

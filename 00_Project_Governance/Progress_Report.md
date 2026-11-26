@@ -43,7 +43,8 @@ Last updated: **2026-11-27**
 |---|---|---|
 | 1 | ~~Approve or reject DEC-001~~: **approved 2026-11-27** | Phase 1 |
 | 2 | ~~Choose DEC-004~~: **approved 2026-11-27**, option (a): upgrade to 26H1u1 and keep the VMs. **Your action:** download the 26H1u1 Windows installer from the Broadcom Support Portal (free account). | Phase 1 |
-| 3 | Free C: to at least 25 GB. **Approve DEC-007**: move arian747 to G: and Windows 7 x64 to D:, verified by SHA-256, with originals removed only after each VM boots from its new path. This alone takes C: to about 36 GB. | Phase 1 |
+| 3 | Free C: to at least 25 GB. DEC-007 approved. **Copy and verify done (HCL-001)**: both VMs are on G: and D:, SHA-256 identical. The originals are deleted only after the boot test that follows the VMware upgrade, which takes C: to about 38 GB. | Phase 1 |
+| 4b | **Your action:** download the VMware Workstation Pro 26H1u1 Windows installer from the Broadcom Support Portal and tell me the file path | Phase 1 |
 | 4 | Approve backups F.1 (WSL export, restore point) | Phase 1 |
 | 5 | Optional: check the Packet Tracer build on Skills for All | Phase 2 |
 
