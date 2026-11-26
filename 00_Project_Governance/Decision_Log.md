@@ -4,7 +4,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 
 | ID | Title | Phase | Status | Date |
 |---|---|---|---|---|
-| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Proposed** | 2026-11-27 |
+| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved** (re-confirm at Phase 2 gate) | 2026-11-27 |
 | DEC-002 | Containerlab/FRR as primary engine; GNS3 secondary | 0 | **Proposed** | 2026-11-27 |
 | DEC-003 | Defer Cisco Modeling Labs Free | 0 | **Proposed** | 2026-11-27 |
 | DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Owner choice needed** | 2026-11-27 |
@@ -27,6 +27,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | (a) Nested KVM in the GNS3 VM on Hyper-V is too slow or unstable. Fallback: run QEMU nodes through KVM in WSL2 (V-03). (b) `/dev/kvm` cannot be enabled in WSL2. Mitigation: GNS3 VM covers QEMU workloads. (c) Both fail. Escalate to Option 3, with your approval. |
 | Validation approach | Phase 2 tests V-01, V-02, V-03 and V-09. |
 | Sources | S-003, S-004, S-020, S-021, S-007 (see `01_Research/Source_Register.md`) |
+| Approval | **Approved by the project owner on 2026-11-27.** Per examiner finding EX-01, the decision is re-confirmed at the Phase 2 gate once tests V-02 (KVM in the GNS3 VM) and V-03 (KVM in WSL2) have run. If both fail, the fallback in "Failure scenarios" is brought back to the owner. |
 
 ## DEC-002: Containerlab/FRR primary, GNS3 secondary
 

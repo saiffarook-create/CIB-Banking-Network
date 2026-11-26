@@ -1,0 +1,54 @@
+CIB-Banking-Network :: Phase 1 entry criterion EC-3 (C: >= 25 GB free)
+C: drive space analysis - read-only (nothing deleted, moved or changed)
+Captured : 2026-11-27
+Method   : Get-ChildItem -Recurse -File -Force | Measure-Object Length -Sum, per folder,
+           as a standard user. System folders (Windows, System Volume Information) and
+           root system files (pagefile/hiberfil) are not readable without elevation and are excluded.
+Editing  : transcribed from command output. The work OneDrive tenant name is redacted and
+           personal or third-party folder names below the top level are omitted.
+
+C: size 179.0 GB, free ~9 GB (5 %)
+
+Top-level folders
+  C:\Users                  102.79 GB   (all in profile "Dell")
+  C:\Program Files (x86)     12.93 GB
+  C:\Program Files           11.89 GB
+  C:\ProgramData              2.66 GB
+  C:\xampp                    0.75 GB
+  C:\Windows.old              not present
+
+Inside the user profile (largest items)
+  OneDrive (work tenant)\Documents   28.91 GB  local  <- 28.9 GB of this is 2 VMware VMs:
+                                                        arian747 (20.6 GB, last run 2025-11-11)
+                                                        Windows 7 x64 (8.3 GB, not registered in VMware)
+  OneDrive (work tenant)\Desktop      8.06 GB  local
+  AppData\Local\Microsoft\Outlook     6.95 GB  (Outlook offline cache)
+  Downloads                           5.75 GB
+  Music                               4.07 GB
+  AppData\Local\Google                3.98 GB  (Chrome profile + cache)
+  .vscode                             3.87 GB  (VS Code extensions)
+  AppData\Local\Packages              3.75 GB
+  AppData\Local\Programs              3.69 GB
+  AppData\Local\npm-cache             2.72 GB  (re-downloadable cache)
+  AppData\Roaming\Code                2.53 GB
+  .rustup / .cargo / .gradle          4.21 GB  (toolchains and caches)
+  AppData\Local\Microsoft\WinGet      1.16 GB  (winget download cache)
+  %TEMP%                              0.97 GB
+
+Recovery candidates (owner decides; none executed)
+  ID   Action                                                     Est. gain  Risk / note
+  R1   Move or archive the 2 VMware VMs out of OneDrive Documents   28.9 GB   Needs a destination (see the assessment E.2
+                                                                              budget). Moving out of OneDrive removes the
+                                                                              cloud copy. Confirm a backup first.
+  R1b  Alternative: OneDrive "Free up space" on those VM folders    28.9 GB   Non-destructive (cloud copy kept), but only
+                                                                              once OneDrive shows them fully synced. The VMs
+                                                                              stay in the work tenant and re-download on use.
+  R2   npm cache clean --force                                       ~2.7 GB   Re-downloads packages on next install
+  R3   Clear winget download cache                                   ~1.2 GB   Installers re-download if needed
+  R4   Clear %TEMP% (files not in use)                               ~1.0 GB   Low
+  R5   Windows Disk Cleanup -> "Clean up system files"               unknown   Admin; removes update leftovers
+  R6   Review Downloads (5.75 GB) and Music (4.07 GB)                 owner     Personal data: owner only
+  R7   Outlook: reduce "mail to keep offline"                        part of 7 GB  Setting change in Outlook
+
+Conclusion: R1 or R1b alone takes C: to ~38 GB free and meets EC-3. R2-R5 together give
+roughly 5 GB, which is not enough on their own.
