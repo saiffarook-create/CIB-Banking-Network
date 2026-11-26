@@ -9,7 +9,7 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 | Phase | Title | Status |
 |---|---|---|
 | 0 | Workstation inspection and resource assessment | **Submitted for owner review** (approved with conditions by the examiner) |
-| 1 | Free software preparation and installation | Blocked: waiting on DEC-004, C: free space and backups (DEC-001 approved) |
+| 1 | Free software preparation and installation | Blocked: waiting on C: free space (DEC-007) and backups (DEC-001 and DEC-004 approved) |
 | 2 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:

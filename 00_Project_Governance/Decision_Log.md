@@ -7,9 +7,10 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved** (re-confirm at Phase 2 gate) | 2026-11-27 |
 | DEC-002 | Containerlab/FRR as primary engine; GNS3 secondary | 0 | **Proposed** | 2026-11-27 |
 | DEC-003 | Defer Cisco Modeling Labs Free | 0 | **Proposed** | 2026-11-27 |
-| DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Owner choice needed** | 2026-11-27 |
+| DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Approved**: option (a), upgrade to 26H1u1 | 2026-11-27 |
 | DEC-005 | Ansible control node in a dedicated WSL distro without Docker | 0 | **Proposed** | 2026-11-27 |
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
+| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Proposed** | 2026-11-27 |
 
 ---
 
@@ -73,6 +74,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | The upgrade fails or the VMs will not start in Host VBS mode. Roll back by uninstalling. The VM files stay untouched. |
 | Validation approach | Inventory shows the new version; one VM powers on. |
 | Sources | S-001, S-002, S-005 |
+| Approval | **Option (a) approved by the project owner on 2026-11-27.** The owner still uses all three VMs. Consequences: (1) the Windows Hypervisor Platform feature is enabled in the same maintenance window as the Hyper-V role, so one reboot covers both; VBS and HVCI are unchanged. (2) The owner downloads the 26H1u1 installer from the Broadcom Support Portal with their own free account; I verify its signature and hash before it runs. (3) The VMs run in Host VBS mode and are therefore slower than in their February 2026 native-mode runs. |
 
 ## DEC-005: Ansible control node location
 
@@ -103,3 +105,45 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A forgotten `mgmt:` block falls back to 172.20.20.0/24. The Phase 13 validation script will reject topologies without one. |
 | Validation approach | V-04 uses a non-default subnet; automated check in Phase 13. |
 | Sources | S-011 |
+
+## DEC-007: Revised disk placement (VMware VMs leave OneDrive)
+
+| Field | Content |
+|---|---|
+| Design objective | Meet EC-3 (C: at least 25 GB free) while keeping all three VMware VMs and the 10 GB floor on every volume that hosts a growing virtual disk. |
+| Business requirement | The owner keeps the VMs (DEC-004a). Lab software must still fit, at zero cost. |
+| Technical reasoning | Two VMs (28.9 GB) sit in the work OneDrive Documents folder on C: [V]. Running a VM from a sync folder makes OneDrive re-upload multi-GB virtual disks after every session and risks sync conflicts on open files [E]. It also keeps personal VMs in an organisation's tenant. No external drive was connected during inspection [V]. All four volumes are partitions of the **same NVMe SSD** [V], so placement is purely a free-space question with no performance difference. With 125 GB free in total, the original E.2 layout cannot absorb 28.9 GB without trimming. Its budgets were deliberately generous, so they are reduced to realistic estimates [E]. |
+| Alternatives considered | (1) OneDrive "Free up space" (R1b): no local cost, but the VMs re-download (about 29 GB) on every use and stay in the work tenant. (2) Move both VMs to G: and keep the GNS3 VM on G:: infeasible, because G: would end with about 10 GB and no room for the GNS3 VM. (3) An external drive: best option, but no drive was seen and a purchase would break the zero-budget rule. |
+| Selected approach | Split the VMs across D: and G:, move the GNS3 VM budget to E:, and trim the budgets (table below). |
+| Advantages | C: reaches about 36 GB free. Every volume stays at or above the 10 GB floor. VMs run from local, non-synced storage. Personal data leaves the work tenant. |
+| Disadvantages | Little headroom on D: and E: (about 11 to 12 GB). VM disks grow when used, and captures accumulate. The cloud copy in OneDrive is removed once the originals are deleted; it goes to the OneDrive recycle bin, whose retention your organisation sets. |
+| Failure scenarios | A volume falls below 10 GB. Stop labs, prune images, or move the GNS3 VM to C: (about 21 GB would remain). The inventory script reports free space per volume at every phase gate. A copy is corrupt: originals are only removed after a SHA-256 match **and** a successful boot from the new path. |
+| Validation approach | Pre- and post-move inventory; per-file SHA-256 comparison of source and destination; each VM boots from its new location after the VMware upgrade. |
+| Sources | Evidence `host_inventory_2026-11-27.txt`, `c_drive_space_analysis_2026-11-27.txt` |
+
+**Revised placement.** Sizes are in GB. Budgets marked [E] are estimates and are re-measured in V-09.
+
+| Volume | Free now | Placed there | Budget | Free after |
+|---|---|---|---|---|
+| C: | 9.0 | arian747 + Windows 7 VMs leave (+28.9); program installs | −2 | **≈ 35.9** |
+| D: | 30.1 | Windows 7 x64 VM (8.3); repository, evidence, captures (5) [E]; verified installers, transient (2); WSL backup export (3.5) | −18.8 | **≈ 11.3** |
+| E: | 47.1 | WSL Containerlab growth (12) [E]; WSL swap (4); CIB-Automation distro (4) [E]; **GNS3 VM + images + projects (15)** [E] | −35 | **≈ 12.1** |
+| G: | 39.1 | arian747 VM (20.6) | −20.6 | **≈ 18.5** |
+
+**Changes against assessment E.2:**
+
+- The GNS3 VM moves from G: to E:.
+- WSL growth is trimmed from 20 to 12 GB.
+- WSL swap is trimmed from 8 to 4 GB. A 4 GB swap is adequate under a 14 GB memory ceiling.
+- The GNS3 budget is trimmed from 25 to 15 GB.
+- The repository and evidence budget is trimmed from 10 to 5 GB.
+- `wslconfig.proposed` is updated to `swap=4GB`.
+
+**Move procedure** (runs only after the owner approves it):
+
+1. Confirm that no `vmware.exe` or `vmware-vmx.exe` process is running.
+2. Copy each VM with `robocopy <src> <dst> /E /COPY:DAT /DCOPY:DAT /R:1 /W:1`, writing a log to `18_.../Phase01/`. The destinations are `G:\VMs\arian747` and `D:\VMs\Windows 7 x64`.
+3. Compare the SHA-256 of every file in source and destination. Any mismatch stops the procedure.
+4. After the VMware 26H1u1 upgrade, open each `.vmx` from its new path and answer **"I Moved It"**. That keeps the VM's UUID and MAC address.
+5. Only after each VM boots from its new path, delete the OneDrive originals. They go to the OneDrive recycle bin.
+6. Re-run the inventory and record the result as HCL-001.

@@ -7,7 +7,7 @@ Last updated: **2026-11-27**
 | Phase | Title | Status | Gate evidence |
 |---|---|---|---|
 | 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
-| 1 | Free software preparation and installation | **Blocked** on EC-2 to EC-4 (EC-1 met: DEC-001 approved) | — |
+| 1 | Free software preparation and installation | **Blocked** on EC-3 and EC-4 (EC-1 and EC-2 met: DEC-001 and DEC-004 approved) | — |
 | 2 | Software verification and initial lab test | Not started | V-01 to V-09 defined |
 | 3 | Research and business requirements | Not started | — |
 | 4 | High-Level Architecture | Not started | — |
@@ -42,8 +42,8 @@ Last updated: **2026-11-27**
 | # | Item | Needed for |
 |---|---|---|
 | 1 | ~~Approve or reject DEC-001~~: **approved 2026-11-27** | Phase 1 |
-| 2 | Choose **DEC-004**: upgrade VMware to 26H1u1, or uninstall it. This depends on whether you still use the Kali, arian747 and Windows 7 VMs. | Phase 1 |
-| 3 | Free C: to at least 25 GB. Analysis in `18_.../Phase00/c_drive_space_analysis_2026-11-27.txt`: option R1 or R1b (the VMware VMs in work OneDrive, 28.9 GB) meets the target on its own. | Phase 1 |
+| 2 | ~~Choose DEC-004~~: **approved 2026-11-27**, option (a): upgrade to 26H1u1 and keep the VMs. **Your action:** download the 26H1u1 Windows installer from the Broadcom Support Portal (free account). | Phase 1 |
+| 3 | Free C: to at least 25 GB. **Approve DEC-007**: move arian747 to G: and Windows 7 x64 to D:, verified by SHA-256, with originals removed only after each VM boots from its new path. This alone takes C: to about 36 GB. | Phase 1 |
 | 4 | Approve backups F.1 (WSL export, restore point) | Phase 1 |
 | 5 | Optional: check the Packet Tracer build on Skills for All | Phase 2 |
 
