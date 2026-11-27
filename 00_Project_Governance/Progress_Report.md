@@ -9,7 +9,7 @@ Last updated: **2026-11-27**
 | 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
 | 1 | Free software preparation and installation | **Done. Approved** (`PHASE-01_Examiner_Review.md`) | HCL-001 to HCL-011 |
 | 2 | Software verification and initial lab test | **Done. Approved with conditions**: 8 PASS, V-08 deferred, DEC-008 open | `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md` |
-| 3 | Research and business requirements | Not started | — |
+| 3 | Research and business requirements | **In progress.** Done: research findings, business requirements (BR-01 to BR-26), technical requirements (TRs, tests T-01 to T-27). Remaining: `build_rtm.py` + traceability CSV (referenced but not yet written), source register S-025 to S-042, DEC-009/010/011 entries, examiner review | `01_Research/PHASE-03_Research_Findings.md`, `02_Business_Requirements/*` |
 | 4 | High-Level Architecture | Not started | — |
 | 5 | Physical and logical topology | Not started | — |
 | 6 | IP addressing, VLANs and VRFs | Not started | — |
