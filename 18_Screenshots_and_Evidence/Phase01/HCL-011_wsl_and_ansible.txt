@@ -1,0 +1,44 @@
+CIB-Banking-Network :: HCL-011  F.4 WSL tuning + CIB-Automation (Ubuntu) + Ansible control node
+Date     : 2026-11-27 14:30-14:52 (UTC+02:00)
+Approval : owner ("Continue" with WSL tuning and Ansible); Linux user and password created by the owner
+
+0. Disk re-check before placement
+   C: was 25.2 GB (was 36.8 GB an hour earlier). Cause: about 8.5 GB from the Claude desktop app's own
+   sandbox VM (Claude-Data\...\vm_bundles\claudevm.bundle\rootfs.vhdx + .zst, updated 13:48; not
+   touched), plus the 0.85 GB GNS3.VM.VMware.Workstation.2.2.61.zip that the GNS3 installer downloaded
+   to Downloads (unused; deletion is the owner's call).
+   => Placement revision: the WSL swap file and the CIB-Automation distro go on D:, not C:.
+
+1. %USERPROFILE%\.wslconfig: CREATED (no file existed; UTF-8 without BOM; LF line endings)
+   [wsl2] memory=14GB | processors=10 | swap=2GB | swapFile=D:\\WSL\\swap.vhdx | nestedVirtualization=true
+   Source of truth: 14_Automation/host/proposed/wslconfig.proposed v1.2.
+   Applied with `wsl --shutdown` (nothing was running).
+   Verified inside the distro: 10 vCPUs, Mem 13 GiB total, Swap 2.0 GiB.
+
+2. CIB-Automation distro: INSTALLED
+   wsl --install Ubuntu-26.04 --name CIB-Automation --location D:\WSL\CIB-Automation --no-launch
+   exit 0 in 182 s. D:\WSL\CIB-Automation\ext4.vhdx 1.36 GB. D: 18.2 -> 16.8 GB free.
+   Containerlab remains the default WSL distro (unchanged).
+   Ubuntu 26.04.1 LTS, kernel 6.18.58.1-microsoft-standard-WSL2, systemd PID 1.
+   First-run setup: the owner created user `dell` and its password (not seen or handled by Claude).
+   dell = default user (/etc/wsl.conf [user] default=dell), groups include sudo.
+   Note: the first keystrokes did not reach the terminal panel. Commands meanwhile blocked with
+   "Waiting for OOBE command to complete". The owner retried and succeeded.
+   Ubuntu Insights (platform metrics) consent recorded as `linux: true` (owner answered yes).
+   Opt-out if desired: wsl -d CIB-Automation -- ubuntu-insights consent --state false
+
+3. OS packages: 14_Automation/host/cib_automation_root.sh (run as root via wsl -u root; no sudo password used)
+   apt: python3-venv 3.14.3-0ubuntu2 (+ python3.14-venv, pip/setuptools wheels). Python 3.14 security
+   update 3.14.4-1ubuntu0.1 -> 0.2 pulled in as a dependency. ensurepip: ok. exit 0, 70 s.
+   No Docker installed in this distro on purpose: WSL distros share one network namespace (DEC-005).
+
+4. Ansible control node: 14_Automation/host/cib_automation_user.sh (run as dell, NOT root)
+   venv /home/dell/venvs/cib-ansible | Python 3.14.4 | ansible 15.0.0 | ansible-core 2.22.0 (pinned)
+   Smoke test: `ansible localhost -m ansible.builtin.ping` -> SUCCESS "pong"
+   (the "No inventory was parsed" warning is expected; there is no lab inventory before Phase 2).
+   exit 0, 43 s.
+
+Lesson: Windows PowerShell 5.1 mangles nested quotes passed to `wsl.exe ... bash -c '...'`.
+Multi-step Linux work now runs from versioned script files in 14_Automation/host/.
+
+Disk after HCL-011: C: ~25 GB | D: ~16.5 GB | E: 25.3 GB | G: 18.6 GB (all above floors).

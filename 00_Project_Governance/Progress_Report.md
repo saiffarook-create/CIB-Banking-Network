@@ -57,7 +57,8 @@ Last updated: **2026-11-27**
 | DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
 | F.3 VMware 26H1u1 upgrade | **Done and verified** (26.0.1, VMnet adapters fixed). CEIP disabled by the owner (per-user preference). | HCL-005, HCL-006 |
 | DEC-007 stage 2: boot test, remove originals | **Done**: both VMs boot from D:/G:; originals deleted; **C: 36.8 GB free (EC-3 met)** | HCL-007, HCL-008 |
-| F.4 WSL tuning | Pending | — |
+| F.4 WSL tuning | **Done**: `.wslconfig` 14 GB / 10 CPU / 2 GB swap on D: (verified in the distro) | HCL-011 |
+| F.5 CIB-Automation (Ubuntu 26.04) + Ansible | **Done**: ansible 15.0.0 / core 2.22.0, ping OK | HCL-011 |
 | F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |
 | F.5 Applications: installs | **Done**: draw.io 32.7.4, Wireshark 4.6.10, Npcap 1.90, GNS3 2.2.61 | HCL-009 |
 | F.5 GNS3 VM (Hyper-V) + GNS3 connection | **Done**: connected; **V-02 PASS (KVM in the GNS3 VM)** | HCL-009, HCL-010 |

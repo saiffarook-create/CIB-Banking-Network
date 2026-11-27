@@ -17,6 +17,7 @@ This log records every change made to the lab workstation. Each entry links to i
 | HCL-008 | 2026-11-27 | **OneDrive originals deleted** (62 files, 28.9 GB). **C: 7.9 → 36.8 GB free: EC-3 met.** | Owner (explicit) | `Phase01/HCL-007_boot_test_final.txt` | `Phase01/HCL-008_originals_removed.txt` | Restore from the OneDrive online recycle bin (93-day default) |
 | HCL-009 | 2026-11-27 | **Installs.** draw.io 32.7.4, Wireshark 4.6.10, **Npcap 1.90** (locked options: WinPcap mode on, raw 802.11 off, admin-only off), GNS3 2.2.61. GNS3 VM disks extracted to E: and **Hyper-V "GNS3 VM" created** (8 GB static, 4 vCPU, nested virtualization). | Owner | — | `Phase01/HCL-009_installs_and_gns3vm.txt`, `HCL-009_optimize_disk2.log` | Uninstall apps; `Remove-VM 'GNS3 VM'` |
 | HCL-010 | 2026-11-27 | **GNS3 connected to the GNS3 VM (Hyper-V).** Cleared duplicate and admin-elevated GNS3 instances. Local server on localhost:3080. **V-02 PASS: KVM available inside the GNS3 VM** with VBS/HVCI on. | Owner | — | `Phase01/HCL-010_gns3_gui_to_vm.txt`, `HCL-010_*.jpg` | Preferences → GNS3 VM → untick Enable |
+| HCL-011 | 2026-11-27 | **WSL tuning + CIB-Automation.** `.wslconfig` created (14 GB, 10 CPU, 2 GB swap on D:). Ubuntu 26.04 "CIB-Automation" on D:, user `dell` (owner-set password). Ansible 15.0.0 / core 2.22.0 in a venv on Python 3.14.4: ping OK. | Owner | — | `Phase01/HCL-011_wsl_and_ansible.txt` | Delete `.wslconfig`; `wsl --unregister CIB-Automation` |
 
 ## 2. Device configuration version history
 

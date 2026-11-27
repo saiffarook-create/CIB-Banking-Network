@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
-# PROPOSED %USERPROFILE%\.wslconfig  -  NOT APPLIED (awaiting owner approval, plan step F.4)
-# Project : CIB-Banking-Network     Version: 1.0 (2026-11-27)
+# %USERPROFILE%\.wslconfig: APPLIED 2026-11-27 (HCL-011). This file is the source of truth.
+# Project : CIB-Banking-Network     Version: 1.2 (2026-11-27)
 # Target  : WSL 3.0.5 on Windows 11 Pro 26H2, i7-1265U, 32 GB RAM
 # Reference: https://learn.microsoft.com/en-us/windows/wsl/wsl-config
 #
@@ -9,13 +9,14 @@
 # -----------------------------------------------------------------------------
 [wsl2]
 # Ceiling, not a reservation: WSL only takes what it uses (default would be 50% = ~15.7 GB).
+# Do not run a heavy Containerlab topology together with the 8 GB GNS3 VM (profile P5).
 memory=14GB
 # Leave 2 of 12 threads for the Windows desktop (default would be all 12).
 processors=10
-# Default swap is 25% of RAM (8 GB). 4 GB is adequate under a 14 GB ceiling.
-# HCL-009 revision: E: is reserved for the GNS3 VM and Containerlab growth, and C: now has room,
-# so the swap file stays at WSL's default location (%TEMP%\swap.vhdx on C:). No swapFile line.
-swap=4GB
+# v1.2 (HCL-011): C: sits at its 25 GB health floor and E: holds the GNS3 VM, so the swap file
+# goes on D: and is trimmed to 2 GB (enough for automation workloads under a 14 GB ceiling).
+swap=2GB
+swapFile=D:\\WSL\\swap.vhdx
 # Default on Windows 11 is already true; stated explicitly because QEMU/KVM nodes depend on it.
 nestedVirtualization=true
 
