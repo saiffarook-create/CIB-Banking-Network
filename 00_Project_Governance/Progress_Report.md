@@ -48,6 +48,18 @@ Last updated: **2026-11-27**
 | 4 | ~~Approve backups F.1~~: **done (HCL-002)**. The WSL export is verified. A restore point is impossible because System Protection is off on C:. Stage 2 relies on feature-level rollback instead. Decide on System Protection after C: has been freed. | Phase 1 |
 | 5 | Optional: check the Packet Tracer build on Skills for All | Phase 2 |
 
+## Phase 1 execution log
+
+| Step | Status | Evidence |
+|---|---|---|
+| F.1 Backups | Done (restore point not possible) | HCL-002 |
+| F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done, reboot pending** | HCL-003 |
+| DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
+| F.3 VMware 26H1u1 upgrade | Waiting for the owner's download | — |
+| DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
+| F.4 WSL tuning | Pending | — |
+| F.5 Applications | Pending (after C: is freed) | — |
+
 ## Next engineering dependency
 
 Phase 1 runbook execution: Hyper-V role, then applications, then WSL tuning. The Phase 2 gate (V-02 and V-03 nested KVM tests) then confirms or overturns DEC-001.
