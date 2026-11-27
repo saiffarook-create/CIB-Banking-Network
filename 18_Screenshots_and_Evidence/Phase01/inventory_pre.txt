@@ -1,0 +1,219 @@
+CIB-Banking-Network :: Lab host inventory (read-only)
+Generated : 2026-11-27 02:02:42 +02:00
+Script    : 14_Automation/host/Get-LabHostInventory.ps1 v1.0
+
+==============================================================================
+1. Platform and CPU
+==============================================================================
+Manufacturer          : Dell Inc.
+Model                 : Latitude 7430
+BIOS                  : 1.42.0 (2026-07-23)
+CPU                   : 12th Gen Intel(R) Core(TM) i7-1265U
+Cores                 : 10
+LogicalProcessors     : 12
+ReportedBaseClockMHz  : 1800
+L2CacheKB             : 6656
+L3CacheKB             : 12288
+HypervisorPresent     : True
+WmiVTxFirmwareEnabled : False
+WmiSLAT               : False
+Note: when HypervisorPresent is True, Windows itself runs as a guest of the Windows
+      hypervisor and WMI reports the VT-x/SLAT flags as False. That is expected and
+      is not evidence that VT-x is disabled in firmware.
+
+==============================================================================
+2. Memory
+==============================================================================
+
+DeviceLocator GB Speed ConfiguredClockSpeed
+------------- -- ----- --------------------
+Motherboard   16  3200                 3200
+Motherboard   16  3200                 3200
+InstalledGB   : 32
+VisibleGB     : 31.44
+FreeGB        : 17.91
+CommitLimitGB : 34.07
+Page file(s):
+
+Name            AllocatedBaseSize CurrentUsage PeakUsage
+----            ----------------- ------------ ---------
+C:\pagefile.sys              2688           45        45
+Top 12 process groups by working set (MB):
+
+Process            Count WS_MB
+-------            ----- -----
+claude                13  2457
+msedgewebview2        37  2301
+svchost               93  1628
+ChatGPT               11  1314
+chrome                12   991
+Discord                6   736
+vmmemWSL               1   666
+Memory Compression     1   561
+msedge                 7   502
+MsMpEng                1   412
+Grammarly.Desktop      1   384
+node                   5   377
+
+==============================================================================
+3. Operating system
+==============================================================================
+Caption           : Microsoft Windows 11 Pro
+EditionID         : Professional
+DisplayVersion    : 26H2
+Build             : 26300.9974
+Architecture      : 64-bit
+InsiderBranch     : (none: not enrolled in Windows Insider)
+SecureBootEnabled : 0
+
+==============================================================================
+4. Virtualization-based security (VBS)
+==============================================================================
+VBSStatus                   : 2 = Running
+ServicesConfigured          : 2 (Memory Integrity (HVCI))
+ServicesRunning             : 2 (Memory Integrity (HVCI)); 7 (Hypervisor-Enforced Paging Translation)
+AvailableSecurityProperties : 1,3,5,7,8   (2 = Secure Boot available)
+HVCIRegistryEnabled       : 1
+HVCILocked                : (not set)
+GroupPolicyDeviceGuardKey : False
+MdmDeviceGuardPolicyKey   : False
+
+==============================================================================
+5. Windows optional features (virtualization-related)
+==============================================================================
+
+Name                                    State   
+----                                    -----   
+Containers                              Disabled
+HypervisorPlatform                      Disabled
+Microsoft-Hyper-V                       Disabled
+Microsoft-Hyper-V-All                   Disabled
+Microsoft-Hyper-V-Hypervisor            Disabled
+Microsoft-Hyper-V-Management-Clients    Disabled
+Microsoft-Hyper-V-Management-PowerShell Disabled
+Microsoft-Hyper-V-Services              Disabled
+Microsoft-Hyper-V-Tools-All             Disabled
+Microsoft-Windows-Subsystem-Linux       Disabled
+VirtualMachinePlatform                  Enabled
+
+==============================================================================
+6. Storage
+==============================================================================
+
+DeviceId FriendlyName             MediaType BusType SizeGB HealthStatus
+-------- ------------             --------- ------- ------ ------------
+0        PC SN810 NVMe WDC 1024GB SSD       NVMe     953.9 Healthy
+BitLocker column = Shell property System.Volume.BitLockerProtection (1 = on, 2 = off, 3 = encrypting, 6 = on/unlocked).
+
+Drive FS   SizeGB FreeGB FreePct Disk BitLocker
+----- --   ------ ------ ------- ---- ---------
+C:    NTFS    179    8.7     4.8    0         2
+D:    NTFS  108.6   19.1    17.6    0         2
+E:    NTFS  473.1   47.1      10    0         2
+G:    NTFS  191.4   18.6     9.7    0         2
+
+==============================================================================
+7. Installed software of interest
+==============================================================================
+
+DisplayName                         DisplayVersion Publisher                    
+-----------                         -------------- ---------                    
+Cisco Packet Tracer 9.0.0 64Bit     9.0.0.810      Cisco Systems, Inc.          
+Git                                 2.53.0.3       The Git Development Community
+GitHub CLI                          2.96.0         GitHub, Inc.                 
+GitHub Desktop                      3.6.7          GitHub, Inc.                 
+Microsoft Visual Studio Code (User) 1.148.0        Microsoft Corporation        
+Python 3.14.4                       3.14-64        Python Software Foundation   
+VMware Workstation                  17.6.3         VMware, Inc.                 
+Windows Subsystem for Linux         3.0.5.0        Microsoft Corporation
+
+==============================================================================
+8. Command-line tools on PATH
+==============================================================================
+git      C:\Program Files\Git\cmd\git.exe
+py       C:\Users\Dell\AppData\Local\Microsoft\WindowsApps\py.exe
+python   C:\Users\Dell\AppData\Local\Microsoft\WindowsApps\python.exe
+code     C:\Users\Dell\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd
+wsl      C:\WINDOWS\system32\wsl.exe
+winget   C:\Users\Dell\AppData\Local\Microsoft\WindowsApps\winget.exe
+ssh      C:\WINDOWS\System32\OpenSSH\ssh.exe
+docker   not found
+ansible  not found
+gns3     not found
+tshark   not found
+pwsh     not found
+git version   : git version 2.53.0.windows.3
+python (py)   : Python 3.14.4
+
+==============================================================================
+9. WSL (registration data only; no distribution is started)
+==============================================================================
+WSL version: 3.0.5.0
+Kernel version: 6.18.58.1-1
+WSLg version: 1.0.79
+MSRDC version: 1.2.7391
+Direct3D version: 1.611.1-81528511
+DXCore version: 10.0.26100.1-240331-1435.ge-release
+Windows version: 10.0.26300.9974
+
+  NAME            STATE           VERSION
+* Containerlab    Stopped         2
+.wslconfig present: False
+Distro Containerlab: wslVersion=2 defaultUid=0 vhd=E:\WSL\Containerlab\ext4.vhdx (3.45 GB)
+
+==============================================================================
+10. VMware Workstation
+==============================================================================
+ProductVersion: 17.6.3.24583834
+
+Name                    Status StartType
+----                    ------ ---------
+VMAuthdService         Running Automatic
+VMnetDHCP              Running Automatic
+VMUSBArbService        Running Automatic
+VMware NAT Service     Running Automatic
+VmwareAutostartService Stopped    Manual
+
+Name         State   StartMode
+----         -----   ---------
+hcmon        Running Auto     
+vmci         Running Boot     
+VMnetAdapter Stopped Manual   
+VMnetBridge  Running Auto     
+VMnetuserif  Running Auto     
+vmusb        Stopped Manual   
+vmx86        Running Auto
+Registered VMs (from inventory.vmls; facts read from each VM's last vmware.log):
+  E:\Kali\kali-linux-2023.3-vmware-amd64\kali-linux-2023.3-vmware-amd64.vmwarevm\kali-linux-2023.3-vmware-amd64.vmx
+     size=33.6 GB  lastRun=2026-02-26  monitorMode=CPL0  VBSatLastRun=0
+  C:\Users\Dell\OneDrive - <work-tenant>\Documents\Virtual Machines\arian747\arian747.vmx
+     size=20.6 GB  lastRun=2025-11-11  monitorMode=CPL0  VBSatLastRun=0
+
+==============================================================================
+11. Network adapters
+==============================================================================
+
+Name                               InterfaceDescription                       Status      
+----                               --------------------                       ------      
+Bluetooth Network Connection       Bluetooth Device (Personal Area Network)   Disconnected
+Local Area Connection* 10          Microsoft Wi-Fi Direct Virtual Adapter #2  Disconnected
+Local Area Connection* 9           Microsoft Wi-Fi Direct Virtual Adapter     Disconnected
+vEthernet (WSL (Hyper-V firewall)) Hyper-V Virtual Ethernet Adapter           Up          
+VMware Network Adapter VMnet1      VMware Virtual Ethernet Adapter for VMnet1 Not Present 
+VMware Network Adapter VMnet8      VMware Virtual Ethernet Adapter for VMnet8 Not Present 
+vSwitch (WSL (Hyper-V firewall))   Hyper-V Virtual Switch Extension Adapter   Up          
+Wi-Fi                              Intel(R) Wi-Fi 6E AX211 160MHz             Up
+
+==============================================================================
+12. Rights, management and endpoint protection
+==============================================================================
+ShellElevated              : False
+LocalAdminViaUAC           : True
+HyperVAdministratorsMember : False
+DefenderRealTime           : True
+DefenderTamperProtection   : False
+Device join state:
+AzureAdJoined : NO
+EnterpriseJoined : NO
+DomainJoined : NO
+WorkplaceJoined : YES

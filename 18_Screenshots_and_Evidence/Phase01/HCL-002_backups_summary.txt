@@ -1,0 +1,35 @@
+CIB-Banking-Network :: HCL-002  Phase 1 / F.1 backups and baseline
+Date     : 2026-11-27 (UTC+02:00)
+Approval : project owner, 2026-11-27 ("Approve backups")
+
+1.1 Pre-change baseline inventory ............................................ DONE
+    File: 18_Screenshots_and_Evidence/Phase01/inventory_pre.txt (Get-LabHostInventory.ps1 v1.0)
+
+1.2 WSL distro export ......................................................... DONE / VERIFIED
+    Command     : wsl.exe --export Containerlab D:\Lab-Backups\Containerlab_2026-11-27.tar
+    Result      : exit code 0, 57 s, 2.65 GB
+    Distro state: Stopped before and after (the mora lab did not start)
+    Warnings    : bsdtar "pax format cannot archive sockets". Every warning is a Unix-domain
+                  socket inside container writable layers (/var/lib/docker/overlay2/<id>/diff/run/...
+                  and /tmp): FRR *.vty / zserv.api / bfdd.sock, lldpd.socket, chronyd.sock,
+                  hostapd/wpa_supplicant control sockets. Sockets are runtime objects that the
+                  daemons re-create at start, so no data is lost.
+    Integrity   : tar.exe -tf -> exit 0, 54,334 entries, 0 errors. The header chain is complete to
+                  end of archive. Key paths present: ./root/mora-lab/mora.clab.yml, ./etc/os-release,
+                  ./var/lib/docker/image/overlay2/repositories.json, ./usr/bin/containerlab
+    SHA-256     : 908B21B7499625591FA8E02E002F5E4D970EFC4919A853446056DE6903756E9A
+    Restore     : wsl --import <name> <install-dir> D:\Lab-Backups\Containerlab_2026-11-27.tar
+    Free space  : D: 21.7 GB -> 19.1 GB
+
+1.3 System Restore point ...................................................... NOT POSSIBLE
+    Tool        : 14_Automation/host/New-LabRestorePoint.ps1, run elevated (owner approved UAC)
+    Result      : exit 2. "the service cannot be started because it is disabled or does not have
+                  enabled devices associated with it". No existing restore points.
+    Meaning     : System Protection is OFF for C:.
+    Action taken: none. System Protection was NOT enabled: it reserves shadow-copy storage on C:,
+                  which has 9 GB free.
+    Deviation   : Stage 2 (Windows features) relies on feature-level rollback
+                  (Disable-WindowsOptionalFeature) instead of a restore point.
+    Follow-up   : once C: has been freed (DEC-007 stage 2, about 38 GB free), owner to decide whether
+                  to enable System Protection on C: with capped storage
+                  (for example vssadmin resize shadowstorage /for=C: /on=C: /maxsize=5GB).
