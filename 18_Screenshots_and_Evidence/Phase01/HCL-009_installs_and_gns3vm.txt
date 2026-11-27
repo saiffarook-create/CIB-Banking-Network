@@ -43,3 +43,21 @@ Disk position after HCL-009: C: ~36 GB free, D: ~17.9 GB, E: 25.3 GB, G: 18.6 GB
 Plan revision (DEC-007 addendum): the GNS3 VM took 21.7 GB on E: instead of the 15 GB budgeted. The WSL
 swap file (4 GB) and the CIB-Automation distro (4 GB) move to C: so that E: keeps >= 10 GB after
 WSL growth. wslconfig.proposed: swapFile line removed (WSL default location on C:).
+
+6. Wireshark/Npcap remediation (14:09-14:16)
+   - Re-ran Wireshark-4.6.10-x64.exe (hash re-checked): Wireshark 4.6.7 -> 4.6.10 (signed), Npcap 1.78 -> 1.89.
+     Npcap options came out Dot11Support=1, WinPcapCompatible=0 (adjacent checkboxes on the options page).
+   - Functional test: GNS3 ubridge.exe -e -> exit 0xC0000135 STATUS_DLL_NOT_FOUND (no System32\wpcap.dll
+     without WinPcap-compatible mode), so GNS3 local bridging was broken.
+   - Downloaded Npcap 1.90 from https://npcap.com/dist/npcap-1.90.exe (1,325,256 bytes).
+     Authenticode Valid; CN=Nmap Software LLC (EV: Private Organization, Delaware); DigiCert Trusted G4
+     Code Signing CA1; online revocation check OK; timestamped.
+     SHA-256 682b57e1c05ef375931975c9d6ded40888f4bfdf9f4b11571e654f962f1199b6 (npcap.com publishes no hash;
+     provenance = HTTPS + EV signature).
+   - First 1.90 GUI run reused the previous option state. Second run with options LOCKED on the command
+     line (per the Npcap Users' Guide):  /winpcap_mode=enforced /dot11_support=disabled /admin_only=disabled
+   - Final verified state: Npcap 1.90 running | AdminOnly=0 | Dot11Support=0 | WinPcapCompatible=1 |
+     System32\wpcap.dll present | ubridge -e exit 0 (lists adapters) | non-elevated tshark capture on
+     Wi-Fi: 29 packets in 3 s | Wireshark 4.6.10.
+   - Design note: the Npcap guide recommends admin_only=yes. It is kept OFF deliberately, so that the
+     Wireshark/tshark dissectors (a large parser attack surface) never need to run elevated.
