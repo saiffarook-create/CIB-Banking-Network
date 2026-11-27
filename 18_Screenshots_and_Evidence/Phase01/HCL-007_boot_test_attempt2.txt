@@ -1,0 +1,43 @@
+CIB-Banking-Network :: HCL-007  DEC-007 stage 2: boot test, attempt 2 (performed by Claude via computer use)
+Date     : 2026-11-27 02:49-03:15 (UTC+02:00)
+Approval : owner: "do everything ur self"
+
+arian747 (G:\VMs\arian747): BOOT PASS, shutdown PENDING
+  02:49  Stale library entry (pointing at the OneDrive original) removed from the VMware library
+         ("Remove". VMware confirmed: "This will not delete virtual machines from disk").
+  02:50  Opened G:\VMs\arian747\arian747.vmx; powered on.
+         - Hint dialog: side-channel mitigations enabled (normal in Host VBS mode). OK.
+         - "This virtual machine might have been moved or copied": answered "I Moved It"
+           (the default button was "I Copied It").
+         - No encryption password requested: the re-wrapped key unlocked automatically.
+  vmware.log (new, at the G: path):
+         version=26.0.1 build=25688693 | Monitor Mode: ULM (user-level monitor = Host VBS / WHP mode)
+         vmx.encryptionType = "partial" (vTPM-only encryption; virtual disk not encrypted)
+         vtpm.present = "TRUE"; 00:50:57Z "Guest: About to do EFI boot: Windows Boot Manager"
+  03:07  Windows 11 lock screen visible on the console (3:07, Friday, November 27).
+         Boot took about 16 min under ULM (baseline in native CPL0 mode, Nov 2025: 3 min 20 s).
+         vmware-vmx: about 55 % of one core, 5.3 GB working set while booting.
+  VMware Tools did not report running during the test, so vmrun checkToolsState could not be used.
+  It also refuses this VM: "A password is required" (vmrun cannot use the GUI's cached
+  encryption key).
+  Benign log lines: missing optional config files (vCenter feature cfg, per-user config.ini), ATA
+  IDENTIFY on NVMe.
+
+Automation problem (not a VM fault)
+  After the guest console took focus, VMware stopped accepting synthetic (injected) mouse and
+  keyboard input. Verified with GetCursorPos: the cursor stayed at 768,397 across several injected
+  moves. Foreground window = VMware (pid 19900); input desktop = Default; no UAC, no lock; cursor
+  clip = full screen. Most likely VMware's low-level console input hooks discard injected events.
+  Side effects cleaned up: the arian747 tab closed once; three extra VMware UI instances
+  (started by repeated app launches) were closed with a normal window close. The "VM in use / Take
+  Ownership" prompt was CANCELLED, because the VM was genuinely running.
+
+Windows 7 x64 (D:\VMs\Windows 7 x64): NOT YET TESTED
+  - No VMware Tools in the guest ("noTools"), so vmrun cannot detect the boot or shut it down cleanly.
+  - Its CD is mapped to a missing H:\F\Resources\Windows 7 x64.iso, so VMware will ask about the
+    missing device at power-on.
+
+CEIP: still enabled (unchanged).
+
+Deletion gate: arian747's boot is PROVEN from its new path; Windows 7 is still unproven.
+The OneDrive originals stay in place.
