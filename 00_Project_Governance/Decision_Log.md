@@ -10,7 +10,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Approved**: option (a), upgrade to 26H1u1 | 2026-11-27 |
 | DEC-005 | Ansible control node in a dedicated WSL distro without Docker | 0 | **Proposed** | 2026-11-27 |
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
-| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved**; move in progress (HCL-001) | 2026-11-27 |
+| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved**; copy verified (HCL-001); both boot tests passed (HCL-007); originals awaiting final delete confirmation | 2026-11-27 |
 
 ---
 

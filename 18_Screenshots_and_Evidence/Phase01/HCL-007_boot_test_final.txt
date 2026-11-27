@@ -1,0 +1,28 @@
+CIB-Banking-Network :: HCL-007  DEC-007 stage 2: boot test, FINAL RESULT
+Date     : 2026-11-27 (UTC+02:00)
+
+| VM            | New path                         | Boot proof                                       | Shutdown                          | Result |
+|---------------|----------------------------------|--------------------------------------------------|-----------------------------------|--------|
+| arian747      | G:\VMs\arian747\arian747.vmx     | Windows 11 lock screen 03:07 (VMware 26.0.1, ULM, | Suspended on host standby 13:00,  | PASS   |
+|               |                                  | vTPM unlocked, "I Moved It"); attempt 2           | resumed 13:04, HARD power-off     |        |
+|               |                                  |                                                  | 13:06 (no Tools; VMware fallback) |        |
+| Windows 7 x64 | D:\VMs\Windows 7 x64\...vmx      | Windows 7 desktop on the console at 13:27         | CLEAN, guest-initiated:           | PASS   |
+|               |                                  | (screenshot); VMware 26.0.1, ULM; BIOS UUID       | "PIIX4: PM Soft Off. Good-bye."   |        |
+|               |                                  | unchanged ("I Moved It"); missing ISO handled     | softPowerOff=TRUE, 13:28:47       |        |
+
+Windows 7 boot timeline (this run): power-on 13:18:22 -> desktop visible by 13:27 -> shutdown 13:28:47.
+Note: without VMware Tools, Windows 7 uses the legacy VGA driver and VMware did not log graphical
+resolution changes. The console screenshot, not the log, is the authoritative boot evidence.
+"This copy of Windows is not genuine" on the guest desktop relates to the guest's own activation,
+not the relocation (the BIOS UUID is unchanged).
+
+Lessons recorded
+  1. "Shut Down Guest" without VMware Tools silently falls back to a hard power-off. Shut down
+     Tools-less guests from inside the guest OS.
+  2. VMware Workstation 26H1 ignored synthetic (injected) input once a guest console had focus.
+     Guest-side actions were done by the owner.
+  3. Boots under ULM (Host VBS mode) are much slower than native CPL0: arian747 took about 16 min
+     on first boot (3 min 20 s natively in Nov 2025).
+
+DEC-007 deletion gate: MET for both VMs. The originals may be removed subject to the owner's
+final confirmation.
