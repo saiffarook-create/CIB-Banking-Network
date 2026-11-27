@@ -55,7 +55,7 @@ Last updated: **2026-11-27**
 | F.1 Backups | Done (restore point not possible) | HCL-002 |
 | F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done and verified after reboot** | HCL-003 |
 | DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
-| F.3 VMware 26H1u1 upgrade | Installer downloaded by the owner and **verified** (EV signature by Broadcom Inc, version 26.0.1). Upgrade not yet run. | HCL-005 |
+| F.3 VMware 26H1u1 upgrade | **Done and verified** (26.0.1, VMnet adapters fixed). Follow-up: disable CEIP. | HCL-005, HCL-006 |
 | DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
 | F.4 WSL tuning | Pending | — |
 | F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |

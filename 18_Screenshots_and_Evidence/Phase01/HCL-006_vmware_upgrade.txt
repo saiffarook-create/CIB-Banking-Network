@@ -1,0 +1,39 @@
+CIB-Banking-Network :: HCL-006  VMware Workstation 17.6.3 -> 26H1u1 upgrade (DEC-004a)
+Date     : 2026-11-27 02:38-02:43 (UTC+02:00)
+Approval : project owner ("Launch the upgrade"); UAC approved and wizard completed by the owner
+Installer: VMware-Workstation-Full-26H1u1-25688693.exe (HCL-005). SHA-256 re-checked immediately before
+           launch (time-of-check/time-of-use): 3d775c3c...792db473 OK at 02:38:36
+Result   : installer exit code 0, duration 4 min 37 s
+
+Installed state (verified)
+  Registry (64-bit)   HKLM\SOFTWARE\VMware, Inc.\VMware Workstation  ProductVersion 26.0.1.25688693
+  Install path        C:\Program Files\VMware\VMware Workstation\   (26H1 is the first 64-bit Windows build)
+  vmware.exe          26.0.1 build-25688693, Authenticode Valid, signer CN=Broadcom Inc
+  Old x86 folder      C:\Program Files (x86)\VMware\VMware Workstation: removed
+  Uninstall entry     VMware Workstation 26.0.1
+  Services            VMAuthdService, VMnetDHCP, VMUSBArbService, VMware NAT Service: Running
+  Drivers             vmx86, vmci, hcmon, VMnetBridge, VMnetUserif: Running
+                      VMnetAdapter: Running (was STOPPED before the upgrade)
+                      No Enhanced Keyboard Driver installed (as recommended)
+  Host adapters       VMnet1 Up, VMnet8 Up (both were "Not Present" since before Phase 0: FIXED)
+
+Security posture unchanged
+  VBS status 2; running services 2 (HVCI), 7 (HVPT); HypervisorPlatform Enabled
+  No reboot pending (CBS RebootPending False; no PendingFileRenameOperations)
+
+Installer choices (C:\ProgramData\VMware\VMware Workstation\config.ini)
+  installerDefaults.autoSoftwareUpdateEnabled = "yes"   <- as recommended
+  installerDefaults.dataCollectionEnabled     = "yes"   <- CEIP ON, contrary to the recommendation
+  Log evidence: vmmsi.log shows action VM_SetDataCollection_Enable_SD, and
+  "Error 2826: Control CEIPCheckBox on dialog HostedUserExperienceDlg extends beyond the boundaries
+  of the dialog to the right by 20 pixels" (a cosmetic MSI layout defect that may have hidden the box).
+  ACTION: owner to untick CEIP in VMware Preferences during the boot test.
+
+Benign log noise
+  - MSI "Error 2826" entries are DEBUG-level dialog layout warnings, not install errors.
+  - "VNL_UninstallNetworkAdapter ... result FALSE" lines come from the 17.6.3 uninstall step removing
+    adapters that did not exist; needsreboot FALSE throughout.
+
+C: free after upgrade: 8.5 GB
+
+RESULT: PASS (one follow-up: disable CEIP)
