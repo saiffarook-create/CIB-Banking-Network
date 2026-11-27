@@ -11,7 +11,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-005 | Ansible control node in a dedicated WSL distro without Docker | 0 | **Implemented** (HCL-011): Ubuntu 26.04 on D:, Python 3.14.4 venv | 2026-11-27 |
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
 | DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved and implemented**: copy verified (HCL-001); both boot tests passed (HCL-007); originals deleted with owner confirmation (HCL-008) | 2026-11-27 |
-| DEC-008 | Containerlab lab persistence vs. WSL idle shutdown (P2-01) | 2 | **Proposed, owner choice** (needed before Phase 7) | 2026-11-27 |
+| DEC-008 | Containerlab lab persistence vs. WSL idle shutdown (P2-01) | 2 | **Approved**: option (a), keep-alive helper | 2026-11-27 |
 | DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Approved** by the project owner | 2026-11-27 |
@@ -175,13 +175,13 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Business requirement | The brief requires evidence-based testing. A lab that half-restarts (containers running, links missing) produces false FAIL results and wastes troubleshooting time. |
 | Technical reasoning | WSL stops a distro once no Windows-side session is attached and the idle timeout has expired (default 15 s) [V: T-2 in the Phase 2 report]. Docker daemons inside the distro do not keep it alive [V]. On the next start, Docker restarts the containers from their restart policy, but containerlab creates its veth links only at `deploy` time, so the links are gone [V: `V-04_clab_smoke_verify.txt`]. |
 | Alternatives considered | **(a)** Keep a session open (`wsl -d Containerlab -- sleep infinity`) while a lab is in use; end it when finished. **(b)** Set `instanceIdleTimeout=-1` under `[general]` in `.wslconfig`, so distros never idle-stop. **(c)** Accept idle stops, and always run `containerlab deploy --reconfigure` before working with a lab. |
-| Selected approach | **Recommended: (a)**, wrapped in a start/stop helper script written in Phase 7, so the keep-alive is never forgotten. Owner to choose. |
+| Selected approach | **(a) Keep-alive**, wrapped in a start/stop helper script (written in Phase 7) that opens the keep-alive session, deploys the lab, verifies its links, and tears both down together, so the keep-alive is never forgotten. No change to `.wslconfig`. |
 | Advantages | (a) No host configuration change; RAM is released when work ends; the owner's mora lab behaves as today. (b) Simplest day-to-day. (c) Always starts from a clean, known state. |
 | Disadvantages | (a) One more step per session (removed by the helper). (b) Global: every distro, including mora and CIB-Automation, holds RAM until `wsl --shutdown`; a `.wslconfig` change needs a WSL restart. (c) Loses runtime state (counters, logs, captures) at every stop; redeploy takes 5 to 10 s plus convergence. |
 | Failure scenarios | (a) Keep-alive closed by accident or by reboot: the lab drops, which the verification script detects. (b) WSL updates may change idle behaviour. (c) None beyond lost state. |
 | Validation approach | V-04 persistence re-run under the chosen option, after more than 60 s with no other session attached. |
 | Sources | Phase 2 evidence `V-04_clab_smoke_verify.txt`, `V-04_clab_smoke_persistence.txt`; S-020 (Microsoft Learn, WSL advanced settings; re-read the `[general]` section before applying option b). |
-| Approval | **Proposed.** Owner decision needed before Phase 7. |
+| Approval | **Approved by the project owner on 2026-11-27**: option (a), keep-alive helper. |
 
 ## DEC-009: Fictional "Reference Bank" and scale model
 

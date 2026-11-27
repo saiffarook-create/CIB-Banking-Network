@@ -14,7 +14,7 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 | 3 | Research and business requirements | **Done. Approved** (DEC-009 to DEC-011 approved; requirements baselined at v1.0) |
 | 4 | High-Level Architecture | **Done. Approved** (DEC-012 to DEC-019 approved; HLD baselined v1.0) |
 | 5 | Physical and logical topology | **Done. Approved** (DEC-020 to DEC-022 approved; HLD v1.1) |
-| 6 | IP addressing, VLANs and VRFs | **Done. Approved** (DEC-023 to DEC-025 approved; plan baselined v1.0; DEC-008 open before Phase 7) |
+| 6 | IP addressing, VLANs and VRFs | **Done. Approved** (DEC-023 to DEC-025 approved; plan baselined v1.0) |
 | 7 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:
