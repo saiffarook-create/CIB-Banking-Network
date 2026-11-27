@@ -1,0 +1,45 @@
+CIB-Banking-Network :: HCL-009  Phase 1 / F.5 installs and GNS3 VM creation
+Date     : 2026-11-27 13:33-14:10 (UTC+02:00)
+Approval : owner ("Start installs"; "can u create it"); every elevation approved by the owner via UAC
+
+1. draw.io Desktop 32.7.4: INSTALLED
+   - Hash re-checked at launch; `/S` silent install, exit 0 in 25 s.
+   - The installer elevated itself (UAC is at the Windows default "prompt for consent") and installed
+     per-machine: C:\Program Files\draw.io (HKLM uninstall entry). My earlier "no admin needed" was wrong.
+   - draw.io.exe 32.7.4.0, Authenticode Valid, CN=draw.io Ltd.
+
+2. Wireshark 4.6.10 + Npcap: INSTALLED 13:33-13:39, then DOWNGRADED by GNS3 (see 3)
+   - First install: Wireshark 4.6.10 (signed, Wireshark Foundation); bundled Npcap 1.89 (not 1.90);
+     AdminOnly=0, Dot11Support=0, WinPcapCompatible=1; USBPcap absent; non-elevated `tshark -D` lists
+     Wi-Fi, vEthernet (WSL), vEthernet (Default Switch), VMnet1/8, loopback.
+
+3. GNS3 2.2.61 all-in-one: INSTALLED (owner ran the wizard)
+   - C:\Program Files\GNS3: dynamips, qemu-0.11.0, qemu-3.1.0, ubridge, vpcs, cpulimit, appliances.
+   - No SolarWinds, TightVNC or virt-viewer components installed.
+   - gns3.exe 2.2.61 is NOT Authenticode-signed (frozen Python app). The signed installer was
+     hash-verified (HCL-004).
+   - FINDING: the bundled Wireshark/Npcap components were left selected and replaced the newer
+     versions: Wireshark 4.6.10 -> 4.6.7, Npcap 1.89 -> 1.78, and Dot11Support changed 0 -> 1.
+     Remedy: re-run Wireshark-4.6.10-x64.exe (upgrade back; Npcap options: raw 802.11 OFF).
+
+4. GNS3 VM disks: EXTRACTED to E:\Hyper-V\GNS3-VM
+   - Zip re-hashed OK. Only the two VHDX extracted; the vendor scripts were read, not run (EX-09 closed).
+   - gns3vm-disk1.vhdx 4.90 GB (dynamic, 100 GB max); gns3vm-disk2.vhdx 16.79 GB (dynamic, 1 TB max).
+   - Space reclaim attempts on disk2, all with NO gain:
+       Optimize-VHD -Mode Prezeroed (non-elevated) .................. 16.79 GB -> 16.79 GB
+       Convert-VHD -VHDType Dynamic to a new file (temp deleted) ..... 16.785 GB
+       Optimize-VHD -Mode Full, mounted read-only (elevated, UAC) .... 16.789 GB, finished in 2 s
+     Conclusion: Windows cannot reclaim zero blocks inside an ext4 guest disk; accepted as-is.
+     Log: HCL-009_optimize_disk2.log
+
+5. GNS3 VM CREATED (14:10) with 14_Automation/host/New-GNS3HyperVVM.ps1. This is a reviewed replacement
+   for the vendor create-vm.ps1 (relative disk paths, 1 GB RAM, default location on C:).
+     Name 'GNS3 VM' | Gen 1 | Off | config E:\Hyper-V\GNS3 VM | 8 GB STATIC | 4 vCPU
+     ExposeVirtualizationExtensions = True | Default Switch | MAC spoofing On
+     Checkpoints Disabled | AutomaticStopAction ShutDown (no RAM-sized saved-state reservation)
+     IDE0:0 disk1, IDE0:1 disk2 (absolute E: paths). Created non-elevated as a Hyper-V Administrator.
+
+Disk position after HCL-009: C: ~36 GB free, D: ~17.9 GB, E: 25.3 GB, G: 18.6 GB.
+Plan revision (DEC-007 addendum): the GNS3 VM took 21.7 GB on E: instead of the 15 GB budgeted. The WSL
+swap file (4 GB) and the CIB-Automation distro (4 GB) move to C: so that E: keeps >= 10 GB after
+WSL growth. wslconfig.proposed: swapFile line removed (WSL default location on C:).

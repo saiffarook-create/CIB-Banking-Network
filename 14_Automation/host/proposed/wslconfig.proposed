@@ -12,10 +12,10 @@
 memory=14GB
 # Leave 2 of 12 threads for the Windows desktop (default would be all 12).
 processors=10
-# Default swap is 25% of RAM (8 GB) in %TEMP% on C:, which has no room.
-# DEC-007: 4 GB is adequate under a 14 GB ceiling and saves 4 GB on E:.
+# Default swap is 25% of RAM (8 GB). 4 GB is adequate under a 14 GB ceiling.
+# HCL-009 revision: E: is reserved for the GNS3 VM and Containerlab growth, and C: now has room,
+# so the swap file stays at WSL's default location (%TEMP%\swap.vhdx on C:). No swapFile line.
 swap=4GB
-swapFile=E:\\WSL\\swap.vhdx
 # Default on Windows 11 is already true; stated explicitly because QEMU/KVM nodes depend on it.
 nestedVirtualization=true
 
