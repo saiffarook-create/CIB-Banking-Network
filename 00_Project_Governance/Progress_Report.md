@@ -59,7 +59,8 @@ Last updated: **2026-11-27**
 | DEC-007 stage 2: boot test, remove originals | **Done**: both VMs boot from D:/G:; originals deleted; **C: 36.8 GB free (EC-3 met)** | HCL-007, HCL-008 |
 | F.4 WSL tuning | Pending | — |
 | F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |
-| F.5 Applications: installs | Pending (after C: is freed) | — |
+| F.5 Applications: installs | **Done**: draw.io 32.7.4, Wireshark 4.6.10, Npcap 1.90, GNS3 2.2.61 | HCL-009 |
+| F.5 GNS3 VM (Hyper-V) + GNS3 connection | **Done**: connected; **V-02 PASS (KVM in the GNS3 VM)** | HCL-009, HCL-010 |
 
 ## Next engineering dependency
 

@@ -1,0 +1,53 @@
+CIB-Banking-Network :: HCL-010  GNS3 GUI connected to the Hyper-V GNS3 VM  (+ Phase 2 test V-02)
+Date     : 2026-11-27 14:20-14:28 (UTC+02:00)
+Approval : owner ("Yes, connect it"); one UAC approval to end the elevated GNS3 instance
+
+1. Duplicate and elevated GNS3 instances (found and cleared)
+   - At 14:05:38 the GNS3 installer launched GNS3 at the end of setup ("Start GNS3" left ticked). That
+     instance (gns3 pid 4808) and its local server (gns3server pid 1704) inherited ADMINISTRATOR rights
+     (Stop-Process from a normal shell: "Access is denied").
+   - A second, normal-user GNS3 (pid 16540) then failed against the elevated server:
+     "Host requires authentication (localhost:3080)"; the server log shows repeated
+     "Invalid HTTP authentication for username 'admin'" (401).
+   - Remedy: normal-user instance stopped; the elevated pair ended via one owner-approved elevated
+     Stop-Process (exit 0); stale gns3_gui.pid / gns3_server.pid removed; then ONE normal-user GNS3 started.
+   - Lesson: never let an elevated installer launch the app. Admin rights leak into the app.
+
+2. Setup Wizard (local server)
+   - Local server: C:\Program Files\GNS3\gns3server.EXE, host localhost, port 3080.
+     Saved config: host = localhost, port = 3080, allow_console_from_anywhere = False.
+     Listener 127.0.0.1:3080 and ::1:3080 only (not exposed on the LAN).
+   - A double "Next" spawned a second server attempt ("port 3080 in use, fallback to 50864", "GNS3 is
+     already running pid: 2724"). That attempt was cancelled; the saved port stayed 3080.
+   - Wizard step "GNS3 VM" offers only VMware/VirtualBox in GNS3 2.2, so the wizard was cancelled after
+     the local-server step and the VM was configured in Preferences.
+   - Benign notice: "VMware vmrun tool could not be found" (GNS3 looks in the old x86 VMware path;
+     VMware is not used for the GNS3 VM).
+
+3. Edit > Preferences > GNS3 VM
+   Enable the GNS3 VM = ON | Virtualization engine = Hyper-V | VM name = "GNS3 VM" (auto-detected) |
+   Port 80 | Allocate vCPUs and RAM = ON | vCPUs 4 | RAM 8192 MB | Action when closing GNS3 = stop the VM
+   Pre-check: host free RAM 18.3 GB, no other VMs or WSL running.
+
+4. Result
+   - Hyper-V-Worker-Admin: 14:25:37 "'GNS3 VM' started successfully" (single start, no restart),
+     "attempting to boot an operating system". Integration services OK (Heartbeat, KVP, Shutdown,
+     Time Sync, VSS).
+   - VM: Running | 8.0 GB assigned (static) | 4 vCPU | ExposeVirtualizationExtensions True |
+     IPv4 172.26.33.100 (Default Switch NAT).
+   - GNS3 VM compute API: GET http://172.26.33.100/v2/version -> {"local":false,"version":"2.2.61"}
+     (matches GUI 2.2.61).
+   - Servers Summary (screenshot HCL-010_servers_summary.jpg): "Arian747" (local server) and
+     "GNS3 VM (GNS3 VM)" both GREEN.
+
+5. PHASE 2 TEST V-02 (KVM inside the GNS3 VM): **PASS**
+   GET http://172.26.33.100/v2/compute/qemu/capabilities -> {"kvm":["x86_64","i386"]}  (checked twice)
+   Nested virtualization works on Hyper-V with VBS + Memory Integrity + HVPT still running.
+   => Examiner finding EX-01 is RETIRED for the GNS3 VM path. V-03 (KVM in WSL2) is still to be tested.
+
+Observations
+   - The GNS3 VM compute API on 172.26.33.100:80 answers without authentication. It is reachable only
+     from this host via the Default Switch (internal NAT), so it is acceptable for the lab and recorded.
+   - The local controller (localhost:3080) requires its own credentials (401 to an unauthenticated
+     GET). These were not used; the connection was confirmed in the GUI instead.
+   - Host free RAM with the GNS3 VM running: 10.5 GB.

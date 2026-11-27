@@ -4,7 +4,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 
 | ID | Title | Phase | Status | Date |
 |---|---|---|---|---|
-| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved** (re-confirm at Phase 2 gate) | 2026-11-27 |
+| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved**; V-02 PASS (KVM in GNS3 VM, HCL-010); V-03 (WSL) pending | 2026-11-27 |
 | DEC-002 | Containerlab/FRR as primary engine; GNS3 secondary | 0 | **Proposed** | 2026-11-27 |
 | DEC-003 | Defer Cisco Modeling Labs Free | 0 | **Proposed** | 2026-11-27 |
 | DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Approved**: option (a), upgrade to 26H1u1 | 2026-11-27 |
