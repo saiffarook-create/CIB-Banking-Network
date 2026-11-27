@@ -11,7 +11,7 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 | 0 | Workstation inspection and resource assessment | **Done** |
 | 1 | Free software preparation and installation | **Done. Approved** |
 | 2 | Software verification and initial lab test | **Done. Approved with conditions** (8 of 9 tests PASS; V-08 moved to Phase 7) |
-| 3 | Research and business requirements | **Done. Approved with conditions** (owner decides DEC-009 to DEC-011 before Phase 4) |
+| 3 | Research and business requirements | **Done. Approved** (DEC-009 to DEC-011 approved; requirements baselined at v1.0) |
 | 4 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:

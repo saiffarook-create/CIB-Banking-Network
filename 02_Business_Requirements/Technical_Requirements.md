@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-TRD-P03-001 |
-| Version | 0.1 (draft for owner review) |
+| Version | 1.0 (baseline; derived from approved BRD 1.0) |
 | Date | 2026-11-27 |
 | Derived from | `Business_Requirements.md` (BR-01 to BR-26) |
 | Traceability | `Requirements_Traceability_Matrix.csv`, generated and checked by `14_Automation/requirements/build_rtm.py` |

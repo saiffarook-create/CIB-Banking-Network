@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-BRD-P03-001 |
-| Version | 0.1 (draft for owner review) |
+| Version | 1.0 (baseline) |
 | Date | 2026-11-27 |
 | Inputs | `01_Research/PHASE-03_Research_Findings.md` (facts), project brief, Phase 2 capacity results |
-| Approval | **Pending owner review.** DEC-009, DEC-010 and DEC-011 must be approved before Phase 4 begins. |
+| Approval | **Approved by the project owner on 2026-11-27** (DEC-009, DEC-010, DEC-011). Changes from here on go through the decision log. |
 
 Tags follow the research document: **[V]** verified, **[P\*]** published (read via extract), **[C]** secondary, **[A]** engineering assumption, **[D]** proposed decision.
 
@@ -17,7 +17,7 @@ The design target is a **fictional "Reference Bank"** whose *business scale* fol
 - No statement in this repository describes CIB's real network, providers, sites or policies (brief §5).
 - Site names, carriers, addresses and ASNs are invented. Where "public" addressing is needed, it comes from documentation ranges: RFC 5737 addresses, RFC 5398 ASNs, and RFC 6996 private ASNs internally.
 
-## 2. Scale model (proposed: DEC-009)
+## 2. Scale model (approved: DEC-009)
 
 | Parameter | Public figure | Design baseline | Design capacity (no redesign) | Basis |
 |---|---|---|---|---|
@@ -103,9 +103,9 @@ Priority uses MoSCoW: **M** must, **S** should, **C** could.
 | BR-25 | The lab costs nothing and uses only legitimately licensed free software and images | brief §2, §3D | M | Compatibility and licensing matrix stays all-free; no unlicensed image in use |
 | BR-26 | Every claim of function is backed by execution evidence, or labelled as documented-only | brief §12 | M | Every test row has evidence or an explicit DOCUMENTED label |
 
-## 4. Service-level targets (proposed: DEC-011, all assumptions)
+## 4. Service-level targets (approved: DEC-011; assumptions)
 
-CIB's real targets are not public. These are **engineering assumptions** chosen to be realistic for a systemically important bank. They become testable numbers in Phase 14. **Owner approval is required.**
+CIB's real targets are not public. These are **engineering assumptions** chosen to be realistic for a systemically important bank. They become testable numbers in Phase 14. **Approved by the owner on 2026-11-27.**
 
 | Target | Value [A] | Applies to | How it is measured in the lab |
 |---|---|---|---|

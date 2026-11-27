@@ -12,9 +12,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
 | DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved and implemented**: copy verified (HCL-001); both boot tests passed (HCL-007); originals deleted with owner confirmation (HCL-008) | 2026-11-27 |
 | DEC-008 | Containerlab lab persistence vs. WSL idle shutdown (P2-01) | 2 | **Proposed, owner choice** (needed before Phase 7) | 2026-11-27 |
-| DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
-| DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
-| DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
+| DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Approved** by the project owner | 2026-11-27 |
+| DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Approved** by the project owner | 2026-11-27 |
+| DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Approved** by the project owner | 2026-11-27 |
 
 ---
 
@@ -183,7 +183,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Growth beyond capacity: the hierarchical plan (Phase 6) must reserve a further block so a second region can be added without renumbering. |
 | Validation approach | T-23 (IP plan validation at capacity); examiner review in Phase 6. |
 | Sources | S-029, S-030, S-031; `02_Business_Requirements/Business_Requirements.md` §2 |
-| Approval | **Proposed.** Owner approval needed before Phase 4. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-010: Compliance baseline and restricted-zone scope
 
@@ -199,7 +199,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Framework revised mid-project: the source register records versions, and Phase 15 re-checks them. |
 | Validation approach | TR-GEN-05 mapping review; tests T-19 and T-20. |
 | Sources | S-025, S-026, S-033, S-034, S-035, S-036 |
-| Approval | **Proposed.** Owner approval needed before Phase 4. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-011: Service-level and convergence targets
 
@@ -215,4 +215,4 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Emulated convergence differs from hardware (software forwarding, container timing). Results are reported with that caveat, and thresholds are not silently relaxed. |
 | Validation approach | T-07 to T-13 and T-21, with 10 ms probe loss measurement. |
 | Sources | Business requirements §4; Phase 2 V-04/V-09 timing |
-| Approval | **Proposed.** Owner approval needed before Phase 4. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |

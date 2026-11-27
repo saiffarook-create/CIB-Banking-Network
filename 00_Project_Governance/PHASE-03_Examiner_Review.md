@@ -5,7 +5,7 @@
 | Document ID | CIB-NET-REV-P03-001 |
 | Date | 2026-11-27 |
 | Scope | `01_Research/PHASE-03_Research_Findings.md`, `01_Research/Source_Register.md` (S-025 to S-042), `02_Business_Requirements/*`, DEC-009 to DEC-011, `14_Automation/requirements/*` |
-| **Verdict** | **Approved with conditions** (section 4). Phase 4 may not start until the owner decides DEC-009, DEC-010 and DEC-011. |
+| **Verdict** | **Approved with conditions** (section 4). The Phase 4 condition was met on 2026-11-27: DEC-009, DEC-010 and DEC-011 approved by the owner. The Phase 11 conditions remain. |
 
 ## 1. What was checked, and how
 
@@ -27,7 +27,7 @@
 | P3-03 | Minor | Branch count conflict: 204 + 10 units (FY25 release) vs 214 (AR25). | No design impact (baseline 210, capacity 400). Recorded. Closed. |
 | P3-04 | Obs | CSCF version timing: v2026 is the attested version for the current cycle; v2027 (published July 2026) applies from the 2027 cycle and brings the Secrets and Keys Vault into scope. | Design to v2026; review the v2027 delta in Phase 11 (DEC-010). |
 | P3-05 | Obs | The PDPL Article 3 carve-out is a legal interpretation, taken from secondaries. | BR-17 is phrased as an engineering control (encrypt in transit, follow CBE rules), not a legal conclusion. Closed. |
-| P3-06 | **Major** | All availability, convergence and RTO/RPO targets are assumptions. | DEC-011; **owner decision required before Phase 4.** |
+| P3-06 | **Major** | All availability, convergence and RTO/RPO targets are assumptions. | DEC-011 **approved by the owner 2026-11-27**; the targets are now the Phase 14 pass/fail thresholds. Closed. |
 | P3-07 | Minor | PCI DSS and CSCF clause numbers in the TR document are [K] (engineer's knowledge); neither text was read in this phase (licence gate, HTTP 403). | Re-check every cited clause against the standard texts before Phase 11. |
 | P3-08 | Obs | P1-06 (GNS3 telemetry): `gns3_server.ini` has `report_errors = True`, so crash reports are sent. Ubuntu Insights consent in CIB-Automation is still on. | Owner privacy decisions; no engineering impact. Carried in the progress report. |
 | P3-09 | Obs | HCL-013: a user-level venv (`~/venvs/cib-tools`, pypdf 6.21.4, cryptography 50.0.2) was added to CIB-Automation. No root; Ansible venv untouched. | Recorded in the change history. Closed. |
@@ -46,6 +46,6 @@ These are places where the brief's wording and the free platform meet. They must
 
 Phase 3 is **approved with conditions**:
 
-1. **Before Phase 4:** the owner approves, amends or rejects DEC-009 (scale model), DEC-010 (compliance scope) and DEC-011 (service-level targets).
+1. ~~**Before Phase 4:** the owner approves, amends or rejects DEC-009, DEC-010 and DEC-011.~~ **Met 2026-11-27**: all three approved as proposed.
 2. **Before Phase 11:** EG-FinCSF control mapping (P3-02) and re-check of [K] clause references (P3-07).
 3. Open, non-blocking: P3-01 (CIB PDFs via owner's browser), DEC-008 (before Phase 7).
