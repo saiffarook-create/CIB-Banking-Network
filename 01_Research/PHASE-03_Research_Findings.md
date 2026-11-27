@@ -23,7 +23,7 @@ Every statement carries one tag, so the reader can always tell a fact from a cho
 **Access limitations in this phase.** These are recorded so the gaps are visible:
 
 - `cibeg.com` sits behind an Imperva CAPTCHA. I do not complete CAPTCHAs, so CIB's PDFs were not opened.
-- `cbe.org.eg` serves its pages to a browser, but it refused the EG-FinCSF v2.0 PDF to an automated download.
+- `cbe.org.eg` serves its pages to a browser, but it refused the EG-FinCSF v2.0 PDF to an automated download. The owner saved it from the browser; it is view-only (see 2.2).
 - `swift.com` returned 403 for the CSCF PDF.
 - PCI SSC documents require a licence acceptance.
 
@@ -52,7 +52,7 @@ The brief forbids inventing private information. This section therefore records 
 | # | Finding | Tag | Source |
 |---|---|---|---|
 | 2.1 | The CBE "issued and circulated" Egypt's first **Financial Cybersecurity Framework**. The first edition was circulated to the sector, not published. | [V] | S-025 |
-| 2.2 | The CBE has **launched the second edition, EG-FinCSF v2.0**. It has **388 cybersecurity controls**, is derived from **more than 38 international standards**, and uses a **three-phase, risk-based dynamic assessment methodology**. It is **publicly downloadable** (2026 PDF). | [V] (page); PDF **not read** | S-025, S-026 |
+| 2.2 | The CBE has **launched the second edition, EG-FinCSF v2.0**. It has **388 cybersecurity controls**, is derived from **more than 38 international standards**, and uses a **three-phase, risk-based dynamic assessment methodology**. It is **publicly downloadable** (2026 PDF, 262 pages). The publisher's PDF permissions allow **viewing only**: copying, text extraction and printing are disabled. | [V] (page); PDF **obtained, not text-read** (view-only, respected) | S-025, S-026 |
 | 2.3 | The CBE has published implementation guidelines alongside v2.0 on: Cyber Resilience, Exposure Risk Management, Container Security, Cloud Security, **Remote Access Security**, **Zero-Trust Principles**, AI/ML Security, Cybersecurity GRC | [V] | S-025 |
 | 2.4 | The CBE established the **first sectoral computer emergency response centre** for the financial sector, **EG-FinCIRT**. It is a FIRST and OIC-CERT member, has CBE contact details and has an incident-reporting channel. Its mission: improve the sector's cybersecurity posture, coordinate information sharing, mitigate cyber risk. | [V] (CBE page) / [C] (EG-FinCIRT page hosted on azurewebsites.net, linked to egfincirt.org.eg) | S-025, S-027 |
 | 2.5 | Personal Data Protection Law No. 151 of 2020, Article 3: the law does not apply to personal data held by the CBE and **entities under its control and supervision** (exceptions: money-transfer and exchange companies, which must observe CBE data rules). Banks' data obligations therefore flow through **CBE regulation**. Executive regulations: MCIT Decree 816 of 2025. | [C] (legal secondaries; the official Arabic text prevails) | S-038 |
@@ -87,7 +87,7 @@ The brief forbids inventing private information. This section therefore records 
 | Gap | Impact on requirements | Handling |
 |---|---|---|
 | CIB primary PDFs not opened (CAPTCHA) | Low. Figures only size the model, which carries about 2x headroom (DEC-009). | Owner may download AR25 and the FY25 release in their own browser; I then re-read them and upgrade [P\*] to [V]. |
-| EG-FinCSF v2.0 control text not read | Medium. Requirements reference the framework and its guideline topics, not its controls. | **Must be read before Phase 11** (security implementation). Owner download requested. |
+| EG-FinCSF v2.0 control text not read | Medium. Requirements reference the framework and its guideline topics, not its controls. | PDF obtained by the owner (S-026). Its permissions forbid text extraction, so the control mapping (TR-GEN-05) is done **by reading it in a viewer before Phase 11**, citing control IDs only. |
 | Branch count conflict (204 vs 214) | None. The design baseline is 210 and capacity is 400. | Recorded as conflicting (P3-03). |
 | PCI/SWIFT clause references are [K] | Low for Phase 3 | Re-checked against the standards before Phase 11 (P3-07). |
 | Availability and recovery targets are not public | High for Phase 4 | Proposed as assumptions in DEC-011; **owner approval needed**. |

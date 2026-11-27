@@ -1,0 +1,22 @@
+# RTM check (first-run) 2026-11-27T18:50:30+02:00
+# python: Python 3.14.4
+BRs: 26  TRs: 65  tests: 27  BR-TR links: 89
+BR coverage: 22/26
+tests used: 26/27 (allowed unreferenced: ['T-17'])
+FAIL  TR-GEN-01: level 'n/a' not allowed
+FAIL  TR-GEN-02: level 'n/a' not allowed
+FAIL  TR-GEN-03: level 'n/a' not allowed
+FAIL  TR-IP-01: level 'n/a' not allowed
+FAIL  TR-IP-02: level 'n/a' not allowed
+FAIL  TR-IP-03: level 'n/a' not allowed
+FAIL  TR-IP-04: level 'n/a' not allowed
+FAIL  TR-LAB-01: level 'n/a' not allowed
+FAIL  TR-LAB-02: level 'n/a' not allowed
+FAIL  TR-LAB-03: level 'n/a' not allowed
+FAIL  BR-02 (M) is not covered by any TR
+FAIL  BR-09 (M) is not covered by any TR
+FAIL  BR-10 (S) is not covered by any TR
+FAIL  BR-11 (M) is not covered by any TR
+wrote 02_Business_Requirements/Requirements_Traceability_Matrix.csv
+RESULT: FAIL
+# exit code: 1

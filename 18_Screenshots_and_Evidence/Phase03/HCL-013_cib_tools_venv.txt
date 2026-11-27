@@ -1,0 +1,4 @@
+﻿python 3.14.4 | pypdf 6.21.4 | cryptography 50.0.2
+Name: pypdf
+Version: 6.21.4
+Home-page: 

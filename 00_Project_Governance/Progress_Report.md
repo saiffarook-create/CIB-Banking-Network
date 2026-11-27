@@ -6,10 +6,10 @@ Last updated: **2026-11-27**
 
 | Phase | Title | Status | Gate evidence |
 |---|---|---|---|
-| 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
+| 0 | Workstation inspection and resource assessment | **Done.** Owner proceeded on the approved decisions (DEC-001, DEC-004, DEC-007) | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
 | 1 | Free software preparation and installation | **Done. Approved** (`PHASE-01_Examiner_Review.md`) | HCL-001 to HCL-011 |
 | 2 | Software verification and initial lab test | **Done. Approved with conditions**: 8 PASS, V-08 deferred, DEC-008 open | `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md` |
-| 3 | Research and business requirements | **In progress.** Done: research findings, business requirements (BR-01 to BR-26), technical requirements (TRs, tests T-01 to T-27). Remaining: `build_rtm.py` + traceability CSV (referenced but not yet written), source register S-025 to S-042, DEC-009/010/011 entries, examiner review | `01_Research/PHASE-03_Research_Findings.md`, `02_Business_Requirements/*` |
+| 3 | Research and business requirements | **Done. Approved with conditions**: owner decides DEC-009, DEC-010, DEC-011 before Phase 4 | `PHASE-03_Examiner_Review.md`, `01_Research/PHASE-03_Research_Findings.md`, `02_Business_Requirements/*` |
 | 4 | High-Level Architecture | Not started | — |
 | 5 | Physical and logical topology | Not started | — |
 | 6 | IP addressing, VLANs and VRFs | Not started | — |
@@ -39,14 +39,16 @@ Last updated: **2026-11-27**
 
 ## Waiting on the project owner
 
-| # | Item | Needed for |
+Phase 0 and Phase 1 owner items are all closed (DEC-001, DEC-004, DEC-007 approved and implemented).
+
+| # | Item | Needed before |
 |---|---|---|
-| 1 | ~~Approve or reject DEC-001~~: **approved 2026-11-27** | Phase 1 |
-| 2 | ~~Choose DEC-004~~: **approved 2026-11-27**, option (a): upgrade to 26H1u1 and keep the VMs. **Your action:** download the 26H1u1 Windows installer from the Broadcom Support Portal (free account). | Phase 1 |
-| 3 | Free C: to at least 25 GB. DEC-007 approved. **Copy and verify done (HCL-001)**: both VMs are on G: and D:, SHA-256 identical. The originals are deleted only after the boot test that follows the VMware upgrade, which takes C: to about 38 GB. | Phase 1 |
-| 4b | **Your action:** download the VMware Workstation Pro 26H1u1 Windows installer from the Broadcom Support Portal and tell me the file path | Phase 1 |
-| 4 | ~~Approve backups F.1~~: **done (HCL-002)**. The WSL export is verified. A restore point is impossible because System Protection is off on C:. Stage 2 relies on feature-level rollback instead. Decide on System Protection after C: has been freed. | Phase 1 |
-| 5 | Optional: check the Packet Tracer build on Skills for All | Phase 2 |
+| 1 | **DEC-009**: approve the scale model (210 branches / 1,450 ATMs baseline; 400 / 3,000 capacity) | Phase 4 |
+| 2 | **DEC-010**: approve the compliance baseline and put the CDE and SWIFT secure zone in scope | Phase 4 |
+| 3 | **DEC-011**: approve the availability and convergence targets | Phase 4 |
+| 4 | **DEC-008**: choose the lab persistence option (recommended: keep-alive helper) | Phase 7 |
+| 5 | Optional: save CIB's FY25 earnings release and 2025 annual report from your own browser, so the [P*] figures can be re-read (P3-01) | non-blocking |
+| 6 | Optional privacy choices: GNS3 crash reports (`report_errors = True`), Ubuntu Insights consent, System Protection on C:, deleting the unused GNS3 VMware zip | non-blocking |
 
 ## Phase 1 execution log
 
@@ -70,6 +72,13 @@ Last updated: **2026-11-27**
 - **Capacity (measured, replaces the Phase 0 estimate):** about 19 MiB of container memory per FRR router (about 21 MiB including kernel overhead); 30 routers deployed in 7.5 s and converged in about 15 s.
 - **New owner decision:** DEC-008, lab persistence when WSL idle-stops a distro (P2-01).
 
+## Phase 3 summary
+
+- **Research:** CIB public scale facts (tagged [P*], CIB's site is CAPTCHA-protected); CBE framework **EG-FinCSF v2.0** verified (388 controls, public, view-only PDF obtained); current versions of NIST CSF 2.0, PCI DSS v4.0.1, SWIFT CSCF v2026/v2027.
+- **Requirements:** 26 business requirements, 67 technical requirements, 27 tests. The traceability checker found 4 uncovered BRs on its first run; fixed; second run PASS (26/26 covered).
+- **Decisions proposed:** DEC-009 (scale), DEC-010 (compliance scope), DEC-011 (targets).
+- **Host change:** HCL-013, a user-level document-tools venv in CIB-Automation.
+
 ## Next engineering dependency
 
-Phase 3 (research and business requirements) is documentation work and does not depend on DEC-008. DEC-008 must be decided before Phase 7 builds the first long-running lab.
+**Phase 4 (High-Level Architecture) is blocked on DEC-009, DEC-010 and DEC-011.** Phase 4 must also settle the five platform challenges in `PHASE-03_Examiner_Review.md` §3 (routed access vs Layer 2, SD-WAN honesty, firewall failover platform, EVPN-VXLAN smoke test, guest breakout and MPLS encryption). DEC-008 is needed before Phase 7.

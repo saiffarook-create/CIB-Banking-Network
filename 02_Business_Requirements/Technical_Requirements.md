@@ -30,6 +30,7 @@
 
 - T-01 to T-18 are the brief's §12 test matrix, in its order.
 - T-19 to T-27 are added by this document (section 9).
+- **REVIEW** means the requirement is verified by the phase's examiner review, not by a lab test.
 
 ## 1. General engineering
 
@@ -38,6 +39,8 @@
 | TR-GEN-01 | Every device configuration file names the device, role, platform or image, OS version and validation level in its header | BR-26, BR-01 | brief §8 | T-27 | ALL | n/a |
 | TR-GEN-02 | Configurations contain only commands valid for the named platform and version, proven by loading them on that platform; otherwise the file is labelled DOC | BR-26 | brief §8 | T-27 | ALL | n/a |
 | TR-GEN-03 | A naming convention for sites, devices, interfaces, VLANs and VRFs is defined before Phase 6 and enforced by a validation script | BR-03, BR-21 | CSF:ID.AM | T-27 | ALL | n/a |
+| TR-GEN-04 | The HLD defines every site type (head office, PDC, DRDC, three branch tiers, off-site ATM, NOC, SOC) with its role, connectivity and representative lab instance | BR-02, BR-03 | brief §5 | REVIEW, T-01 | ALL | n/a |
+| TR-GEN-05 | Every security control in the security architecture (Phase 11) maps to at least one EG-FinCSF v2.0 control and one NIST CSF 2.0 category, with gaps listed | BR-11 | EGF; CSF | REVIEW | DOC | DOC |
 
 ## 2. IP addressing
 
@@ -93,7 +96,7 @@
 |---|---|---|---|---|---|---|
 | TR-DC-01 | Spine-and-leaf fabric with a Layer 3 underlay and ECMP; no single spine or leaf failure isolates a dual-homed service | BR-22 | CSF:PR.IR | T-12 | LAB4 | EMU |
 | TR-DC-02 | The underlay protocol (eBGP per RFC 7938, or OSPF) is selected in Phase 4 with documented trade-offs | BR-22 | RFC 7938 | T-07, T-08 | LAB4 | EMU |
-| TR-DC-03 | Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall | BR-12, BR-13, BR-14 | PCI:1; CSCF:1.1 | T-19, T-20 | LAB4 | EMU |
+| TR-DC-03 | Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall | BR-09, BR-10, BR-12, BR-13, BR-14 | PCI:1; CSCF:1.1 | T-19, T-20 | LAB4 | EMU |
 | TR-DC-04 | An EVPN-VXLAN overlay is used only if the emulation platform is proven to support it (FRR with Linux VXLAN, tested first); otherwise it is documented | BR-22 | RFC 7432, 8365 | T-01 | LAB4 | EMU/DOC |
 | TR-DC-05 | Server gateways are redundant (distributed anycast gateway or FHRP); a leaf or gateway failure is transparent to dual-homed servers | BR-22 | CSF:PR.IR | T-11 | LAB4 | EMU |
 | TR-DC-06 | The interconnect between the primary and DR data centres is routed; any Layer 2 stretch needs a documented application justification | BR-23 | CSF:PR.IR | T-21 | LAB6 | EMU |
@@ -108,8 +111,8 @@
 | TR-SEC-02 | The DMZ separates the Internet-facing presentation tier from the application tier; the Internet never reaches an internal zone directly | BR-06 | PCI:1; CSF:PR.IR | T-03 | LAB5 | EMU |
 | TR-SEC-03 | Firewalls enforce zone-based, default-deny policy; every rule records its source, destination, service, owner and business reason in the policy matrix | BR-14, BR-16 | PCI:1; EGF:Zero-Trust | T-03 | LAB5 | EMU |
 | TR-SEC-04 | Intrusion detection or prevention inspects the Internet edge and the entrances to restricted zones (open-source engine; platform confirmed in Phase 4) | BR-19 | PCI:11; CSF:DE.CM | T-24 | LAB5 | EMU/DOC |
-| TR-SEC-05 | The CDE admits only approved flows; segmentation is tested from every other zone | BR-12 | PCI:1, 11; CSF:PR.IR | T-19 | LAB5 | EMU |
-| TR-SEC-06 | The SWIFT secure zone is a separate zone: entry via jump server only, no Internet access, MFA, administrator and operator paths separated, back-office data flows protected | BR-13 | CSCF:1.1, 1.4, 2.1, 2.4, 4.2 | T-20 | LAB5 | EMU |
+| TR-SEC-05 | The CDE admits only approved flows; segmentation is tested from every other zone | BR-10, BR-12 | PCI:1, 11; CSF:PR.IR | T-19 | LAB5 | EMU |
+| TR-SEC-06 | The SWIFT secure zone is a separate zone: entry via jump server only, no Internet access, MFA, administrator and operator paths separated, back-office data flows protected | BR-09, BR-13 | CSCF:1.1, 1.4, 2.1, 2.4, 4.2 | T-20 | LAB5 | EMU |
 | TR-SEC-07 | Device administration uses TACACS+ (or RADIUS where TACACS+ is unsupported) with per-user accounts and command authorisation where supported; a local account is used only when AAA is unreachable | BR-15 | PCI:8; CSF:PR.AA | T-24 | LAB5 | EMU |
 | TR-SEC-08 | Management plane: SSHv2 only (no Telnet or HTTP), SNMPv3 authPriv only, management ACLs, control-plane protection where the platform supports it | BR-15 | PCI:2; CSF:PR.PS | T-14 | LAB5 | EMU/SIM |
 | TR-SEC-09 | Privileged access goes through jump hosts with MFA; administration protocols are denied from user and branch zones | BR-15, BR-16 | EGF:Remote Access Security; PCI:8 | T-14 | LAB5 | EMU |

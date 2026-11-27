@@ -8,15 +8,18 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 
 | Phase | Title | Status |
 |---|---|---|
-| 0 | Workstation inspection and resource assessment | **Submitted for owner review** (approved with conditions by the examiner) |
-| 1 | Free software preparation and installation | Blocked: waiting on C: free space (DEC-007) and backups (DEC-001 and DEC-004 approved) |
-| 2 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
+| 0 | Workstation inspection and resource assessment | **Done** |
+| 1 | Free software preparation and installation | **Done. Approved** |
+| 2 | Software verification and initial lab test | **Done. Approved with conditions** (8 of 9 tests PASS; V-08 moved to Phase 7) |
+| 3 | Research and business requirements | **Done. Approved with conditions** (owner decides DEC-009 to DEC-011 before Phase 4) |
+| 4 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:
 
-- [Phase 0 assessment](00_Project_Governance/PHASE-00_Workstation_Assessment.md)
-- [Phase 0 review](00_Project_Governance/PHASE-00_Examiner_Review.md)
+- [Progress report](00_Project_Governance/Progress_Report.md)
 - [Decision log](00_Project_Governance/Decision_Log.md)
+- [Business requirements](02_Business_Requirements/Business_Requirements.md) and [technical requirements](02_Business_Requirements/Technical_Requirements.md)
+- [Phase 2 test report](15_Testing/phase2/PHASE-02_Test_Report_and_Review.md) and [Phase 3 review](00_Project_Governance/PHASE-03_Examiner_Review.md)
 
 ## Lab platform (DEC-001, approved 2026-11-27)
 

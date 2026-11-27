@@ -1,0 +1,97 @@
+BR_ID,BR_Priority,TR_ID,Tests,Lab,Level,Standards,TR_Text
+BR-01,M,TR-GEN-01,T-27,ALL,n/a,brief §8,"Every device configuration file names the device, role, platform or image, OS version and validation level in its header"
+BR-01,M,TR-IP-04,T-23,ALL,n/a,"RFC 5737, 5398, 6996","Simulated ""public"" addresses use RFC 5737 documentation ranges; external ASNs use RFC 5398; internal ASNs use RFC 6996 private ranges"
+BR-02,M,TR-GEN-04,REVIEW T-01,ALL,n/a,brief §5,"The HLD defines every site type (head office, PDC, DRDC, three branch tiers, off-site ATM, NOC, SOC) with its role, connectivity and representative lab instance"
+BR-03,M,TR-AUT-04,T-27,ALL,EMU,brief §8,Configurations are generated from templates and a source of truth
+BR-03,M,TR-BRN-01,T-27,LAB3,EMU,CVD (S-037),One configuration template per branch tier; any branch is generated from its template plus site variables
+BR-03,M,TR-GEN-03,T-27,ALL,n/a,CSF:ID.AM,"A naming convention for sites, devices, interfaces, VLANs and VRFs is defined before Phase 6 and enforced by a validation script"
+BR-03,M,TR-GEN-04,REVIEW T-01,ALL,n/a,brief §5,"The HLD defines every site type (head office, PDC, DRDC, three branch tiers, off-site ATM, NOC, SOC) with its role, connectivity and representative lab instance"
+BR-03,M,TR-IP-01,T-23,ALL,n/a,RFC 1918,"Internal addressing uses RFC 1918 space only, allocated hierarchically by region, site and function, so that each site and each region is one summary"
+BR-03,M,TR-IP-02,T-23,ALL,n/a,CSF:ID.AM,No prefix overlaps or duplicates anywhere in the plan; an automated check enforces this before any change
+BR-03,M,TR-IP-05,T-23,DOC,DOC,DEC-009,"The plan is sized to design capacity: 400 branches, 3,000 ATMs, 5,000 head-office endpoints"
+BR-03,M,TR-WAN-05,T-15,LAB2,EMU,CSF:PR.IR,Routes are summarised at site and regional boundaries according to the Phase 6 plan; summaries cannot create black holes when a component prefix is lost
+BR-04,M,TR-BRN-06,T-01 T-04,LAB6,EMU,CSF:PR.IR,Teller and staff endpoints reach data-centre applications across the WAN with defined paths and QoS class
+BR-04,M,TR-WAN-07,T-26,LAB2,EMU/DOC,CSF:PR.IR,"Traffic is classified and DSCP-marked at the branch edge and queued on WAN egress (at least voice, transactional/ATM, interactive, bulk, scavenger); ATM and payment traffic is protected under congestion"
+BR-05,S,TR-BRN-06,T-01 T-04,LAB6,EMU,CSF:PR.IR,Teller and staff endpoints reach data-centre applications across the WAN with defined paths and QoS class
+BR-06,M,TR-SEC-01,T-10 T-13,LAB2,EMU,CSF:PR.IR,"The Internet edge has two ISPs, two edge routers, eBGP to both ISPs with inbound and outbound policy, and a firewall pair between the edge and the DMZ"
+BR-06,M,TR-SEC-02,T-03,LAB5,EMU,PCI:1; CSF:PR.IR,The DMZ separates the Internet-facing presentation tier from the application tier; the Internet never reaches an internal zone directly
+BR-07,M,TR-WAN-07,T-26,LAB2,EMU/DOC,CSF:PR.IR,"Traffic is classified and DSCP-marked at the branch edge and queued on WAN egress (at least voice, transactional/ATM, interactive, bulk, scavenger); ATM and payment traffic is protected under congestion"
+BR-07,M,TR-WAN-10,T-05,LAB3,EMU,"PCI:1, 4","Off-site ATMs use two independent transports (one cellular), always encrypted, reaching only the ATM host zone"
+BR-08,M,TR-SEC-10,T-03,LAB6,EMU,EGF:Remote Access Security; CSF:GV.SC,"Each external party (payment rails, SWIFT, card networks, vendors) has its own firewalled partner zone; vendor remote access is brokered and recorded"
+BR-09,M,TR-DC-03,T-19 T-20,LAB4,EMU,PCI:1; CSCF:1.1,"Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall"
+BR-09,M,TR-SEC-06,T-20,LAB5,EMU,"CSCF:1.1, 1.4, 2.1, 2.4, 4.2","The SWIFT secure zone is a separate zone: entry via jump server only, no Internet access, MFA, administrator and operator paths separated, back-office data flows protected"
+BR-10,S,TR-DC-03,T-19 T-20,LAB4,EMU,PCI:1; CSCF:1.1,"Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall"
+BR-10,S,TR-SEC-05,T-19,LAB5,EMU,"PCI:1, 11; CSF:PR.IR",The CDE admits only approved flows; segmentation is tested from every other zone
+BR-11,M,TR-GEN-05,REVIEW,DOC,DOC,EGF; CSF,"Every security control in the security architecture (Phase 11) maps to at least one EG-FinCSF v2.0 control and one NIST CSF 2.0 category, with gaps listed"
+BR-12,M (if BR-10),TR-DC-03,T-19 T-20,LAB4,EMU,PCI:1; CSCF:1.1,"Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall"
+BR-12,M (if BR-10),TR-SEC-05,T-19,LAB5,EMU,"PCI:1, 11; CSF:PR.IR",The CDE admits only approved flows; segmentation is tested from every other zone
+BR-13,M,TR-DC-03,T-19 T-20,LAB4,EMU,PCI:1; CSCF:1.1,"Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall"
+BR-13,M,TR-SEC-06,T-20,LAB5,EMU,"CSCF:1.1, 1.4, 2.1, 2.4, 4.2","The SWIFT secure zone is a separate zone: entry via jump server only, no Internet access, MFA, administrator and operator paths separated, back-office data flows protected"
+BR-14,M,TR-BRN-02,T-02 T-03 T-05,LAB3,EMU,CSF:PR.IR; EGF:Zero-Trust,"Branch zones (teller, staff, ATM, POS, voice, CCTV/IoT, printers, guest, management) are separate segments with default-deny policy between them"
+BR-14,M,TR-BRN-03,T-06,LAB3,EMU,CSF:PR.IR,"Guest wireless reaches the Internet only (local breakout through a firewall, or tunnelled to the DMZ; chosen in Phase 4) and never reaches an internal zone"
+BR-14,M,TR-BRN-04,T-03,LAB3,EMU,CSF:PR.IR,CCTV and IoT devices reach only their recorder or management platform
+BR-14,M,TR-CAM-06,T-03,LAB1,SIM,"CSF:PR.PS; PCI:1, 2","User ports enforce DHCP snooping, Dynamic ARP Inspection and port security or 802.1X/MAB; the native VLAN carries no user traffic; unused ports are shut down and parked"
+BR-14,M,TR-CAM-07,T-06,LAB3,EMU/DOC,CSF:PR.AA; EGF:Zero-Trust,Wired and wireless network access control uses 802.1X with RADIUS; the corporate SSID uses 802.1X; the guest SSID maps to the guest zone
+BR-14,M,TR-DC-03,T-19 T-20,LAB4,EMU,PCI:1; CSCF:1.1,"Each security zone (production applications, CDE, SWIFT, partner, management) is its own VRF; traffic between VRFs passes only through a firewall"
+BR-14,M,TR-SEC-03,T-03,LAB5,EMU,PCI:1; EGF:Zero-Trust,"Firewalls enforce zone-based, default-deny policy; every rule records its source, destination, service, owner and business reason in the policy matrix"
+BR-15,M,TR-BRN-05,T-14,LAB3,EMU,CSF:PR.AA,Branch devices are managed only through the management zone or out-of-band path
+BR-15,M,TR-CAM-06,T-03,LAB1,SIM,"CSF:PR.PS; PCI:1, 2","User ports enforce DHCP snooping, Dynamic ARP Inspection and port security or 802.1X/MAB; the native VLAN carries no user traffic; unused ports are shut down and parked"
+BR-15,M,TR-OPS-04,T-14,LAB6,EMU,CSF:PR.IR,An out-of-band management network stays reachable when the production network fails
+BR-15,M,TR-SEC-07,T-24,LAB5,EMU,PCI:8; CSF:PR.AA,Device administration uses TACACS+ (or RADIUS where TACACS+ is unsupported) with per-user accounts and command authorisation where supported; a local account is used only when AAA is unreachable
+BR-15,M,TR-SEC-08,T-14,LAB5,EMU/SIM,PCI:2; CSF:PR.PS,"Management plane: SSHv2 only (no Telnet or HTTP), SNMPv3 authPriv only, management ACLs, control-plane protection where the platform supports it"
+BR-15,M,TR-SEC-09,T-14,LAB5,EMU,EGF:Remote Access Security; PCI:8,Privileged access goes through jump hosts with MFA; administration protocols are denied from user and branch zones
+BR-16,S,TR-BRN-02,T-02 T-03 T-05,LAB3,EMU,CSF:PR.IR; EGF:Zero-Trust,"Branch zones (teller, staff, ATM, POS, voice, CCTV/IoT, printers, guest, management) are separate segments with default-deny policy between them"
+BR-16,S,TR-CAM-07,T-06,LAB3,EMU/DOC,CSF:PR.AA; EGF:Zero-Trust,Wired and wireless network access control uses 802.1X with RADIUS; the corporate SSID uses 802.1X; the guest SSID maps to the guest zone
+BR-16,S,TR-SEC-03,T-03,LAB5,EMU,PCI:1; EGF:Zero-Trust,"Firewalls enforce zone-based, default-deny policy; every rule records its source, destination, service, owner and business reason in the policy matrix"
+BR-16,S,TR-SEC-09,T-14,LAB5,EMU,EGF:Remote Access Security; PCI:8,Privileged access goes through jump hosts with MFA; administration protocols are denied from user and branch zones
+BR-16,S,TR-SEC-11,T-03,LAB5,EMU,CSF:DE.CM,Internal zones resolve DNS only through internal resolvers with malicious-domain filtering; direct outbound DNS is blocked
+BR-17,M,TR-SEC-12,T-18,LAB2,EMU,PCI:4; CSF:PR.DS,Traffic on untrusted networks uses strong encryption (IPsec or TLS) with current algorithms only
+BR-17,M,TR-WAN-02,T-18,LAB2,EMU,PCI:4; CSF:PR.DS,All bank traffic over Internet or cellular transport is encrypted with IPsec; whether to encrypt over carrier MPLS is decided in Phase 4 (encryption recommended)
+BR-17,M,TR-WAN-10,T-05,LAB3,EMU,"PCI:1, 4","Off-site ATMs use two independent transports (one cellular), always encrypted, reaching only the ATM host zone"
+BR-18,M,TR-SEC-10,T-03,LAB6,EMU,EGF:Remote Access Security; CSF:GV.SC,"Each external party (payment rails, SWIFT, card networks, vendors) has its own firewalled partner zone; vendor remote access is brokered and recorded"
+BR-19,M,TR-OPS-01,T-24,LAB5,EMU,PCI:10; CSF:DE.CM,"All devices send timestamped logs to a central SIEM; retention is at least 12 months, with 3 months immediately available"
+BR-19,M,TR-OPS-03,T-07,LAB6,EMU,CSF:DE.CM,"The NOC monitors interfaces, routing adjacencies and resources over SNMPv3 or streaming telemetry, with alarms"
+BR-19,M,TR-SEC-04,T-24,LAB5,EMU/DOC,PCI:11; CSF:DE.CM,Intrusion detection or prevention inspects the Internet edge and the entrances to restricted zones (open-source engine; platform confirmed in Phase 4)
+BR-20,S,TR-OPS-01,T-24,LAB5,EMU,PCI:10; CSF:DE.CM,"All devices send timestamped logs to a central SIEM; retention is at least 12 months, with 3 months immediately available"
+BR-20,S,TR-OPS-02,T-25,LAB5,EMU,PCI:10; CSF:DE.CM,"All devices synchronise to at least two internal NTP sources, authenticated where supported"
+BR-20,S,TR-OPS-07,T-18,ALL,EMU,CSF:RS.AN,Packet capture is available at key points to produce incident evidence
+BR-21,M,TR-AUT-01,T-27,LAB6,EMU,CSF:ID.AM,An interface inventory is generated from the running devices
+BR-21,M,TR-AUT-02,T-07 T-08,ALL,EMU,CSF:DE.CM,"Routing state (adjacencies, expected prefixes) is checked automatically"
+BR-21,M,TR-AUT-04,T-27,ALL,EMU,brief §8,Configurations are generated from templates and a source of truth
+BR-21,M,TR-BRN-01,T-27,LAB3,EMU,CVD (S-037),One configuration template per branch tier; any branch is generated from its template plus site variables
+BR-21,M,TR-GEN-03,T-27,ALL,n/a,CSF:ID.AM,"A naming convention for sites, devices, interfaces, VLANs and VRFs is defined before Phase 6 and enforced by a validation script"
+BR-21,M,TR-IP-02,T-23,ALL,n/a,CSF:ID.AM,No prefix overlaps or duplicates anywhere in the plan; an automated check enforces this before any change
+BR-21,M,TR-OPS-05,T-22,LAB6,EMU,"CSF:PR.DS, RC.RP","Configuration backups are automated, versioned in Git and proven restorable"
+BR-21,M,TR-OPS-06,T-23 T-27,ALL,EMU,CSF:PR.PS,"Changes are validated before deployment: platform syntax, IP-plan conformance and policy checks"
+BR-22,M,TR-CAM-01,T-11 T-12,LAB1,EMU/SIM,CSF:PR.IR,Redundant core and redundant distribution: no single device or link failure isolates a building or access block
+BR-22,M,TR-CAM-02,T-12,LAB1,EMU/SIM,CVD (S-037),The access model (routed access vs Layer 2 access with a first-hop redundancy protocol) is selected in Phase 4 by documented trade-off; a Layer 2 domain never spans more than one access block
+BR-22,M,TR-CAM-03,T-11,LAB1,SIM/EMU,CSF:PR.IR,"Where Layer 2 access is used, gateways are redundant (HSRP on Cisco, VRRP on FRR/Linux) and the active gateway is aligned with the spanning-tree root"
+BR-22,M,TR-CAM-04,T-12,LAB1,SIM,CSF:PR.IR,"Spanning tree (Rapid-PVST+ or MST, chosen in Phase 4) has deterministic root placement, BPDU Guard on edge ports and Root Guard on distribution downlinks"
+BR-22,M,TR-CAM-05,T-12,LAB1,SIM/EMU,IEEE 802.1AX,Layer 2 uplinks are bundled with LACP; routed uplinks use equal-cost multipath
+BR-22,M,TR-DC-01,T-12,LAB4,EMU,CSF:PR.IR,Spine-and-leaf fabric with a Layer 3 underlay and ECMP; no single spine or leaf failure isolates a dual-homed service
+BR-22,M,TR-DC-02,T-07 T-08,LAB4,EMU,RFC 7938,"The underlay protocol (eBGP per RFC 7938, or OSPF) is selected in Phase 4 with documented trade-offs"
+BR-22,M,TR-DC-04,T-01,LAB4,EMU/DOC,"RFC 7432, 8365","An EVPN-VXLAN overlay is used only if the emulation platform is proven to support it (FRR with Linux VXLAN, tested first); otherwise it is documented"
+BR-22,M,TR-DC-05,T-11,LAB4,EMU,CSF:PR.IR,Server gateways are redundant (distributed anycast gateway or FHRP); a leaf or gateway failure is transparent to dual-homed servers
+BR-22,M,TR-OPS-04,T-14,LAB6,EMU,CSF:PR.IR,An out-of-band management network stays reachable when the production network fails
+BR-22,M,TR-WAN-01,T-09 T-11,LAB2,EMU,CSF:PR.IR,Every branch has two independent WAN transports; large branches also have two routers
+BR-22,M,TR-WAN-03,T-16,LAB2,EMU,CSF:PR.IR,Branches advertise only their own site summary and receive only a default route and DC/HO summaries; a branch can never become transit
+BR-22,M,TR-WAN-04,T-16,LAB2,EMU,RFC 8212,Every WAN and external routing boundary has explicit import and export policy (prefix lists and route maps); eBGP without policy exchanges nothing (RFC 8212)
+BR-22,M,TR-WAN-05,T-15,LAB2,EMU,CSF:PR.IR,Routes are summarised at site and regional boundaries according to the Phase 6 plan; summaries cannot create black holes when a component prefix is lost
+BR-23,M,TR-DC-06,T-21,LAB6,EMU,CSF:PR.IR,The interconnect between the primary and DR data centres is routed; any Layer 2 stretch needs a documented application justification
+BR-23,M,TR-DC-07,T-21,LAB6,EMU,DEC-011; CSF:RC.RP,"After DR activation, service prefixes are advertised from the DR data centre and WAN and Internet paths follow within 5 minutes"
+BR-23,M,TR-DC-08,T-21,DOC,DOC,DEC-011,The replication path between data centres is separated from user traffic and sized for the RPO target
+BR-24,M,TR-SEC-01,T-10 T-13,LAB2,EMU,CSF:PR.IR,"The Internet edge has two ISPs, two edge routers, eBGP to both ISPs with inbound and outbound policy, and a firewall pair between the edge and the DMZ"
+BR-24,M,TR-WAN-01,T-09 T-11,LAB2,EMU,CSF:PR.IR,Every branch has two independent WAN transports; large branches also have two routers
+BR-24,M,TR-WAN-03,T-16,LAB2,EMU,CSF:PR.IR,Branches advertise only their own site summary and receive only a default route and DC/HO summaries; a branch can never become transit
+BR-24,M,TR-WAN-06,T-08 T-09,LAB2,EMU,DEC-011,"Failure detection is fast enough to meet the 5-second WAN target (BFD where supported, tuned timers elsewhere)"
+BR-24,M,TR-WAN-08,T-09,LAB2,EMU/DOC,brief §7B,"SD-WAN concepts (transport independence, application-aware path selection, central policy) are demonstrated with open components and documented against vendor SD-WAN; no vendor SD-WAN controller is emulated because none is free"
+BR-24,M,TR-WAN-09,T-09,LAB2,EMU,DEC-011,Each traffic class has a preferred transport; traffic moves on failure and returns after a hold-down without flapping
+BR-25,M,TR-IP-03,T-23,ALL,n/a,DEC-006,Lab address space must not overlap the existing lab subnets on this host (172.20.20.0/24 mora; 172.31.254.0/24 and 172.31.255.0/24 test labs) or active WSL/Hyper-V NAT ranges
+BR-25,M,TR-LAB-01,T-01,ALL,n/a,V-09,"Each lab fits the host budget: at most 10 GB of WSL memory, leaving at least 8 GB of host RAM free (Phase 2: about 21 MiB per FRR node)"
+BR-25,M,TR-WAN-08,T-09,LAB2,EMU/DOC,brief §7B,"SD-WAN concepts (transport independence, application-aware path selection, central policy) are demonstrated with open components and documented against vendor SD-WAN; no vendor SD-WAN controller is emulated because none is free"
+BR-26,M,TR-AUT-02,T-07 T-08,ALL,EMU,CSF:DE.CM,"Routing state (adjacencies, expected prefixes) is checked automatically"
+BR-26,M,TR-AUT-03,T-01,ALL,EMU,brief §12,An automated connectivity test suite writes evidence files
+BR-26,M,TR-GEN-01,T-27,ALL,n/a,brief §8,"Every device configuration file names the device, role, platform or image, OS version and validation level in its header"
+BR-26,M,TR-GEN-02,T-27,ALL,n/a,brief §8,"Configurations contain only commands valid for the named platform and version, proven by loading them on that platform; otherwise the file is labelled DOC"
+BR-26,M,TR-LAB-02,T-27,ALL,n/a,brief §9,"Each lab states, per function, whether it is EMU, SIM or DOC"
+BR-26,M,TR-LAB-03,T-01,ALL,n/a,DEC-008,Lab persistence follows DEC-008

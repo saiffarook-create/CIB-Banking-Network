@@ -19,6 +19,7 @@ This log records every change made to the lab workstation. Each entry links to i
 | HCL-010 | 2026-11-27 | **GNS3 connected to the GNS3 VM (Hyper-V).** Cleared duplicate and admin-elevated GNS3 instances. Local server on localhost:3080. **V-02 PASS: KVM available inside the GNS3 VM** with VBS/HVCI on. | Owner | — | `Phase01/HCL-010_gns3_gui_to_vm.txt`, `HCL-010_*.jpg` | Preferences → GNS3 VM → untick Enable |
 | HCL-011 | 2026-11-27 | **WSL tuning + CIB-Automation.** `.wslconfig` created (14 GB, 10 CPU, 2 GB swap on D:). Ubuntu 26.04 "CIB-Automation" on D:, user `dell` (owner-set password). Ansible 15.0.0 / core 2.22.0 in a venv on Python 3.14.4: ping OK. | Owner | — | `Phase01/HCL-011_wsl_and_ansible.txt` | Delete `.wslconfig`; `wsl --unregister CIB-Automation` |
 | HCL-012 | 2026-11-27 | **Phase 2 test footprint.** Containerlab distro: image `quay.io/frrouting/frr:10.7.1` pulled (197 MB, digest `sha256:e995beaa…54d2`); `/root/cib-labs/` created; all CIB labs destroyed afterwards (0 `cib-*` containers or networks left). The owner's mora lab was untouched (started and stopped by WSL as before). The GNS3 VM was shut down gracefully. | Owner ("Start Phase 2") | — | `Phase02/*`, `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md` | `docker rmi quay.io/frrouting/frr:10.7.1`; `rm -rf /root/cib-labs` |
+| HCL-013 | 2026-11-27 | **Document-tools venv.** CIB-Automation, user `dell` (no root): `~/venvs/cib-tools` with pypdf 6.21.4 and cryptography 50.0.2 from PyPI, used to inspect PDF permissions. The Ansible venv is untouched. | Owner ("continue phase 3") | — | `Phase03/HCL-013_cib_tools_venv.txt`, `Phase03/EG-FinCSF_v2_permissions.txt` | `rm -rf ~/venvs/cib-tools` |
 
 ## 2. Device configuration version history
 
@@ -34,3 +35,5 @@ Format, per device file in `09_Device_Configurations/`:
 | Version | Date | Content |
 |---|---|---|
 | 0.1.0 | 2026-11-27 | Phase 0: repository skeleton, workstation assessment, examiner review, decision log, source register, host inventory tooling |
+| 0.2.0 | 2026-11-27 | Phases 1–2: lab platform installed (HCL-001 to HCL-012), platform tests V-01 to V-09, Phase 1 and Phase 2 reviews |
+| 0.3.0 | 2026-11-27 | Phase 3: research findings, business and technical requirements, traceability checker and matrix, DEC-009 to DEC-011, Phase 3 review |

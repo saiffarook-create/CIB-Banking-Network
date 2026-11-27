@@ -12,6 +12,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
 | DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved and implemented**: copy verified (HCL-001); both boot tests passed (HCL-007); originals deleted with owner confirmation (HCL-008) | 2026-11-27 |
 | DEC-008 | Containerlab lab persistence vs. WSL idle shutdown (P2-01) | 2 | **Proposed, owner choice** (needed before Phase 7) | 2026-11-27 |
+| DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
+| DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
+| DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Proposed**: owner approval needed before Phase 4 | 2026-11-27 |
 
 ---
 
@@ -165,3 +168,51 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Validation approach | V-04 persistence re-run under the chosen option, after more than 60 s with no other session attached. |
 | Sources | Phase 2 evidence `V-04_clab_smoke_verify.txt`, `V-04_clab_smoke_persistence.txt`; S-020 (Microsoft Learn, WSL advanced settings; re-read the `[general]` section before applying option b). |
 | Approval | **Proposed.** Owner decision needed before Phase 7. |
+
+## DEC-009: Fictional "Reference Bank" and scale model
+
+| Field | Content |
+|---|---|
+| Design objective | Size every later design (addressing, summarisation, hub capacity) for a bank of CIB's public scale, without describing CIB's real network. |
+| Business requirement | BR-01, BR-02, BR-03. The brief requires a design that represents hundreds of branches without emulating them all. |
+| Technical reasoning | Public figures [P*]: 204 branches + 10 units (FY25 release) or 214 (AR25), 1,434 ATMs, 2.5 million customers, more than 2.0 million digital users (S-029, S-030). Sizing to about 2x the baseline means the address plan and summary boundaries survive growth without renumbering, which is the costliest change in a bank network. |
+| Alternatives considered | (a) Size to today's figures exactly: no growth room, renumbering later. (b) Size to an arbitrary large number (for example 1,000 branches): wastes address space and makes summaries meaningless. |
+| Selected approach | Baseline 210 branches (20 large / 130 standard / 60 small, tier split assumed) and 1,450 ATMs (870 at branches / 580 off-site, assumed); design capacity 400 branches and 3,000 ATMs; head office about 3,000 endpoints, capacity 5,000. The organisation is a fictional "Reference Bank". |
+| Advantages | Realistic scale; growth room; the 204-vs-214 source conflict becomes irrelevant; no CIB-confidential claim. |
+| Disadvantages | Tier split and ATM placement are assumptions, not facts; a real bank would size from its asset inventory. |
+| Failure scenarios | Growth beyond capacity: the hierarchical plan (Phase 6) must reserve a further block so a second region can be added without renumbering. |
+| Validation approach | T-23 (IP plan validation at capacity); examiner review in Phase 6. |
+| Sources | S-029, S-030, S-031; `02_Business_Requirements/Business_Requirements.md` §2 |
+| Approval | **Proposed.** Owner approval needed before Phase 4. |
+
+## DEC-010: Compliance baseline and restricted-zone scope
+
+| Field | Content |
+|---|---|
+| Design objective | Fix which frameworks, at which versions, the security architecture must satisfy, and whether the card and SWIFT environments are in scope. |
+| Business requirement | BR-09 to BR-13; brief §6 and §7E ("treat PCI and SWIFT as restricted environments ... when included in scope"). |
+| Technical reasoning | EG-FinCSF v2.0 is the CBE's current framework for the sector [V] (S-025). NIST CSF 2.0 is public and stable, so it is a good shared taxonomy [P*]. PCI DSS v4.0.1 is the only current PCI DSS version [P*]. CSCF v2026 governs the attestation window open since 2026-07-01; v2027 (published 2026-07) applies from the 2027 cycle [P*]/[C]. Including the CDE and the SWIFT secure zone forces real segmentation engineering and testing (T-19, T-20), which is the core skill a bank network must demonstrate. |
+| Alternatives considered | (a) Exclude CDE and SWIFT: a simpler design that misses the hardest banking requirements. (b) Include only one of them. (c) Target CSCF v2027 now: it is not yet the attested version. |
+| Selected approach | **EG-FinCSF v2.0** primary; **NIST CSF 2.0** taxonomy; **PCI DSS v4.0.1** CDE in scope (card issuing and POS acquiring); **SWIFT CSCF v2026** secure zone in scope, with the v2027 delta (Secrets and Keys Vault) reviewed in Phase 11. The SWIFT architecture type is chosen in Phase 4; a locally hosted secure zone is recommended because it exercises the segmentation controls. |
+| Advantages | Covers the regulator's framework and both industry regimes; every restricted zone gets a testable boundary. |
+| Disadvantages | More zones, more firewall policy and more tests. The EG-FinCSF text is view-only (S-026), so control mapping is manual. |
+| Failure scenarios | Framework revised mid-project: the source register records versions, and Phase 15 re-checks them. |
+| Validation approach | TR-GEN-05 mapping review; tests T-19 and T-20. |
+| Sources | S-025, S-026, S-033, S-034, S-035, S-036 |
+| Approval | **Proposed.** Owner approval needed before Phase 4. |
+
+## DEC-011: Service-level and convergence targets
+
+| Field | Content |
+|---|---|
+| Design objective | Turn "highly available" into numbers that later tests can pass or fail. |
+| Business requirement | BR-22, BR-23, BR-24. |
+| Technical reasoning | CIB's real targets are not public, so these are engineering assumptions. Detection drives convergence: sub-second targets need BFD or fast hellos, and multi-second WAN targets allow transport-level detection. Inbound Internet convergence depends on global BGP and is outside the bank's control, so it is documented and not emulated. |
+| Alternatives considered | (a) No numeric targets: tests could never fail. (b) Aggressive sub-second targets everywhere: unrealistic over carrier WAN and the Internet. |
+| Selected approach | Tier-1 path availability 99.99 %; branch 99.95 % (large/standard) or 99.9 % (small); campus and DC failover ≤ 1 s; branch WAN ≤ 5 s; ISP outbound ≤ 5 s, inbound ≤ 3 min (documented); DR re-routing ≤ 5 min after activation; application RTO 2 h / RPO 15 min owned by the BCP. Full table: `Business_Requirements.md` §4. |
+| Advantages | Every resilience test has a pass/fail threshold; targets match what the emulation can measure. |
+| Disadvantages | Assumed, not derived from a business-impact analysis. |
+| Failure scenarios | Emulated convergence differs from hardware (software forwarding, container timing). Results are reported with that caveat, and thresholds are not silently relaxed. |
+| Validation approach | T-07 to T-13 and T-21, with 10 ms probe loss measurement. |
+| Sources | Business requirements §4; Phase 2 V-04/V-09 timing |
+| Approval | **Proposed.** Owner approval needed before Phase 4. |

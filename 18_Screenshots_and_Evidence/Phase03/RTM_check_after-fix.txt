@@ -1,0 +1,8 @@
+# RTM check (after-fix) 2026-11-27T18:51:10+02:00
+# python: Python 3.14.4
+BRs: 26  TRs: 67  tests: 27  BR-TR links: 96
+BR coverage: 26/26
+tests used: 26/27 (allowed unreferenced: ['T-17'])
+wrote 02_Business_Requirements/Requirements_Traceability_Matrix.csv
+RESULT: PASS
+# exit code: 0

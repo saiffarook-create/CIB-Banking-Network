@@ -1,0 +1,11 @@
+﻿encrypted: True
+opens with empty user password: USER_PASSWORD
+  PRINT                        NOT allowed
+  MODIFY                       NOT allowed
+  EXTRACT                      NOT allowed
+  ADD_OR_MODIFY                NOT allowed
+  FILL_FORM_FIELDS             NOT allowed
+  EXTRACT_TEXT_AND_GRAPHICS    NOT allowed
+  ASSEMBLE_DOC                 NOT allowed
+  PRINT_TO_REPRESENTATION      NOT allowed
+pages: 262
