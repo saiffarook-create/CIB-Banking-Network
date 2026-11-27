@@ -1,0 +1,24 @@
+CIB-Banking-Network :: HCL-007  DEC-007 stage 2: boot test of relocated VMs, attempt 1
+Checked  : 2026-11-27 02:46 (UTC+02:00), after the owner reported "Both VMs booted"
+Result   : NOT VERIFIED. No evidence that either VM was powered on. The originals stay (deletion blocked).
+
+Evidence
+  - No vmware*.log written after 02:40 in G:\VMs\arian747, D:\VMs\Windows 7 x64, the OneDrive originals
+    or the Kali folder. Any power-on, including a failed one once vmx starts, writes a new vmware.log.
+    Newest logs are still the 2025 ones (VMware 17.6.3, build-24583834).
+  - No uuid.action entry in either relocated .vmx (it would be written when "I Moved It" is answered).
+  - No vmware-vmx process running.
+  - The VMware UI was used: preferences.ini 02:46:13, inventory.vmls 02:46:14.
+  - Library (inventory.vmls) now holds: Kali (E:), arian747 at the OneDrive ORIGINAL path (stale entry
+    not removed), and D:\VMs\Windows 7 x64 (new path added). G:\VMs\arian747 is not in the library.
+  - G:\VMs\arian747\arian747.vmx was modified at 02:45:54 by VMware on open. The only differences from
+    the original .vmx are encryptedVM.guid and encryption.data (values not recorded).
+    => arian747 is an ENCRYPTED VM (VMware VM encryption, typically enabled for the vTPM that a
+       Windows 11 guest needs). VMware re-wrapped the copy's encryption block on open, so the copy is
+       no longer byte-identical to the verified HCL-001 copy. Whether it can still unlock its disks is
+       only proven by a successful power-on.
+  - CEIP still enabled: installerDefaults.dataCollectionEnabled = "yes" (config.ini unchanged).
+
+Consequence
+  The OneDrive originals must NOT be deleted until both VMs show a new vmware.log from build
+  26.0.1 at their new paths with a clean guest start (VMware Tools heartbeat or a clean VMX exit).
