@@ -5,7 +5,7 @@
 | Document ID | CIB-NET-REV-P05-001 |
 | Date | 2026-11-27 |
 | Scope | `07_Physical_Topology/` (standard, document, inventory CSVs, 7 diagrams), `08_Logical_Topology/` (document, `adjacencies.csv`, `AS_relationships.md`, 2 diagrams), `14_Automation/topology/` (generator, validator, drawer, mutation tests), DEC-020 to DEC-022, HLD erratum |
-| **Verdict** | **Approved with conditions** (section 4). The owner must decide DEC-020 to DEC-022 before Phase 6. |
+| **Verdict** | **Approved with conditions** (section 4). The Phase 6 condition was met on 2026-11-27: DEC-020 to DEC-022 approved; HLD updated to v1.1 for DEC-022. |
 
 ## 1. Evidence
 
@@ -30,7 +30,7 @@
 
 | ID | Sev. | Finding | Disposition |
 |---|---|---|---|
-| P5-01 | **Major** | **HLD v1.0 hub sizing was wrong.** Computed from DEC-009, one Internet hub per DC would carry 2,910 tunnels, not "about 400 + 1,200". Small branches and off-site ATMs have two Internet-type transports each. | Erratum added to HLD §7.1. **DEC-022 (proposed):** dedicated ATM hub per DC → 290 / 510 / 2,400 tunnels. Owner decision. |
+| P5-01 | **Major** (closed) | **HLD v1.0 hub sizing was wrong.** Computed from DEC-009, one Internet hub per DC would carry 2,910 tunnels, not "about 400 + 1,200". Small branches and off-site ATMs have two Internet-type transports each. | DEC-022 **approved**; HLD corrected to v1.1 (6 hubs: 290 / 510 / 2,400 tunnels per DC). Closed. |
 | P5-02 | Minor | The validator **crashed** (KeyError in R15) on a link that referenced a renamed device, instead of reporting it. On real data, one typo would have hidden every other result. | Fixed: dangling references are reported by R03 and set aside; the harness now detects crashes. Re-proved by M01. Closed. |
 | P5-03 | Minor | Firewalls (`pf`, `df`) had eBGP adjacencies but no ASN. | ASNs added (65115/65116, 65215/65216); R17 guards against recurrence. Closed. |
 | P5-04 | Obs | Generated diagrams were correct but initially hard to read: lines through boxes in the DC, crossed branch circuits, hidden parallel tunnels, an unreadable AS graph. **A validator cannot judge readability.** | Layout engine improved (functional DC columns, neighbour-ordered remotes, U-routed same-row links, bowed parallel links); the AS view became a generated table. Visual review stays a manual step after every regeneration. |
@@ -45,6 +45,6 @@
 
 Phase 5 is **approved with conditions**:
 
-1. **Before Phase 6:** owner approves, amends or rejects **DEC-020** (naming/site-id standard; the address plan depends on it), **DEC-021** (physical design standards) and **DEC-022** (ATM hubs).
+1. ~~**Before Phase 6:** owner approves, amends or rejects DEC-020, DEC-021 and DEC-022.~~ **Met 2026-11-27**: all three approved; DEC-022 applied to the HLD (v1.1).
 2. After every regeneration of the topology, export and **visually review** the diagrams (P5-04).
 3. Carried forward: PF-02 to PF-05 and P4-04 at their phases; DEC-008 before Phase 7.

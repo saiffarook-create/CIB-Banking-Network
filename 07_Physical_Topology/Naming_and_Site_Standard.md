@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-STD-P05-001 |
-| Version | 0.1 (proposed as DEC-020; owner approval needed before Phase 6) |
+| Version | 1.0 (baseline; DEC-020 approved by the project owner on 2026-11-27) |
 | Date | 2026-11-27 |
 | Enforced by | `14_Automation/topology/validate_topology.py` rule R01 (regular expression below) |
 | Satisfies | TR-GEN-03 (naming convention defined before Phase 6, enforced by a script) |

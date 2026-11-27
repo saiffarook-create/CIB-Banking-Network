@@ -23,9 +23,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-017 | Internet edge and DR inbound: dual ISP per DC, PDC primary, DRDC prepended standby | 4 | **Approved** by the project owner | 2026-11-27 |
 | DEC-018 | Guest Wi-Fi: local breakout from a front-door VRF with no route to internal VRFs | 4 | **Approved** by the project owner | 2026-11-27 |
 | DEC-019 | Management (OOB + MGMT VRF) and SWIFT secure zone (locally hosted, jump servers with MFA) | 4 | **Approved** by the project owner | 2026-11-27 |
-| DEC-020 | Naming, site-code, region and site-id standard (drives ASNs and the Phase 6 address plan) | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
-| DEC-021 | Physical design standards: dual-homing, diversity, OOB and link classes, enforced by validator rules R01 to R18 | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
-| DEC-022 | Dedicated off-site ATM hub per DC (ha01); corrects the HLD v1.0 hub-sizing estimate | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
+| DEC-020 | Naming, site-code, region and site-id standard (drives ASNs and the Phase 6 address plan) | 5 | **Approved** by the project owner | 2026-11-27 |
+| DEC-021 | Physical design standards: dual-homing, diversity, OOB and link classes, enforced by validator rules R01 to R18 | 5 | **Approved** by the project owner | 2026-11-27 |
+| DEC-022 | Dedicated off-site ATM hub per DC (ha01); corrects the HLD v1.0 hub-sizing estimate | 5 | **Approved** by the project owner | 2026-11-27 |
 
 ---
 
@@ -370,7 +370,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A device created outside the templates with a wrong name: R01 fails the build (proven by mutation M01). |
 | Validation approach | R01 on every build; `test_validator.py` M01. |
 | Sources | RFC 6996; DEC-009; DEC-016 |
-| Approval | **Proposed.** Owner approval needed before Phase 6. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-021: Physical design standards
 
@@ -386,7 +386,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A rule with a bug lets a fault through: mitigated by mutation tests (one validator crash was found and fixed this way). |
 | Validation approach | `validate_topology.py` 21/21 PASS; `test_validator.py` 11/11 PASS (evidence in `18_.../Phase05/`). |
 | Sources | HLD v1.0 §2 (AP-6, AP-9), §12 |
-| Approval | **Proposed.** Owner approval needed before Phase 6. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-022: Dedicated off-site ATM hub per DC
 
@@ -402,4 +402,4 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | `ha01` loss in PDC: ATMs fail over to DRDC `ha01` (BFD). ISP B loss: dc01 ATM hub reachable via dc02 `ha01` on ISP A. |
 | Validation approach | R14 (every DC has hm/hi/ha dual-attached), R16 (ATM tunnels to both DCs); LAB 2/3 tests T-05, T-09. |
 | Sources | `Physical_Topology.md` §5; `sot_build.py` capacity(); HLD v1.0 §7.1 erratum |
-| Approval | **Proposed.** Owner approval needed before Phase 6. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |

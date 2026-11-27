@@ -5,7 +5,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <!-- Title -->
-        <mxCell id="title" value="&lt;b&gt;Reference Bank: High-Level Design overview&lt;/b&gt; (CIB-NET-HLD-P04-001 v1.0, approved 2026-11-27)&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Fictional reference architecture inspired by CIB's public scale. Not CIB's network. ASNs and addresses are placeholders until Phase 6.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="title" value="&lt;b&gt;Reference Bank: High-Level Design overview&lt;/b&gt; (CIB-NET-HLD-P04-001 v1.1, approved 2026-11-27; DEC-022 applied)&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Fictional reference architecture inspired by CIB's public scale. Not CIB's network. ASNs and addresses are placeholders until Phase 6.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="20" y="10" width="1100" height="45" as="geometry" />
         </mxCell>
         <!-- HQ -->
@@ -45,7 +45,7 @@
         <mxCell id="pdcT" value="&lt;b&gt;Primary data centre (PDC)&lt;/b&gt;: active for Tier-1 services" style="text;html=1;align=left;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="775" y="235" width="420" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="pHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS hub · Internet hub&lt;br&gt;IPsec + EVPN type-5&lt;br&gt;BFD 1 s × 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="pHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS · Internet · ATM hubs&lt;br&gt;IPsec + EVPN type-5&lt;br&gt;BFD 1 s × 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="780" y="265" width="170" height="100" as="geometry" />
         </mxCell>
         <mxCell id="pFab" value="&lt;b&gt;Spine-leaf fabric&lt;/b&gt; (spines AS 65110)&lt;br&gt;eBGP underlay · EVPN-VXLAN&lt;br&gt;symmetric IRB · anycast gateway&lt;br&gt;BFD 300 ms × 3 &lt;i&gt;(PF-01/01b verified)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9f5ec;strokeColor=#2e7d32;fontSize=11;" vertex="1" parent="1">
@@ -79,7 +79,7 @@
         <mxCell id="drT" value="&lt;b&gt;DR data centre (DRDC)&lt;/b&gt;: warm standby; service subnets advertised on DR activation" style="text;html=1;align=left;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="775" y="665" width="560" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="dHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS hub · Internet hub&lt;br&gt;lower preference" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="dHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS · Internet · ATM hubs&lt;br&gt;lower preference" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="780" y="695" width="170" height="100" as="geometry" />
         </mxCell>
         <mxCell id="dFab" value="&lt;b&gt;Spine-leaf fabric&lt;/b&gt; (spines AS 65210)&lt;br&gt;same design as PDC&lt;br&gt;same service subnets (not advertised until DR activation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9f5ec;strokeColor=#2e7d32;fontSize=11;" vertex="1" parent="1">

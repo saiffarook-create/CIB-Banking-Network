@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-HLD-P04-001 |
-| Version | 1.0 (baseline; DEC-012 to DEC-019 approved by the project owner on 2026-11-27). Changes go through the decision log. |
+| Version | 1.1 (2026-11-27): DEC-022 applied (dedicated ATM hub per DC; hub sizing corrected). v1.0 = baseline with DEC-012 to DEC-019. Changes go through the decision log. |
 | Date | 2026-11-27 |
 | Inputs | BRD v1.0 and TRD v1.0 (`02_Business_Requirements/`), DEC-001 to DEC-011, feasibility tests PF-00, PF-01, PF-01b (`15_Testing/phase4/`) |
 | Diagram | `03_High_Level_Design/HLD_Overview.drawio` (editable) and `HLD_Overview.png` |
@@ -26,7 +26,7 @@ Nothing in this document describes CIB's real network (BR-01). Addresses and ASN
 |---|---|---|---|
 | Head-office campus | Three tier; Layer 2 access in a loop-free topology (no VLAN spans two access switches); Layer 3 at the distribution pair with a first-hop redundancy protocol; OSPF multi-area | DEC-012 | Convergence ≤ 1 s to be measured in LAB 1 (PF-05) |
 | Data centres (primary PDC, disaster recovery DRDC) | Spine-leaf fabric; eBGP underlay (RFC 7938); EVPN-VXLAN overlay with symmetric IRB and anycast gateway; BFD on every fabric session | DEC-014 | **[V] PF-01: 13/13 PASS; PF-01b: BFD 0.8 s vs hold timer 9.2 s** |
-| WAN | Hybrid transports per branch tier; IPsec overlay on *every* transport (including MPLS); dual hubs in each DC; eBGP with one private ASN per branch; VRFs carried as EVPN type-5 over the overlay | DEC-013 | IPsec + VXLAN/EVPN over the overlay: feasibility test PF-02 in Phase 8 |
+| WAN | Hybrid transports per branch tier; IPsec overlay on *every* transport (including MPLS); three hubs per DC (MPLS, Internet, ATM; DEC-022); eBGP with one private ASN per branch; VRFs carried as EVPN type-5 over the overlay | DEC-013 | IPsec + VXLAN/EVPN over the overlay: feasibility test PF-02 in Phase 8 |
 | Segmentation | Nine VRFs (macro-segmentation); traffic between VRFs only through a firewall; no route-target leaking | DEC-015 | Policy matrix in Phase 11; tests T-03, T-19, T-20 |
 | Routing domains | OSPF inside the campus only; BGP everywhere else; **no mutual redistribution anywhere**; summarise at every hierarchy boundary | DEC-016 | T-15, T-16 |
 | Internet edge | Per DC: two ISPs, two edge routers, perimeter firewall pair, DMZ; public prefixes advertised from PDC, with DRDC as AS-path-prepended standby | DEC-017 | T-10 |
@@ -104,7 +104,7 @@ Nothing in this document describes CIB's real network (BR-01). Addresses and ASN
 
 | AS | Used by |
 |---|---|
-| 65000 | WAN hubs (all four, iBGP full mesh across both DCs) |
+| 65000 | WAN hubs (all six, iBGP across both DCs; route reflectors at scale, Phase 8) |
 | 65110 / 65210 | PDC / DRDC spines; leaves 65111–65199 / 65211–65299 |
 | 65300 | HQ border |
 | 4200000000 + site-id | One per branch or off-site ATM router (RFC 6996 4-byte private): about 94 million values, so 400 branches plus 3,000 ATMs fit with no reuse and no `allowas-in` |
@@ -138,11 +138,10 @@ Nothing in this document describes CIB's real network (BR-01). Addresses and ASN
 | Large branch | MPLS (carrier) | Internet DIA | 2 (one per transport) | 4: each transport to one hub in PDC and one in DRDC |
 | Standard branch | MPLS | Internet broadband | 1 (2nd optional) | 4 |
 | Small branch | Internet broadband | LTE/5G | 1 | 4 (Internet hubs only) |
-| Off-site ATM | LTE/5G (operator A) | Broadband or LTE (operator B) | 1 small router | 2–4 (Internet hubs only), ATM VRF only |
+| Off-site ATM | LTE/5G (operator A) | Broadband or LTE (operator B) | 1 small router | 4 (ATM hubs only, DEC-022); ATM and MGMT VRFs only |
 
-- **Hubs:** each DC has an MPLS hub and an Internet hub, so there are 4 hubs. Each Internet hub terminates about 400 + 1,200 tunnels at capacity.
-  - **Erratum (Phase 5, 2026-11-27):** that estimate undercounts. Small branches and off-site ATMs each have *two* Internet-type transports. Computed from DEC-009 capacity, one Internet hub per DC would carry **2,910** tunnels (`Physical_Topology.md` §5).
-  - **DEC-022 (proposed)** adds a dedicated ATM hub per DC: MPLS hub 290, Internet hub 510, ATM hub 2,400 tunnels.
+- **Hubs:** each DC has an MPLS hub, an Internet hub for branches and a **dedicated ATM hub** (DEC-022), so there are 6 hubs. At DEC-009 capacity, per DC: **MPLS hub 290, Internet hub 510, ATM hub 2,400 tunnels** (`Physical_Topology.md` §5).
+  - **Change history:** v1.0 had 4 hubs and estimated "about 400 + 1,200 tunnels" per Internet hub. That undercounted: small branches and off-site ATMs have two Internet-type transports each, so one Internet hub per DC would have carried 2,910 tunnels. Found in Phase 5 by computing from the source of truth; corrected in v1.1.
 - **Overlay:** route-based IPsec (IKEv2, AES-GCM) on **every** transport, including MPLS (AP-3). VRFs are carried as EVPN type-5 inside VXLAN *inside* the IPsec tunnel, so there is one tunnel per path and not one per VRF (a 5x reduction).
 - **Topology:** hub-and-spoke with dual hubs. Branch-to-branch traffic is small in a bank and flows through a hub, where it is inspected. Spoke-to-spoke tunnels are not built.
 - **MTU:** IPsec plus VXLAN adds about 110 bytes. Tunnel MTU is set explicitly and TCP MSS is clamped (Phase 8 detail).
@@ -231,7 +230,7 @@ Marking is done at the branch edge. The DSCP is copied to the outer IPsec header
 
 - **One template per tier.** Variables: site-id, ASN = 4200000000 + site-id, aggregates from the Phase 6 plan, transport addresses.
 - **Hubs at capacity:**
-  - About 400 branches × 2 tunnels per hub-transport, plus about 1,200 ATM tunnels on the Internet hubs.
+  - Per DC: MPLS hub 290, Internet hub 510, ATM hub 2,400 tunnels (each with one eBGP and one BFD session).
   - BGP sessions per hub stay in the low thousands, and every branch sends one aggregate per VRF.
   - Route scale is **linear in sites, not hosts**.
 - **Adding a branch touches only the branch.** No hub configuration changes, because hubs use dynamic neighbour ranges (`bgp listen range`) per transport. This needs confirming in PF-02.
@@ -241,7 +240,7 @@ Marking is done at the branch edge. The DSCP is copied to the outer IPsec header
 | Lab | Emulates | Platform | Level | Size estimate |
 |---|---|---|---|---|
 | LAB 1 Campus | HQ core, 1 distribution block, access; OSPF multi-area; FHRP; Layer 2 security | Packet Tracer 9.0 (Cisco syntax for VLAN/trunk/RPVST+/HSRP/EtherChannel/DHCP snooping/DAI/port security) **and** containerlab (OSPF, VRRP convergence measurement) | SIM + EMU | about 15 FRR nodes ≈ 0.3 GB |
-| LAB 2 WAN | 2 hubs per DC, MPLS core, 2 ISPs, 1 branch per tier, IPsec, QoS | containerlab (FRR + Linux xfrm/IPsec + tc) | EMU | about 20 nodes ≈ 0.5 GB |
+| LAB 2 WAN | 3 hubs per DC, MPLS core, 2 ISPs, 1 branch per tier, IPsec, QoS | containerlab (FRR + Linux xfrm/IPsec + tc) | EMU | about 20 nodes ≈ 0.5 GB |
 | LAB 3 Branch | Large and small branch with all zones, ATM, guest | containerlab (FRR + nftables) | EMU | about 20 nodes |
 | LAB 4 DC | PDC and DRDC fabrics (2 spines + 4 leaves each), DCI | containerlab (FRR EVPN, [V] PF-01) | EMU | about 20 nodes |
 | LAB 5 Security | Firewalls, IDS, AAA, logging, jump host, CDE/SWIFT boundaries | containerlab (nftables, Suricata, FreeRADIUS, tacacs, rsyslog) | EMU + DOC | heavier nodes; measure before building |

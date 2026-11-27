@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-LOG-P05-001 |
-| Version | 0.1 (proposed with Phase 5) |
+| Version | 1.0 (baseline with Phase 5; DEC-020 to DEC-022 approved 2026-11-27) |
 | Date | 2026-11-27 |
 | Source of truth | `adjacencies.csv` (142 routing/overlay adjacencies), generated with the physical inventory by `sot_build.py` |
 | Generated views | `diagrams/LOG-wan-overlay`, `diagrams/LOG-hq-routing`, `AS_relationships.md` |
