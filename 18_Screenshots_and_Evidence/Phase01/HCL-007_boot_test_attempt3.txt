@@ -1,0 +1,33 @@
+CIB-Banking-Network :: HCL-007  DEC-007 stage 2: boot test, attempt 3 (owner at the keyboard, guided)
+Date     : 2026-11-27 13:00-13:12 (UTC+02:00)
+
+Context
+  03:30-12:59  Host in Modern Standby (System events 506/507).
+  13:00:54     arian747 SUSPENDED by VMware (state saved, "Transitioned ... to suspended",
+               VMX exit (0)). This was a clean pause, not a crash.
+
+arian747 (G:\VMs\arian747): BOOT PASS (attempt 2); stopped by HARD power-off
+  13:04:21  Resumed from suspend (poweredOn).
+  13:06:28  Owner chose Shut Down Guest. VMware log: "attempted to do a soft halt while not in the
+            correct state ... Unable to do soft power off ... Trying hard powerOff".
+            Cause: VMware Tools is not running inside the guest, so a soft shutdown is impossible.
+  13:06:29  poweredOff, VMX exit (0). Suspend files removed.
+  Risk: low. The guest was idle at the lock screen with no user session.
+  Follow-up (owner, optional): repair or update VMware Tools inside arian747 so shutdowns are clean.
+
+Windows 7 x64 (D:\VMs\Windows 7 x64): BOOT NOT PROVEN
+  13:09:49  vmx started: version 26.0.1 build 25688693, Monitor Mode ULM.
+  13:09:52  "This virtual machine might have been moved or copied": reply recorded. The BIOS-UUID
+            is unchanged afterwards (56 4d 2b 37 ... 18 62), consistent with "I Moved It".
+            uuid.location rewritten for the new path.
+  13:09:52  DISK: OPEN 'D:\VMs\Windows 7 x64\Windows 7 x64.vmdk' succeeded.
+  13:09:53  sata0:1 (missing H:\...\Windows 7 x64.iso): "will start disconnected" (handled).
+  13:09:54  BIOS-UUID logged; screen 720x400 (VGA text mode = BIOS/boot stage).
+            No later screen-mode change (Windows 7 would switch to a graphical resolution).
+  13:10:41  Power-off requested. No Tools, so "Trying hard powerOff". VMX exit (0) at 13:10:42.
+  => The guest ran only 47 s and never left text mode. Not enough time under ULM (arian747 needed
+     about 16 min). Not a fault of the copy: the disk opened and the files are SHA-256 identical (HCL-001).
+
+CEIP: still enabled (config.ini last written 02:43:00; unchanged).
+
+Deletion gate: arian747 PASSED; Windows 7 PENDING a full boot. OneDrive originals retained.
