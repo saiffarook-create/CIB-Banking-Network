@@ -141,6 +141,8 @@ Nothing in this document describes CIB's real network (BR-01). Addresses and ASN
 | Off-site ATM | LTE/5G (operator A) | Broadband or LTE (operator B) | 1 small router | 2–4 (Internet hubs only), ATM VRF only |
 
 - **Hubs:** each DC has an MPLS hub and an Internet hub, so there are 4 hubs. Each Internet hub terminates about 400 + 1,200 tunnels at capacity.
+  - **Erratum (Phase 5, 2026-11-27):** that estimate undercounts. Small branches and off-site ATMs each have *two* Internet-type transports. Computed from DEC-009 capacity, one Internet hub per DC would carry **2,910** tunnels (`Physical_Topology.md` §5).
+  - **DEC-022 (proposed)** adds a dedicated ATM hub per DC: MPLS hub 290, Internet hub 510, ATM hub 2,400 tunnels.
 - **Overlay:** route-based IPsec (IKEv2, AES-GCM) on **every** transport, including MPLS (AP-3). VRFs are carried as EVPN type-5 inside VXLAN *inside* the IPsec tunnel, so there is one tunnel per path and not one per VRF (a 5x reduction).
 - **Topology:** hub-and-spoke with dual hubs. Branch-to-branch traffic is small in a bank and flows through a hub, where it is inspected. Spoke-to-spoke tunnels are not built.
 - **MTU:** IPsec plus VXLAN adds about 110 bytes. Tunnel MTU is set explicitly and TCP MSS is clamped (Phase 8 detail).

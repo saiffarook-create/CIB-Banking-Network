@@ -39,3 +39,4 @@ Format, per device file in `09_Device_Configurations/`:
 | 0.2.0 | 2026-11-27 | Phases 1–2: lab platform installed (HCL-001 to HCL-012), platform tests V-01 to V-09, Phase 1 and Phase 2 reviews |
 | 0.3.0 | 2026-11-27 | Phase 3: research findings, business and technical requirements, traceability checker and matrix, DEC-009 to DEC-011, Phase 3 review |
 | 0.4.0 | 2026-11-27 | Phase 4: HLD and overview diagram, feasibility tests PF-00/PF-01/PF-01b, DEC-012 to DEC-019, Phase 4 review |
+| 0.5.0 | 2026-11-27 | Phase 5: topology source of truth (generator, validator with mutation tests, diagram generator), physical and logical topology, naming standard, DEC-020 to DEC-022, HLD erratum, Phase 5 review. No host changes. |

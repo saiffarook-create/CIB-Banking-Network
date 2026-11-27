@@ -1,0 +1,143 @@
+adj_id,a,b,type,via,vrfs,note
+A0001,x-ispa-r01,x-inet-r01,ebgp,Internet core,INET,
+A0002,x-ispb-r01,x-inet-r01,ebgp,Internet core,INET,
+A0003,x-lte-r01,x-inet-r01,ebgp,Internet core,INET,
+A0004,hq01-cs01,hq01-cs02,ospf,area 0,"USER, IOT, MGMT",one OSPF instance per VRF (VRF-lite)
+A0005,hq01-ds01,hq01-cs01,ospf,area 0,"USER, IOT, MGMT",one OSPF instance per VRF (VRF-lite)
+A0006,hq01-ds01,hq01-cs02,ospf,area 0,"USER, IOT, MGMT",one OSPF instance per VRF (VRF-lite)
+A0007,hq01-ds02,hq01-cs01,ospf,area 0,"USER, IOT, MGMT",one OSPF instance per VRF (VRF-lite)
+A0008,hq01-ds02,hq01-cs02,ospf,area 0,"USER, IOT, MGMT",one OSPF instance per VRF (VRF-lite)
+A0009,hq01-ds01,hq01-ds02,ospf,"area 1 (block 1, totally stubby)","USER, IOT, MGMT",
+A0010,dc01-bl01,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0011,dc01-bl01,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0012,dc01-bl02,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0013,dc01-bl02,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0014,dc01-sl01,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0015,dc01-sl01,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0016,dc01-sl02,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0017,dc01-sl02,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0018,dc01-lf01,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0019,dc01-lf01,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0020,dc01-lf02,dc01-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0021,dc01-lf02,dc01-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0022,dc01-hm01,dc01-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0023,dc01-hm01,dc01-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0024,dc01-hi01,dc01-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0025,dc01-hi01,dc01-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0026,dc01-ha01,dc01-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0027,dc01-ha01,dc01-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0028,dc01-er01,dc01-er02,ibgp,Internet edge,INET/DMZ,
+A0029,dc01-er01,dc01-pf01,static,Internet edge,INET/DMZ,
+A0030,dc01-er01,dc01-pf02,static,Internet edge,INET/DMZ,
+A0031,dc01-er02,dc01-pf01,static,Internet edge,INET/DMZ,
+A0032,dc01-er02,dc01-pf02,static,Internet edge,INET/DMZ,
+A0033,dc01-pf01,dc01-pf02,fw-ha,state synchronisation,,
+A0034,dc01-pf01,dc01-bl01,ebgp,perimeter firewall to border leaf,DMZ,
+A0035,dc01-pf01,dc01-bl02,ebgp,perimeter firewall to border leaf,DMZ,
+A0036,dc01-pf02,dc01-bl01,ebgp,perimeter firewall to border leaf,DMZ,
+A0037,dc01-pf02,dc01-bl02,ebgp,perimeter firewall to border leaf,DMZ,
+A0038,dc01-pe01,dc01-bl01,ebgp,partner edge to border leaf,PARTNER,
+A0039,dc01-pe01,dc01-bl02,ebgp,partner edge to border leaf,PARTNER,
+A0040,dc01-df01,dc01-sl01,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0041,dc01-df01,dc01-sl02,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0042,dc01-df02,dc01-sl01,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0043,dc01-df02,dc01-sl02,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0044,dc01-df01,dc01-df02,fw-ha,state synchronisation,,
+A0045,dc01-er01,x-ispa-r01,ebgp,ISP transit,INET,
+A0046,dc01-er02,x-ispb-r01,ebgp,ISP transit,INET,
+A0047,dc01-hm01,x-mpls-r01,ebgp,transport underlay,front-door (INET),
+A0048,dc01-hi01,x-ispa-r01,static-default,transport underlay,front-door (INET),
+A0049,dc01-ha01,x-ispb-r01,static-default,transport underlay,front-door (INET),
+A0050,dc01-pe01,x-ebc-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0051,dc01-pe01,x-card-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0052,dc01-pe01,x-swnet-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0053,dc01-pe01,x-svcp-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0054,dc02-bl01,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0055,dc02-bl01,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0056,dc02-bl02,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0057,dc02-bl02,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0058,dc02-sl01,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0059,dc02-sl01,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0060,dc02-sl02,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0061,dc02-sl02,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0062,dc02-lf01,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0063,dc02-lf01,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0064,dc02-lf02,dc02-sp01,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0065,dc02-lf02,dc02-sp02,ebgp+evpn,fabric underlay,all DC VRFs (L3VNI),BFD 300 ms x 3
+A0066,dc02-hm01,dc02-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0067,dc02-hm01,dc02-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0068,dc02-hi01,dc02-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0069,dc02-hi01,dc02-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0070,dc02-ha01,dc02-bl01,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0071,dc02-ha01,dc02-bl02,ebgp,hub to border leaf,"USER, ATM, CDE, IOT, MGMT",
+A0072,dc02-er01,dc02-er02,ibgp,Internet edge,INET/DMZ,
+A0073,dc02-er01,dc02-pf01,static,Internet edge,INET/DMZ,
+A0074,dc02-er01,dc02-pf02,static,Internet edge,INET/DMZ,
+A0075,dc02-er02,dc02-pf01,static,Internet edge,INET/DMZ,
+A0076,dc02-er02,dc02-pf02,static,Internet edge,INET/DMZ,
+A0077,dc02-pf01,dc02-pf02,fw-ha,state synchronisation,,
+A0078,dc02-pf01,dc02-bl01,ebgp,perimeter firewall to border leaf,DMZ,
+A0079,dc02-pf01,dc02-bl02,ebgp,perimeter firewall to border leaf,DMZ,
+A0080,dc02-pf02,dc02-bl01,ebgp,perimeter firewall to border leaf,DMZ,
+A0081,dc02-pf02,dc02-bl02,ebgp,perimeter firewall to border leaf,DMZ,
+A0082,dc02-pe01,dc02-bl01,ebgp,partner edge to border leaf,PARTNER,
+A0083,dc02-pe01,dc02-bl02,ebgp,partner edge to border leaf,PARTNER,
+A0084,dc02-df01,dc02-sl01,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0085,dc02-df01,dc02-sl02,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0086,dc02-df02,dc02-sl01,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0087,dc02-df02,dc02-sl02,ebgp,DC firewall to service leaf,all internal VRFs,inter-VRF via firewall
+A0088,dc02-df01,dc02-df02,fw-ha,state synchronisation,,
+A0089,dc02-er01,x-ispa-r01,ebgp,ISP transit,INET,
+A0090,dc02-er02,x-ispb-r01,ebgp,ISP transit,INET,
+A0091,dc02-hm01,x-mpls-r01,ebgp,transport underlay,front-door (INET),
+A0092,dc02-hi01,x-ispb-r01,static-default,transport underlay,front-door (INET),
+A0093,dc02-ha01,x-ispa-r01,static-default,transport underlay,front-door (INET),
+A0094,dc02-pe01,x-ebc-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0095,dc02-pe01,x-card-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0096,dc02-pe01,x-swnet-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0097,dc02-pe01,x-svcp-r01,ebgp,partner circuit,PARTNER,static where the partner has no BGP
+A0098,dc01-bl01,dc02-bl01,ebgp+evpn,"DCI (encrypted, type-5 only)",all DC VRFs,no L2 stretch
+A0099,dc01-bl02,dc02-bl02,ebgp+evpn,"DCI (encrypted, type-5 only)",all DC VRFs,no L2 stretch
+A0100,hq01-cs01,dc01-bl02,ebgp,metro (encrypted),"USER, IOT, MGMT",HQ as super-branch
+A0101,hq01-cs02,dc02-bl02,ebgp,metro (encrypted),"USER, IOT, MGMT",HQ as super-branch
+A0102,b1001-br01,b1001-br02,ibgp+fhrp,branch router pair,"USER, ATM, CDE, IOT, MGMT",
+A0103,b1001-br01,x-mpls-r01,ebgp,transport underlay,front-door (INET),
+A0104,b1001-br02,x-inet-r01,static-default,transport underlay,front-door (INET),
+A0105,b1002-br01,x-mpls-r01,ebgp,transport underlay,front-door (INET),
+A0106,b1002-br01,x-inet-r01,static-default,transport underlay,front-door (INET),
+A0107,b1003-br01,x-inet-r01,static-default,transport underlay,front-door (INET),
+A0108,b1003-br01,x-lte-r01,static-default,transport underlay,front-door (INET),
+A0109,a100001-ar01,x-lte-r01,static-default,transport underlay,front-door (INET),
+A0110,a100001-ar01,x-inet-r01,static-default,transport underlay,front-door (INET),
+A0111,hq01-ds01,hq01-ds02,fhrp,via access switches,"USER, IOT, MGMT",active gateway aligned with STP root
+A0112,dc01-hm01,dc01-hi01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0113,dc01-hm01,dc01-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0114,dc01-hm01,dc02-hm01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0115,dc01-hm01,dc02-hi01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0116,dc01-hm01,dc02-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0117,dc01-hi01,dc01-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0118,dc01-hi01,dc02-hm01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0119,dc01-hi01,dc02-hi01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0120,dc01-hi01,dc02-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0121,dc01-ha01,dc02-hm01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0122,dc01-ha01,dc02-hi01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0123,dc01-ha01,dc02-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0124,dc02-hm01,dc02-hi01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0125,dc02-hm01,dc02-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0126,dc02-hi01,dc02-ha01,ibgp,AS 65000 over fabric/DCI,"USER, ATM, CDE, IOT, MGMT",
+A0127,b1001-br01,dc01-hm01,ipsec+ebgp+evpn,mpls transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0128,b1001-br01,dc02-hm01,ipsec+ebgp+evpn,mpls transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0129,b1001-br02,dc01-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0130,b1001-br02,dc02-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0131,b1002-br01,dc01-hm01,ipsec+ebgp+evpn,mpls transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0132,b1002-br01,dc02-hm01,ipsec+ebgp+evpn,mpls transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0133,b1002-br01,dc01-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0134,b1002-br01,dc02-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0135,b1003-br01,dc01-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0136,b1003-br01,dc02-hi01,ipsec+ebgp+evpn,inet transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0137,b1003-br01,dc01-hi01,ipsec+ebgp+evpn,lte transport,"USER, ATM, CDE, IOT, MGMT",BFD; preferred (PDC)
+A0138,b1003-br01,dc02-hi01,ipsec+ebgp+evpn,lte transport,"USER, ATM, CDE, IOT, MGMT",BFD; standby (DRDC)
+A0139,a100001-ar01,dc01-ha01,ipsec+ebgp+evpn,lte transport,"ATM, MGMT",BFD; preferred (PDC)
+A0140,a100001-ar01,dc02-ha01,ipsec+ebgp+evpn,lte transport,"ATM, MGMT",BFD; standby (DRDC)
+A0141,a100001-ar01,dc01-ha01,ipsec+ebgp+evpn,inet transport,"ATM, MGMT",BFD; preferred (PDC)
+A0142,a100001-ar01,dc02-ha01,ipsec+ebgp+evpn,inet transport,"ATM, MGMT",BFD; standby (DRDC)

@@ -1,0 +1,17 @@
+site,site_type,region,site_id,description
+x-mpls,external,,,MPLS carrier (provider core)
+x-inet,external,,,Internet / broadband providers
+x-lte,external,,,LTE/5G operator
+x-ispa,external,,,ISP A (DC transit)
+x-ispb,external,,,ISP B (DC transit)
+x-ebc,external,,,EBC national payment rails
+x-card,external,,,Card network
+x-swnet,external,,,SWIFT network
+x-svcp,external,,,Service provider
+hq01,hq,1,1,Head office campus (one representative distribution block)
+dc01,dc,1,2,Primary data centre (PDC)
+dc02,dc,1,3,DR data centre (DRDC)
+b1001,branch-large,1,1001,Large branch (representative)
+b1002,branch-standard,1,1002,Standard branch (representative)
+b1003,branch-small,1,1003,Small branch (representative)
+a100001,atm-offsite,1,100001,Off-site ATM (representative)

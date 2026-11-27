@@ -1,0 +1,12 @@
+PASS  clean copy                             expected no FAIL got no FAIL
+PASS  M01 bad device name                    expected R01     got ['D01', 'D02', 'D03', 'R01', 'R03']
+PASS  M02 port used twice                    expected R02     got ['D03', 'R02']
+PASS  M03 leaf loses a spine link            expected R05     got ['D03', 'R02', 'R05']
+PASS  M04 server single-homed                expected R06     got ['D03', 'R02', 'R06']
+PASS  M05 ATM site loses a transport         expected R08     got ['D03', 'R02', 'R08']
+PASS  M06 firewall HA link removed           expected R11     got ['D03', 'R02', 'R11']
+PASS  M07 firewall ASN removed               expected R17     got ['R17']
+PASS  M08 access switches cross-connected    expected R15     got ['D03', 'R02', 'R15']
+PASS  M09 spine OOB link removed             expected R10     got ['R02', 'R10']
+PASS  M10 cable missing from a diagram       expected D03     got ['D03']
+# mutation tests: 11 PASS, 0 FAIL

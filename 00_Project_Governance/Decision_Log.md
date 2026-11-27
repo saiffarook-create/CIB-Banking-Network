@@ -23,6 +23,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-017 | Internet edge and DR inbound: dual ISP per DC, PDC primary, DRDC prepended standby | 4 | **Approved** by the project owner | 2026-11-27 |
 | DEC-018 | Guest Wi-Fi: local breakout from a front-door VRF with no route to internal VRFs | 4 | **Approved** by the project owner | 2026-11-27 |
 | DEC-019 | Management (OOB + MGMT VRF) and SWIFT secure zone (locally hosted, jump servers with MFA) | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-020 | Naming, site-code, region and site-id standard (drives ASNs and the Phase 6 address plan) | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
+| DEC-021 | Physical design standards: dual-homing, diversity, OOB and link classes, enforced by validator rules R01 to R18 | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
+| DEC-022 | Dedicated off-site ATM hub per DC (ha01); corrects the HLD v1.0 hub-sizing estimate | 5 | **Proposed**: owner approval needed before Phase 6 | 2026-11-27 |
 
 ---
 
@@ -352,3 +355,51 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Validation approach | T-14, T-20, T-22, T-24, T-25 in LAB 5 and LAB 6. |
 | Sources | S-035, S-036 (CSCF v2026); S-025 (EG-FinCSF Remote Access Security guideline) |
 | Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
+
+## DEC-020: Naming, site-code, region and site-id standard
+
+| Field | Content |
+|---|---|
+| Design objective | One identifier per site that joins device names, ASNs, address blocks and file paths, and can be checked by script. |
+| Business requirement | BR-03, BR-21; TR-GEN-03 (naming defined before Phase 6 and enforced by a script); DEC-009 capacity. |
+| Technical reasoning | If the branch ASN and (in Phase 6) its address block are both derived from the numeric site-id embedded in the name, a mismatch between name, ASN and prefix becomes mechanically detectable. Four abstract regions give the address plan a summarisation level between site and enterprise without naming real places. Lower-case names are valid DNS labels and Linux hostnames. Keeping the tier out of the name means a branch can change tier without renaming. |
+| Alternatives considered | (a) Free-form names (cannot be validated). (b) City-based codes (implies real locations; brief §5 forbids inventing CIB facts). (c) Tier in the name (renaming on tier change). |
+| Selected approach | `<site>-<role><NN>`; sites `hqNN`, `dcNN`, `b<region><3 digits>`, `a<region><5 digits>`, `x-<org>`; ASN = 4200000000 + site-id for branches and ATMs; full standard in `07_Physical_Topology/Naming_and_Site_Standard.md`. |
+| Advantages | Machine-checkable (R01); capacity far above DEC-009 (3,996 branches, 399,996 ATMs); deterministic ASN derivation. |
+| Disadvantages | Regions are abstract [A]; a real bank would align them with its operating regions. |
+| Failure scenarios | A device created outside the templates with a wrong name: R01 fails the build (proven by mutation M01). |
+| Validation approach | R01 on every build; `test_validator.py` M01. |
+| Sources | RFC 6996; DEC-009; DEC-016 |
+| Approval | **Proposed.** Owner approval needed before Phase 6. |
+
+## DEC-021: Physical design standards
+
+| Field | Content |
+|---|---|
+| Design objective | Turn the HLD resilience intent into physical rules that are checked automatically, not by inspection. |
+| Business requirement | BR-22, BR-24; TR-CAM-01/05, TR-DC-01/05/06, TR-WAN-01, TR-SEC-01, TR-OPS-04; brief §15 ("single points of failure"). |
+| Technical reasoning | Redundancy claims in diagrams are easy to get wrong and hard to review at scale. Each rule is a function over the source of truth: leaves on exactly two spines; servers on two leaves; access switches with two LACP bundles to two distribution switches; two different transports on two providers per branch; two ISPs per DC; OOB to every HQ/DC network device; firewall HA links; diverse DCI and metro; hubs on two border leaves; no switch-to-switch L2 links; every BGP adjacency with consistent ASNs. Link speeds and hardware classes are assumptions sized for the DEC-009 scale. |
+| Alternatives considered | (a) Manual review checklist (does not scale; not repeatable). (b) Rules only in documentation (no enforcement). |
+| Selected approach | Rules R01 to R18 and D01 to D03 in `validate_topology.py`; the validator is mutation-tested (`test_validator.py`, 10 injected faults). |
+| Advantages | Every regeneration is re-proved; SPOFs and missing cables are caught before any lab is built. |
+| Disadvantages | Rules encode today's design; a deliberate exception (for example a single-homed appliance) needs an explicit rule change, which is reviewed. |
+| Failure scenarios | A rule with a bug lets a fault through: mitigated by mutation tests (one validator crash was found and fixed this way). |
+| Validation approach | `validate_topology.py` 21/21 PASS; `test_validator.py` 11/11 PASS (evidence in `18_.../Phase05/`). |
+| Sources | HLD v1.0 §2 (AP-6, AP-9), §12 |
+| Approval | **Proposed.** Owner approval needed before Phase 6. |
+
+## DEC-022: Dedicated off-site ATM hub per DC
+
+| Field | Content |
+|---|---|
+| Design objective | Size the WAN hubs correctly for DEC-009 capacity and separate the ATM estate's failure domain from the branches. |
+| Business requirement | BR-07, BR-22, BR-24; DEC-009 (1,200 off-site ATMs at capacity); DEC-013. |
+| Technical reasoning | Computing tunnels from the source of truth shows HLD v1.0 undercounted: small branches and off-site ATMs each have two Internet-type transports. One Internet hub per DC would carry 2,910 tunnels (each with eBGP + BFD). Of these, 2,400 are ATM tunnels. A dedicated ATM hub (`ha01`) per DC isolates the ATM estate (a hub fault or a mass LTE reconnection storm cannot disturb branch traffic), lets ATMs use their own timer and policy profile (only ATM and MGMT VRFs), and brings the branch Internet hub down to 510 tunnels. |
+| Alternatives considered | (a) Keep one Internet hub per DC at 2,910 tunnels (shared failure domain; feasible on large hardware). (b) A pair of Internet hubs per DC sharing all spokes (more capacity but no domain separation). (c) ATMs on one DC only (loses DR for ATMs). |
+| Selected approach | Add `ha01` per DC (AS 65000, dual-attached to the border leaves). Its Internet circuit is on the ISP not used by that DC's branch Internet hub (dc01 `hi01`→ISP A, `ha01`→ISP B; dc02 crossed). Off-site ATMs tunnel only to `ha01` in both DCs. |
+| Advantages | Correct capacity; failure-domain separation; per-estate policy; ISP diversity between hub types. |
+| Disadvantages | Two more hubs (6 in total) and 6 more iBGP sessions in the hub mesh (route reflectors in Phase 8 LLD). |
+| Failure scenarios | `ha01` loss in PDC: ATMs fail over to DRDC `ha01` (BFD). ISP B loss: dc01 ATM hub reachable via dc02 `ha01` on ISP A. |
+| Validation approach | R14 (every DC has hm/hi/ha dual-attached), R16 (ATM tunnels to both DCs); LAB 2/3 tests T-05, T-09. |
+| Sources | `Physical_Topology.md` §5; `sot_build.py` capacity(); HLD v1.0 §7.1 erratum |
+| Approval | **Proposed.** Owner approval needed before Phase 6. |

@@ -1,0 +1,95 @@
+name,site,site_type,role,role_desc,hw_class,lab_platform,level,asn,labs,note
+x-mpls-r01,x-mpls,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64499,LAB2;LAB6,MPLS carrier (provider core)
+x-inet-r01,x-inet,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64500,LAB2;LAB3;LAB6,Internet / broadband providers
+x-lte-r01,x-lte,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64501,LAB2;LAB3;LAB6,LTE/5G operator
+x-ispa-r01,x-ispa,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64497,LAB2;LAB6,ISP A (DC transit)
+x-ispb-r01,x-ispb,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64498,LAB2;LAB6,ISP B (DC transit)
+x-ebc-r01,x-ebc,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64502,LAB5;LAB6,EBC national payment rails
+x-card-r01,x-card,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64503,LAB5;LAB6,Card network
+x-swnet-r01,x-swnet,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64504,LAB5;LAB6,SWIFT network
+x-svcp-r01,x-svcp,external,r,External network (emulated),Third-party network,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64505,LAB5;LAB6,Service provider
+x-inet-ep01,x-inet,external,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,Internet test host (guest and digital-channel tests)
+hq01-cs01,hq01,hq,cs,"Core switch (L3, HQ border)","L3 core switch, 100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1); Cisco Packet Tracer 9.0.0.810,EMU/SIM,65300,LAB1;LAB6,
+hq01-cs02,hq01,hq,cs,"Core switch (L3, HQ border)","L3 core switch, 100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1); Cisco Packet Tracer 9.0.0.810,EMU/SIM,65300,LAB1;LAB6,
+hq01-ds01,hq01,hq,ds,"Distribution switch (L3 boundary, FHRP)","L3 distribution switch, 40/100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1); Cisco Packet Tracer 9.0.0.810,EMU/SIM,,LAB1;LAB6,
+hq01-ds02,hq01,hq,ds,"Distribution switch (L3 boundary, FHRP)","L3 distribution switch, 40/100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1); Cisco Packet Tracer 9.0.0.810,EMU/SIM,,LAB1;LAB6,
+hq01-as01,hq01,hq,as,"Access switch (L2, 802.1X)","PoE access switch, 48x1G + 4x10G",Cisco Packet Tracer 9.0.0.810; Linux bridge,SIM/EMU,,LAB1;LAB6,
+hq01-as02,hq01,hq,as,"Access switch (L2, 802.1X)","PoE access switch, 48x1G + 4x10G",Cisco Packet Tracer 9.0.0.810; Linux bridge,SIM/EMU,,LAB1;LAB6,
+hq01-ob01,hq01,hq,ob,OOB switch + console server,"1G management switch, console server",containerlab management network,DOC,,,
+hq01-ep01,hq01,hq,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB1;LAB6,Staff PC (USER)
+hq01-ep02,hq01,hq,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB1;LAB6,IP camera (IOT)
+hq01-ep03,hq01,hq,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB1;LAB6,NOC/SOC console (MGMT)
+dc01-sp01,dc01,dc,sp,DC spine,"Fabric switch, 32x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65110,LAB4;LAB6,
+dc01-sp02,dc01,dc,sp,DC spine,"Fabric switch, 32x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65110,LAB4;LAB6,
+dc01-bl01,dc01,dc,bl,DC border leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65111,LAB4;LAB6,
+dc01-bl02,dc01,dc,bl,DC border leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65111,LAB4;LAB6,
+dc01-sl01,dc01,dc,sl,DC service leaf (firewall attachment),"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65112,LAB4;LAB6,
+dc01-sl02,dc01,dc,sl,DC service leaf (firewall attachment),"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65112,LAB4;LAB6,
+dc01-lf01,dc01,dc,lf,DC server leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65113,LAB4;LAB6,
+dc01-lf02,dc01,dc,lf,DC server leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65113,LAB4;LAB6,
+dc01-hm01,dc01,dc,hm,"WAN hub, MPLS transport","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,preferred
+dc01-hi01,dc01,dc,hi,"WAN hub, Internet transport (branches)","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,preferred
+dc01-ha01,dc01,dc,ha,"WAN hub, off-site ATMs (DEC-022)","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,preferred
+dc01-er01,dc01,dc,er,Internet edge router,"Edge router, Internet BGP tables",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64496,LAB2;LAB5;LAB6,
+dc01-er02,dc01,dc,er,Internet edge router,"Edge router, Internet BGP tables",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64496,LAB2;LAB5;LAB6,
+dc01-df01,dc01,dc,df,DC firewall cluster node (inter-VRF),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65115,LAB5;LAB6,
+dc01-df02,dc01,dc,df,DC firewall cluster node (inter-VRF),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65115,LAB5;LAB6,
+dc01-pf01,dc01,dc,pf,Perimeter firewall (HA pair),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65116,LAB5;LAB6,
+dc01-pf02,dc01,dc,pf,Perimeter firewall (HA pair),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65116,LAB5;LAB6,
+dc01-pe01,dc01,dc,pe,Partner edge router (NAT),Router with NAT,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65114,LAB5;LAB6,
+dc01-ob01,dc01,dc,ob,OOB switch + console server,"1G management switch, console server",containerlab management network,DOC,,,
+dc01-sv01,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB4;LAB6,PROD application server
+dc01-sv02,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB4;LAB6,ATM host (ATM)
+dc01-sv03,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,Card system (CDE)
+dc01-sv04,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT messaging interface (SWIFT)
+dc01-sv05,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,"MGMT services: AAA, NTP, syslog/SIEM, NMS, backup"
+dc01-sv06,dc01,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,DMZ web front end (DMZ)
+dc01-jh01,dc01,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT operator jump server
+dc01-jh02,dc01,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT administrator jump server
+dc01-jh03,dc01,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,Network admin jump host (MGMT)
+dc02-sp01,dc02,dc,sp,DC spine,"Fabric switch, 32x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65210,LAB4;LAB6,
+dc02-sp02,dc02,dc,sp,DC spine,"Fabric switch, 32x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65210,LAB4;LAB6,
+dc02-bl01,dc02,dc,bl,DC border leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65211,LAB4;LAB6,
+dc02-bl02,dc02,dc,bl,DC border leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65211,LAB4;LAB6,
+dc02-sl01,dc02,dc,sl,DC service leaf (firewall attachment),"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65212,LAB4;LAB6,
+dc02-sl02,dc02,dc,sl,DC service leaf (firewall attachment),"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65212,LAB4;LAB6,
+dc02-lf01,dc02,dc,lf,DC server leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65213,LAB4;LAB6,
+dc02-lf02,dc02,dc,lf,DC server leaf,"Leaf, 48x25G + 8x100G",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65213,LAB4;LAB6,
+dc02-hm01,dc02,dc,hm,"WAN hub, MPLS transport","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,standby
+dc02-hi01,dc02,dc,hi,"WAN hub, Internet transport (branches)","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,standby
+dc02-ha01,dc02,dc,ha,"WAN hub, off-site ATMs (DEC-022)","WAN aggregation router, IPsec offload",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65000,LAB2;LAB6,standby
+dc02-er01,dc02,dc,er,Internet edge router,"Edge router, Internet BGP tables",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64496,LAB2;LAB5;LAB6,
+dc02-er02,dc02,dc,er,Internet edge router,"Edge router, Internet BGP tables",FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,64496,LAB2;LAB5;LAB6,
+dc02-df01,dc02,dc,df,DC firewall cluster node (inter-VRF),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65215,LAB5;LAB6,
+dc02-df02,dc02,dc,df,DC firewall cluster node (inter-VRF),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65215,LAB5;LAB6,
+dc02-pf01,dc02,dc,pf,Perimeter firewall (HA pair),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65216,LAB5;LAB6,
+dc02-pf02,dc02,dc,pf,Perimeter firewall (HA pair),NGFW appliance,Linux nftables on FRR 10.7.1 image (NGFW features DOC),EMU/DOC,65216,LAB5;LAB6,
+dc02-pe01,dc02,dc,pe,Partner edge router (NAT),Router with NAT,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,65214,LAB5;LAB6,
+dc02-ob01,dc02,dc,ob,OOB switch + console server,"1G management switch, console server",containerlab management network,DOC,,,
+dc02-sv01,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB4;LAB6,PROD application server
+dc02-sv02,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB4;LAB6,ATM host (ATM)
+dc02-sv03,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,Card system (CDE)
+dc02-sv04,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT messaging interface (SWIFT)
+dc02-sv05,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,"MGMT services: AAA, NTP, syslog/SIEM, NMS, backup"
+dc02-sv06,dc02,dc,sv,Server / service endpoint,"Server, dual 25G","Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,DMZ web front end (DMZ)
+dc02-jh01,dc02,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT operator jump server
+dc02-jh02,dc02,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,SWIFT administrator jump server
+dc02-jh03,dc02,dc,jh,Jump host (MFA),Hardened jump server,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB5;LAB6,Network admin jump host (MGMT)
+b1001-br01,b1001,branch-large,br,"Branch router (WAN, IPsec, zone firewall)",Branch services router,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,4200001001,LAB3;LAB6,MPLS transport
+b1001-br02,b1001,branch-large,br,"Branch router (WAN, IPsec, zone firewall)",Branch services router,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,4200001001,LAB3;LAB6,Internet transport
+b1001-sw01,b1001,branch-large,sw,Branch access switch (2-member stack),PoE access switch stack,Cisco Packet Tracer 9.0.0.810; Linux bridge,SIM/EMU,,LAB3;LAB6,
+b1001-ep01,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,Teller PC (USER)
+b1001-ep02,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,Staff PC (USER)
+b1001-ep03,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,ATM (ATM)
+b1001-ep04,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,Payment terminal (CDE)
+b1001-ep05,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,CCTV camera (IOT)
+b1001-ep06,b1001,branch-large,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,Guest Wi-Fi client (GUEST)
+b1002-br01,b1002,branch-standard,br,"Branch router (WAN, IPsec, zone firewall)",Branch services router,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,4200001002,LAB2;LAB3,
+b1002-sw01,b1002,branch-standard,sw,Branch access switch (2-member stack),PoE access switch stack,Cisco Packet Tracer 9.0.0.810; Linux bridge,SIM/EMU,,LAB2;LAB3,
+b1002-ep01,b1002,branch-standard,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB2;LAB3,Teller PC (USER)
+b1002-ep02,b1002,branch-standard,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB2;LAB3,ATM (ATM)
+b1003-br01,b1003,branch-small,br,"Branch router (WAN, IPsec, zone firewall)",Branch services router,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,4200001003,LAB2;LAB3;LAB6,integrated switch ports
+b1003-ep01,b1003,branch-small,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB2;LAB3;LAB6,Teller PC (USER)
+b1003-ep02,b1003,branch-small,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB2;LAB3;LAB6,CCTV camera (IOT)
+a100001-ar01,a100001,atm-offsite,ar,Off-site ATM router,Industrial LTE/broadband router,FRR 10.7.1 (quay.io/frrouting/frr:10.7.1),EMU,4200100001,LAB3;LAB6,
+a100001-ep01,a100001,atm-offsite,ep,Endpoint (test client),Endpoint,"Linux host (FRR 10.7.1 image, as in PF-01)",EMU,,LAB3;LAB6,ATM (ATM)

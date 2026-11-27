@@ -1,0 +1,30 @@
+# topology validation: 16 sites, 94 devices, 214 links, 142 adjacencies
+PASS  R01 device names follow DEC-020 and match site/role columns
+PASS  R02 every port used once; ports contiguous eth1..N
+PASS  R03 links reference real devices, valid types and port names
+PASS  R04 every HLD site type is represented (TR-GEN-04)
+PASS  R05 every leaf has exactly 2 spines; spines connect only to leaves
+PASS  R06 every server and jump host is dual-homed to two leaves
+PASS  R07 access switches dual-homed with LACP bundles (>= 2 members) to 2 distribution switches
+PASS  R08 every branch/ATM site has 2 different transports on 2 different providers
+PASS  R09 every DC reaches 2 ISPs through 2 edge routers
+PASS  R10 every HQ/DC network device has an out-of-band link (TR-OPS-04)
+PASS  R11 every firewall has an HA link to its peer
+PASS  R12 DCI uses >= 2 links on distinct border leaves at each end
+PASS  R13 HQ has metro links to both DCs from different core switches
+PASS  R14 every DC has MPLS, Internet and ATM hubs, each on 2 border leaves
+PASS  R15 no access-to-access or branch switch-to-switch links (loop-free L2)
+PASS  R16 every WAN transport of every branch/ATM router has tunnels to both DCs
+PASS  R17 every BGP adjacency has ASNs; eBGP between different, iBGP within the same AS
+PASS  R18 every lab has nodes and fits the 10 GB WSL budget (TR-LAB-01)
+PASS  D01 every device drawn exists in the inventory and is labelled (10 diagrams)
+PASS  D02 every physical site diagram shows every device of its site
+PASS  D03 diagram edges equal the links (physical) / are real adjacencies (logical)
+# lab sizing
+      LAB1:   9 nodes  ~189 MiB (at 21 MiB/node)
+      LAB2:  22 nodes  ~462 MiB (at 21 MiB/node)
+      LAB3:  23 nodes  ~483 MiB (at 21 MiB/node)
+      LAB4:  20 nodes  ~420 MiB (at 21 MiB/node)
+      LAB5:  32 nodes  ~672 MiB (at 21 MiB/node)
+      LAB6:  87 nodes  ~1827 MiB (at 21 MiB/node)
+# result: 21 PASS, 0 FAIL
