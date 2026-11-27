@@ -1,0 +1,30 @@
+CIB-Banking-Network :: HCL-005  VMware Workstation Pro 26H1u1 installer verification (DEC-004a)
+Date     : 2026-11-27 02:30 (UTC+02:00)
+Obtained : by the project owner from the Broadcom Support Portal (owner's own sign-in and licence acceptance)
+File     : %USERPROFILE%\Downloads\VMware-Workstation-Full-26H1u1-25688693.exe   (267.6 MB, 02:29:48)
+
+Authenticode
+  Status      : Valid ("Signature verified.")
+  Signer      : CN=Broadcom Inc, O=Broadcom Inc, San Jose, California, US
+                (business-category "Private Organization" + jurisdiction OIDs = EV code-signing certificate)
+  Issuer      : DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+  Chain       : Broadcom Inc -> DigiCert Trusted G4 Code Signing CA1 -> DigiCert Trusted Root G4
+                X509Chain.Build with ONLINE revocation checking = True
+  Validity    : 2024-03-28 -> 2027-03-31
+  Thumbprint  : CE4458CC481945B6C80C6A5C02807E07C452C154
+  Timestamp   : DigiCert SHA256 RSA4096 Timestamp Responder 2025 1
+
+Version resource
+  ProductName VMware Workstation | ProductVersion 26.0.1 | FileVersion 26.0.1 | CompanyName VMware, Inc.
+  File name build 25688693 = published 26H1u1 build (S-002)
+
+Origin (browser Mark-of-the-Web, host names only)
+  ZoneId=3 | ReferrerUrl host: support.broadcom.com | HostUrl host: downloads2.broadcom.com
+
+SHA-256
+  3d775c3c2153600eef4642f95d519a514ba7e861400bda2598352bff792db473
+  Not compared with a Broadcom-published value: that checksum sits behind the owner's portal login.
+  The owner can paste it from the download page for an independent comparison.
+
+RESULT: ACCEPTED for installation. EV signature, valid chain with revocation check, expected
+version, Broadcom download host. Not yet executed.
