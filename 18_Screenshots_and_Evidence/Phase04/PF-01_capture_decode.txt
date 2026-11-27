@@ -1,0 +1,19 @@
+# PF-01 capture decode with TShark (Wireshark) 4.6.10 (v4.6.10-0-geac916f07299). at 2026-11-27T19:19:01
+
+== 16_Wireshark_Captures\PF-01_s1-eth1_vxlan.pcap (2588 bytes)
+VNI counts (vxlan.vni):
+  VNI 10010: 12 packets
+  VNI 50001: 5 packets
+Inner flows (outer src -> dst | inner src -> dst | VNI); blank inner IP = ARP (non-IP) frames:
+  outer 10.254.0.11 -> 10.254.0.12 | inner  ->  | vni 10010  x7
+  outer 10.254.0.11 -> 10.254.0.12 | inner 10.254.10.101 -> 10.254.10.102 | vni 10010  x5
+  outer 10.254.0.11 -> 10.254.0.12 | inner 10.254.10.101 -> 10.254.20.103 | vni 50001  x5
+
+== 16_Wireshark_Captures\PF-01_s2-eth1_vxlan.pcap (2452 bytes)
+VNI counts (vxlan.vni):
+  VNI 10010: 11 packets
+  VNI 50001: 5 packets
+Inner flows (outer src -> dst | inner src -> dst | VNI); blank inner IP = ARP (non-IP) frames:
+  outer 10.254.0.12 -> 10.254.0.11 | inner  ->  | vni 10010  x6
+  outer 10.254.0.12 -> 10.254.0.11 | inner 10.254.10.102 -> 10.254.10.101 | vni 10010  x5
+  outer 10.254.0.12 -> 10.254.0.11 | inner 10.254.20.103 -> 10.254.10.101 | vni 50001  x5

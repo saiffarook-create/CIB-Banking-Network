@@ -10,7 +10,7 @@ Last updated: **2026-11-27**
 | 1 | Free software preparation and installation | **Done. Approved** (`PHASE-01_Examiner_Review.md`) | HCL-001 to HCL-011 |
 | 2 | Software verification and initial lab test | **Done. Approved with conditions**: 8 PASS, V-08 deferred, DEC-008 open | `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md` |
 | 3 | Research and business requirements | **Done. Approved**: DEC-009, DEC-010, DEC-011 approved by the owner 2026-11-27 (Phase 11 conditions P3-02, P3-07 remain) | `PHASE-03_Examiner_Review.md`, `01_Research/PHASE-03_Research_Findings.md`, `02_Business_Requirements/*` |
-| 4 | High-Level Architecture | Not started | — |
+| 4 | High-Level Architecture | **Done. Approved with conditions**: owner decides DEC-012 to DEC-019 before Phase 5 | `03_High_Level_Design/HLD.md`, `PHASE-04_Examiner_Review.md`, PF-00/01/01b |
 | 5 | Physical and logical topology | Not started | — |
 | 6 | IP addressing, VLANs and VRFs | Not started | — |
 | 7 | Campus network implementation | Not started | — |
@@ -47,6 +47,7 @@ Phase 0 and Phase 1 owner items are all closed (DEC-001, DEC-004, DEC-007 approv
 | 2 | ~~DEC-010~~: **approved 2026-11-27** | Phase 4 |
 | 3 | ~~DEC-011~~: **approved 2026-11-27** | Phase 4 |
 | 4 | **DEC-008**: choose the lab persistence option (recommended: keep-alive helper) | Phase 7 |
+| 7 | **DEC-012 to DEC-019**: approve the High-Level Design decisions (campus, WAN, DC/DR, segmentation, routing, Internet edge, guest, management/SWIFT) | Phase 5 |
 | 5 | Optional: save CIB's FY25 earnings release and 2025 annual report from your own browser, so the [P*] figures can be re-read (P3-01) | non-blocking |
 | 6 | Optional privacy choices: GNS3 crash reports (`report_errors = True`), Ubuntu Insights consent, System Protection on C:, deleting the unused GNS3 VMware zip | non-blocking |
 
@@ -79,6 +80,13 @@ Phase 0 and Phase 1 owner items are all closed (DEC-001, DEC-004, DEC-007 approv
 - **Decisions:** DEC-009 (scale), DEC-010 (compliance scope), DEC-011 (targets), all **approved by the owner on 2026-11-27**.
 - **Host change:** HCL-013, a user-level document-tools venv in CIB-Automation.
 
+## Phase 4 summary
+
+- **Feasibility first:** PF-00 (platform preflight, 10/10 after fixing one harness error), PF-01 (EVPN-VXLAN, 13/13), PF-01b (silent failure: 9.2 s without BFD vs 0.8 s with BFD).
+- **HLD:** campus, WAN, DC/DR, segmentation (9 VRFs), routing domains, Internet edge, partners, SWIFT, management, resilience table, scaling model, lab mapping; overview diagram (draw.io + PNG).
+- **Decisions proposed:** DEC-012 to DEC-019.
+- **Open platform proofs:** PF-02 (Phase 8), PF-03 (Phase 11), PF-04 (Phase 10), PF-05 (Phase 7).
+
 ## Next engineering dependency
 
-**Phase 4 (High-Level Architecture) is unblocked**: DEC-009, DEC-010 and DEC-011 were approved on 2026-11-27. Phase 4 must settle the five platform challenges in `PHASE-03_Examiner_Review.md` §3 (routed access vs Layer 2, SD-WAN honesty, firewall failover platform, EVPN-VXLAN smoke test, guest breakout and MPLS encryption). DEC-008 is needed before Phase 7.
+**Phase 5 (physical and logical topology) is blocked on DEC-012 to DEC-019.** The five Phase 3 platform challenges are settled in the HLD: routed vs Layer 2 access (DEC-012), SD-WAN honesty (DEC-013), EVPN-VXLAN proven (PF-01), guest breakout (DEC-018), MPLS encryption (DEC-013); firewall HA is PF-03. DEC-008 is needed before Phase 7.

@@ -1,0 +1,159 @@
+<mxfile host="drawio" version="32.7.4">
+  <diagram id="hld-overview" name="HLD Overview">
+    <mxGraphModel dx="1700" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;Reference Bank: High-Level Design overview&lt;/b&gt; (CIB-NET-HLD-P04-001 v0.1, proposed)&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Fictional reference architecture inspired by CIB's public scale. Not CIB's network. ASNs and addresses are placeholders until Phase 6.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1100" height="45" as="geometry" />
+        </mxCell>
+        <!-- HQ -->
+        <mxCell id="hq" value="&lt;b&gt;Head office campus&lt;/b&gt; (AS 65300 border)&lt;br&gt;Core pair · distribution blocks (L3 boundary, FHRP) · L2 access, loop-free&lt;br&gt;OSPF multi-area · VRF-lite USER / IOT / MGMT · 802.1X&lt;br&gt;&lt;b&gt;NOC + SOC (primary)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="70" width="520" height="100" as="geometry" />
+        </mxCell>
+        <!-- Branch column -->
+        <mxCell id="brL" value="&lt;b&gt;Large branch&lt;/b&gt; (20 → 40)&lt;br&gt;2 routers · MPLS + Internet DIA&lt;br&gt;Zones: teller, staff, corp desk, voice, ATM, POS (CDE), CCTV, guest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf3e7;strokeColor=#b26a00;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="250" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="brS" value="&lt;b&gt;Standard branch&lt;/b&gt; (130 → 250)&lt;br&gt;1 router · MPLS + Internet broadband" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf3e7;strokeColor=#b26a00;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="380" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="brM" value="&lt;b&gt;Small branch / unit&lt;/b&gt; (60 → 110)&lt;br&gt;1 router · Internet broadband + LTE/5G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf3e7;strokeColor=#b26a00;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="500" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="atm" value="&lt;b&gt;Off-site ATM&lt;/b&gt; (580 → 1,200)&lt;br&gt;small router · LTE/5G + broadband · ATM VRF only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf3e7;strokeColor=#b26a00;fontSize=11;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="620" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="brnote" value="Each branch: own private ASN (4200000000 + site-id), eBGP to hubs, one aggregate per VRF; guest = local breakout (GUEST VRF, never on the overlay)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="690" width="300" height="50" as="geometry" />
+        </mxCell>
+        <!-- Transport clouds -->
+        <mxCell id="mpls" value="&lt;b&gt;MPLS carrier&lt;/b&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#eef3fa;strokeColor=#1f5fa8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="270" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inet" value="&lt;b&gt;Internet&lt;/b&gt;&lt;br&gt;(DIA / broadband)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#fdf1e6;strokeColor=#d9822b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="420" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lte" value="&lt;b&gt;LTE / 5G&lt;/b&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#8e44ad;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="580" width="200" height="90" as="geometry" />
+        </mxCell>
+        <!-- PDC -->
+        <mxCell id="pdc" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fc;strokeColor=#34495e;strokeWidth=2;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="760" y="230" width="640" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pdcT" value="&lt;b&gt;Primary data centre (PDC)&lt;/b&gt;: active for Tier-1 services" style="text;html=1;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="775" y="235" width="420" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="pHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS hub · Internet hub&lt;br&gt;IPsec + EVPN type-5&lt;br&gt;BFD 1 s × 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="265" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pFab" value="&lt;b&gt;Spine-leaf fabric&lt;/b&gt; (spines AS 65110)&lt;br&gt;eBGP underlay · EVPN-VXLAN&lt;br&gt;symmetric IRB · anycast gateway&lt;br&gt;BFD 300 ms × 3 &lt;i&gt;(PF-01/01b verified)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9f5ec;strokeColor=#2e7d32;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="265" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pEdge" value="&lt;b&gt;Internet edge&lt;/b&gt;&lt;br&gt;2 edge routers (AS 64496)&lt;br&gt;perimeter FW pair&lt;br&gt;DMZ (presentation tier)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf1e6;strokeColor=#d9822b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="265" width="165" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pFw" value="&lt;b&gt;DC firewall cluster&lt;/b&gt;&lt;br&gt;all inter-VRF traffic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="385" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pSwift" value="&lt;b&gt;SWIFT secure zone&lt;/b&gt;&lt;br&gt;jump servers + MFA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="385" width="115" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pCde" value="&lt;b&gt;CDE&lt;/b&gt;&lt;br&gt;card systems" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="385" width="115" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pPart" value="&lt;b&gt;Partner edge&lt;/b&gt;&lt;br&gt;one zone per partner · NAT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#8e44ad;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="385" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pMgmt" value="&lt;b&gt;MGMT / OOB&lt;/b&gt;: AAA (TACACS+, RADIUS) · NTP · syslog → SIEM · NMS (SNMPv3) · config backup (Git) · jump hosts (MFA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="460" width="605" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pVrf" value="VRFs: USER · ATM · CDE · IOT · PROD · DMZ · PARTNER · SWIFT · MGMT" style="text;html=1;align=left;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="780" y="515" width="600" height="25" as="geometry" />
+        </mxCell>
+        <!-- DRDC -->
+        <mxCell id="drdc" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fc;strokeColor=#34495e;strokeWidth=2;arcSize=3;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="660" width="640" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="drT" value="&lt;b&gt;DR data centre (DRDC)&lt;/b&gt;: warm standby; service subnets advertised on DR activation" style="text;html=1;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="775" y="665" width="560" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="dHub" value="&lt;b&gt;WAN hubs&lt;/b&gt; (AS 65000)&lt;br&gt;MPLS hub · Internet hub&lt;br&gt;lower preference" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fb;strokeColor=#1f5fa8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="695" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dFab" value="&lt;b&gt;Spine-leaf fabric&lt;/b&gt; (spines AS 65210)&lt;br&gt;same design as PDC&lt;br&gt;same service subnets (not advertised until DR activation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9f5ec;strokeColor=#2e7d32;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="695" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dEdge" value="&lt;b&gt;Internet edge&lt;/b&gt;&lt;br&gt;2 edge routers (AS 64496)&lt;br&gt;prefixes AS-path prepended&lt;br&gt;DMZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf1e6;strokeColor=#d9822b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="695" width="165" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dFw" value="&lt;b&gt;DC firewall cluster&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="815" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dSwift" value="&lt;b&gt;SWIFT secure zone&lt;/b&gt;&lt;br&gt;(DR instance)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="965" y="815" width="115" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dCde" value="&lt;b&gt;CDE&lt;/b&gt;&lt;br&gt;(DR instance)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#b03a2e;strokeWidth=2;dashed=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="815" width="115" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dPart" value="&lt;b&gt;Partner edge&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#8e44ad;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="815" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dMgmt" value="&lt;b&gt;MGMT / OOB&lt;/b&gt; (duplicate services) · &lt;b&gt;NOC/SOC secondary consoles&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="895" width="605" height="40" as="geometry" />
+        </mxCell>
+        <!-- Externals -->
+        <mxCell id="ispA" value="&lt;b&gt;ISP A&lt;/b&gt; (AS 64497)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="470" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ispB" value="&lt;b&gt;ISP B&lt;/b&gt; (AS 64498)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="560" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" value="&lt;b&gt;External parties&lt;/b&gt;&lt;br&gt;EBC rails: ACH · IPN/InstaPay · Meeza · 123&lt;br&gt;Card networks&lt;br&gt;SWIFT network&lt;br&gt;Service providers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4ecf7;strokeColor=#8e44ad;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="250" width="245" height="110" as="geometry" />
+        </mxCell>
+        <!-- Edges: branches to transports -->
+        <mxCell id="e1" style="endArrow=none;html=1;strokeColor=#1f5fa8;strokeWidth=2;" edge="1" parent="1" source="brL" target="mpls"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;" edge="1" parent="1" source="brL" target="inet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;strokeColor=#1f5fa8;strokeWidth=2;" edge="1" parent="1" source="brS" target="mpls"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;" edge="1" parent="1" source="brS" target="inet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;" edge="1" parent="1" source="brM" target="inet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;dashed=1;" edge="1" parent="1" source="brM" target="lte"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;dashed=1;" edge="1" parent="1" source="atm" target="lte"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;" edge="1" parent="1" source="atm" target="inet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Transports to hubs -->
+        <mxCell id="e9" style="endArrow=none;html=1;strokeColor=#1f5fa8;strokeWidth=2;" edge="1" parent="1" source="mpls" target="pHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="endArrow=none;html=1;strokeColor=#1f5fa8;strokeWidth=2;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="mpls" target="dHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;" edge="1" parent="1" source="inet" target="pHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="endArrow=none;html=1;strokeColor=#d9822b;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="inet" target="dHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="via Internet hubs" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="lte" target="dHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13b" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;dashed=1;" edge="1" parent="1" source="lte" target="pHub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- HQ metro links -->
+        <mxCell id="e14" value="metro Ethernet (encrypted)" style="endArrow=none;html=1;strokeColor=#2e7d32;strokeWidth=3;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.94;exitY=1;exitDx=0;exitDy=0;entryX=0.77;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hq" target="pFab"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="metro to DRDC" style="endArrow=none;html=1;strokeColor=#2e7d32;strokeWidth=3;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.327;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hq" target="drdc">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="730" y="820" /></Array></mxGeometry>
+        </mxCell>
+        <!-- DCI -->
+        <mxCell id="e16" value="DCI: routed EVPN type-5, encrypted · no L2 stretch" style="endArrow=none;html=1;strokeColor=#2e7d32;strokeWidth=3;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pdc" target="drdc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Internet edges to ISPs -->
+        <mxCell id="e17" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="pEdge" target="ispA"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="pEdge" target="ispB"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e19" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="dEdge" target="ispA"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" style="endArrow=none;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="dEdge" target="ispB"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Partners -->
+        <mxCell id="e21" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;" edge="1" parent="1" source="pPart" target="partners"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" style="endArrow=none;html=1;strokeColor=#8e44ad;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dPart" target="partners">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1715" y="845" /><mxPoint x="1715" y="305" /></Array></mxGeometry>
+        </mxCell>
+        <!-- Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#1f5fa8&quot;&gt;━━&lt;/font&gt; MPLS transport (IPsec overlay)&amp;nbsp;&amp;nbsp; &lt;font color=&quot;#d9822b&quot;&gt;━━&lt;/font&gt; Internet transport (IPsec overlay)&lt;br&gt;&lt;font color=&quot;#8e44ad&quot;&gt;╍╍&lt;/font&gt; LTE/5G (IPsec overlay to Internet hubs)&amp;nbsp;&amp;nbsp; &lt;font color=&quot;#2e7d32&quot;&gt;━━&lt;/font&gt; metro / DCI (encrypted)&lt;br&gt;&lt;font color=&quot;#666666&quot;&gt;━━&lt;/font&gt; ISP eBGP&amp;nbsp;&amp;nbsp; &lt;font color=&quot;#8e44ad&quot;&gt;━━&lt;/font&gt; partner circuits&amp;nbsp;&amp;nbsp; red dashed box = restricted zone (PCI / SWIFT)&lt;br&gt;Hubs: PDC preferred, DRDC standby · BFD everywhere · no mutual redistribution · inter-VRF only via firewall" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="800" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="labs" value="&lt;b&gt;Lab mapping&lt;/b&gt;: LAB 1 campus (SIM + EMU) · LAB 2 WAN · LAB 3 branch · LAB 4 DC fabrics · LAB 5 security · LAB 6 integration and DR (EMU)" style="text;html=1;whiteSpace=wrap;align=left;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="920" width="660" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

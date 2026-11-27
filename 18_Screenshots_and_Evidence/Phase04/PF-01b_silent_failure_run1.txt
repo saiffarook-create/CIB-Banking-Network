@@ -1,0 +1,28 @@
+# PF-01b silent-failure detection 2026-11-27T19:08:20+02:00
+fabric converged
+PASS  B0 baseline h1 -> h3 reachable
+     ip iptables backend: iptables v1.8.9 (nf_tables)
+
+# Run 1: no BFD (BGP keepalive 3 s / hold 9 s)
+     [nobfd] s1:eth1 black-holed at 19:08:34.771 (link state: up)
+     [nobfd] probes every 0.2 s: 100 sent, 54 received -> outage ~9.2 s
+PASS  B1 without BFD the outage exceeds the 1 s DC target (expected ~ hold time)
+     s1 session re-established
+
+# Enable BFD 300 ms x 3 on all fabric sessions (runtime)
+PASS  B2 l1 has 2 BFD sessions up
+Session count: 2
+SessionId  LocalAddress                             PeerAddress                             Status          Profile             
+=========  ============                             ===========                             ======          =======             
+2314770557 10.254.1.1                               10.254.1.0                              up              FAST                
+2811807892 10.254.2.1                               10.254.2.0                              up              FAST                
+
+# Run 2: BFD 300 ms x 3
+     [bfd] s1:eth1 black-holed at 19:09:00.645 (link state: up)
+     [bfd] probes every 0.2 s: 100 sent, 96 received -> outage ~0.8 s
+PASS  B3 with BFD the outage meets the 1 s DC target
+     l1 log lines mentioning BFD/neighbor down:
+       2026/11/27 17:08:21 WATCHFRR: [ZCJ3S-SPH5S] bfdd state -> down : initial connection attempt failed
+
+cleanup: 0 containers left
+# result: 4 PASS, 0 FAIL

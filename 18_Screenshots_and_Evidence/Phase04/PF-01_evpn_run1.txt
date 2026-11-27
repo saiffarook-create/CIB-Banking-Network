@@ -1,0 +1,135 @@
+# PF-01 EVPN-VXLAN feasibility 2026-11-27T19:05:59+02:00
+# containerlab: 0.83.0 | kernel 6.18.58.1-microsoft-standard-WSL2
+deployed: 7 containers
+converged after ~5 s
+
+# Checks
+PASS  C1 l1 eBGP to spine 10.254.1.0 Established
+PASS  C1 l1 eBGP to spine 10.254.2.0 Established
+PASS  C2 l1 reaches VTEP l2 (10.254.0.12) over 2 ECMP paths
+PASS  C3 L2VNI 10010 on l1 lists remote VTEP 10.254.0.12 (type-3 IMET)
+PASS  C4 L3VNI 50001 bound to VRF PROD on l1
+PASS  C5 h2 MAC aa:c1:ab:f6:18:95 learned on l1 as remote (type-2)
+PASS  C6 l1 has 10.254.20.0/24 in VRF PROD via BGP (type-5)
+PASS  C7 l1 has NO local VNI 10020 (symmetric IRB, not asymmetric)
+PASS  C8 h1 -> h2 same subnet across fabric (L2VNI bridging)
+PASS  C9 h1 -> h3 different subnet (L3VNI routing)
+     capture s1 eth1: 17 VXLAN pkts | vni 10010: 12 | vni 50001: 5
+     capture s2 eth1: 16 VXLAN pkts | vni 10010: 11 | vni 50001: 5
+PASS  C10 wire shows VNI 10010 for bridged traffic
+PASS  C11 wire shows VNI 50001 for routed traffic
+
+# Failover: routed flow used s1; failing s1:eth1 (link to l1) while h1 pings h3 every 0.2s
+     s1:eth1 down at 19:06:35
+     probes: 60 sent, 60 received, 0 lost (~0.0 s outage)
+PASS  C12 routed flow survives spine-link failure (loss <= 1 s, DEC-011 DC target)
+
+# Evidence (state before cleanup)
+
+---- l1: show bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.254.0.11, local AS number 65101 VRF default vrf-id 0
+BGP table version 8
+RIB entries 3, using 480 bytes of memory
+Peers 2, using 46 KiB of memory
+Peer groups 1, using 72 bytes of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.254.1.0      4      65100        50        53        0    0    0 00:00:01            0        0 N/A
+10.254.2.0      4      65100        47        60        8    0    0 00:00:40            2        3 N/A
+
+Total number of neighbors 2
+
+L2VPN EVPN Summary:
+BGP router identifier 10.254.0.11, local AS number 65101 VRF default vrf-id 0
+BGP table version 0
+RIB entries 5, using 800 bytes of memory
+Peers 2, using 46 KiB of memory
+Peer groups 1, using 72 bytes of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.254.1.0      4      65100        50        53        0    0    0 00:00:01            0        0 N/A
+10.254.2.0      4      65100        47        60        8    0    0 00:00:40            7       11 N/A
+
+Total number of neighbors 2
+
+---- l1: show evpn vni
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF      VLAN       BRIDGE                               
+10010      L2   vxlan10010            2        1        1               PROD            1          br10                                 
+50001      L3   vxlan50001            1        1        n/a             PROD            0          -                                    
+
+---- l1: show evpn vni 50001
+VNI: 50001
+  Type: L3
+  Tenant VRF: PROD
+  Vlan: 0
+  Bridge: -
+  Local Vtep Ip: 10.254.0.11
+  Vxlan-Intf: vxlan50001
+  SVI-If: br50001
+  State: Up
+  VNI Filter: none
+  System MAC: 1a:87:1e:38:eb:16
+  Router MAC: 1a:87:1e:38:eb:16
+  Number of MACs (local and remote) known for this VNI: 1
+  Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 1
+  L2 VNIs: 10010 
+
+---- l1: show bgp l2vpn evpn route type prefix
+BGP table version is 2, local router ID is 10.254.0.11
+Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath,
+               i internal, r RIB-failure, S Stale, R Removed
+Origin codes:  i - IGP, e - EGP, ? - incomplete
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]
+
+   Network          Next Hop            Metric LocPrf Weight Path
+                    Extended Community
+Route Distinguisher: 10.254.0.11:3
+ *>  [5]:[0]:[24]:[10.254.10.0] RD 10.254.0.11:3
+                    10.254.0.11              0         32768 ?
+                    ET:8 RT:65000:50001 Rmac:1a:87:1e:38:eb:16
+Route Distinguisher: 10.254.0.12:4
+ *>  [5]:[0]:[24]:[10.254.10.0] RD 10.254.0.12:4
+                    10.254.0.12                            0 65100 65102 ?
+                    RT:65000:50001 ET:8 Rmac:f6:e5:20:58:08:95
+ *>  [5]:[0]:[24]:[10.254.20.0] RD 10.254.0.12:4
+                    10.254.0.12                            0 65100 65102 ?
+                    RT:65000:50001 ET:8 Rmac:f6:e5:20:58:08:95
+
+Displayed 3 prefixes (3 paths) (of requested type)
+
+---- l1: show evpn mac vni 10010
+Number of MACs (local and remote) known for this VNI: 2
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP                     VLAN  Seq #'s
+aa:c1:ab:f6:18:95 remote       10.254.0.12                                   0/0
+aa:c1:ab:31:89:f2 local        eth3                                          0/0
+
+---- l1: show ip route vrf PROD
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF PROD:
+C>* 10.254.10.0/24 is directly connected, br10, weight 1, 00:00:44
+L>* 10.254.10.1/32 is directly connected, br10, weight 1, 00:00:44
+B>* 10.254.20.0/24 [20/0] via 10.254.0.12, br50001 onlink, weight 1, 00:00:00
+                          via 10.254.0.12, br50001 onlink (dup), weight 1, 00:00:00
+B>* 10.254.20.103/32 [20/0] via 10.254.0.12, br50001 onlink, weight 1, 00:00:00
+                            via 10.254.0.12, br50001 onlink (dup), weight 1, 00:00:00
+
+---- l1 kernel: ip route show 10.254.0.12/32
+10.254.0.12 nhid 36 proto bgp metric 20 
+	nexthop via 10.254.1.0 dev eth1 weight 1 
+	nexthop via 10.254.2.0 dev eth2 weight 1 
+
+cleanup: 0 cib-pf01-evpn containers left, 0 cib-pf01 networks left
+# result: 13 PASS, 0 FAIL

@@ -15,6 +15,14 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Approved** by the project owner | 2026-11-27 |
+| DEC-012 | HQ campus: Layer 2 access in a loop-free topology, Layer 3 at distribution, OSPF multi-area | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-013 | WAN: hybrid transports, IPsec overlay on every transport, dual hubs per DC, per-branch eBGP ASN, VRFs as EVPN type-5 | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-014 | DC fabric: eBGP underlay + EVPN-VXLAN symmetric IRB, BFD mandatory, routed DCI, same-IP DR activation | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-015 | Macro-segmentation: nine VRFs, inter-VRF only through firewalls, no route-target leaking | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-016 | Routing domains: OSPF in campus only, BGP elsewhere, no mutual redistribution, summarise at every boundary | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-017 | Internet edge and DR inbound: dual ISP per DC, PDC primary, DRDC prepended standby | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-018 | Guest Wi-Fi: local breakout from a front-door VRF with no route to internal VRFs | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-019 | Management (OOB + MGMT VRF) and SWIFT secure zone (locally hosted, jump servers with MFA) | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
 
 ---
 
@@ -216,3 +224,131 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Validation approach | T-07 to T-13 and T-21, with 10 ms probe loss measurement. |
 | Sources | Business requirements §4; Phase 2 V-04/V-09 timing |
 | Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
+
+## DEC-012: HQ campus access model
+
+| Field | Content |
+|---|---|
+| Design objective | A head-office campus that converges in about 1 s, contains failures within one access block, and keeps VRF configuration on as few devices as possible. |
+| Business requirement | BR-14, BR-15, BR-22; TR-CAM-01 to 07; brief §7A and LAB 1 (VLANs, trunks, STP, HSRP, EtherChannel). |
+| Technical reasoning | Routed access removes STP and the first-hop protocol, but puts an IGP **and a VRF-lite instance per VRF** on every access switch (USER, IOT, MGMT), multiplying routing state and configuration across hundreds of closets. A **loop-free Layer 2 access** (each VLAN confined to one access switch, dual LACP uplinks to a distribution pair whose interconnect is Layer 3) keeps both uplinks forwarding, so spanning tree blocks nothing in steady state. VRFs then live only on the distribution and core switches. This is the Cisco campus CVD pattern (S-037). |
+| Alternatives considered | (a) Routed access (L3 to every access switch). (b) Traditional looped Layer 2 with VLANs spanning closets (rejected: large failure domain, STP-dependent convergence). (c) Campus EVPN fabric (rejected for this scale: complexity without a stated need). |
+| Selected approach | Loop-free Layer 2 access; Layer 3 at the distribution pair with FHRP (HSRP in Cisco syntax, VRRP in emulation) aligned with the STP root; Rapid-PVST+ as a safety net with BPDU Guard and Root Guard; OSPF multi-area (area 0 core, totally stubby area per block); VRF-lite at distribution and core. |
+| Advantages | Small failure domains; VRFs on few devices; exercises every brief LAB 1 feature; standard, well-understood operations. |
+| Disadvantages | First-hop failover depends on FHRP timers; sub-second needs tuned timers. STP is still present, so misconfiguration (a VLAN spanning closets) could reintroduce loops. The naming and validation scripts must enforce "VLAN on one access switch". |
+| Failure scenarios | Distribution switch loss: FHRP fails over (target ≤ 1 s, measured in PF-05). Uplink loss: LACP member removal or alternate uplink. A VLAN accidentally extended: Root Guard and BPDU Guard contain it; T-12 tests it. |
+| Validation approach | LAB 1: Packet Tracer (SIM) for Cisco syntax; containerlab (EMU) for convergence measurement; PF-05; tests T-02, T-03, T-11, T-12. |
+| Sources | S-037 (Cisco Campus LAN and WLAN Design Guide; HA Campus Routed Access CVD) |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-013: WAN architecture
+
+| Field | Content |
+|---|---|
+| Design objective | Resilient, encrypted, segmented branch connectivity for 400 branches and 3,000 ATMs, with predictable failover in ≤ 5 s. |
+| Business requirement | BR-04, BR-07, BR-17, BR-24; TR-WAN-01 to 10; DEC-009, DEC-011. |
+| Technical reasoning | A single carrier is a single point of failure at carrier scale, so each tier has two dissimilar transports. Encrypting **every** transport (including MPLS) gives one transport-independent overlay with one routing and security model (BR-17). One private ASN per branch (4-byte, RFC 6996) gives natural loop prevention and per-branch policy without `allowas-in`. Carrying VRFs as EVPN type-5 inside the tunnel needs one tunnel per path, not one per VRF (5x fewer tunnels and BGP sessions at the hubs), and reuses the control plane already proven in PF-01. Branch-to-branch traffic in a bank is small and should be inspected, so hub-and-spoke is preferred over spoke-to-spoke meshing. |
+| Alternatives considered | (a) MPLS only (carrier SPOF; no encryption). (b) Internet-only SD-WAN (a vendor product, not free to emulate; weaker transactional SLAs). (c) Per-VRF tunnels (5x tunnel and session count). (d) MPLS L3VPN over GRE/IPsec (depends on the Linux MPLS data plane, unproven on this kernel). (e) OSPF over the overlay (floods across hundreds of spokes; poor policy control). |
+| Selected approach | Large/Standard: MPLS + Internet; Small: Internet + LTE/5G; off-site ATM: two cellular/broadband operators. Route-based IPsec (IKEv2, AES-GCM) on every transport to an MPLS hub and an Internet hub in each DC (4 hubs, AS 65000, iBGP between hubs). eBGP from each branch (AS 4200000000 + site-id) with BFD 1 s × 3; PDC hubs preferred; per-class transport preference; VRFs as EVPN type-5 over VXLAN inside IPsec; dynamic hub neighbours (`bgp listen range`); SD-WAN described as concepts, not as a product. |
+| Advantages | No single transport or hub is critical; uniform encryption; linear scaling; consistent EVPN control plane from branch to DC. |
+| Disadvantages | About 110 bytes of overlay overhead (MTU and MSS management). EVPN on branch routers is less common than DMVPN or vendor SD-WAN. The emulation of IPsec + VXLAN + EVPN is not yet proven (PF-02). |
+| Failure scenarios | Transport loss: BFD tears down overlay BGP in about 3 s and traffic moves to the other transport. Hub loss: the second hub in the same DC, then DRDC. Carrier-wide outage: Internet/LTE overlays carry everything. PF-02 failure: lab falls back to per-VRF tunnels; production design unchanged. |
+| Validation approach | PF-02 (Phase 8); LAB 2 tests T-08, T-09, T-10, T-16, T-18, T-26. |
+| Sources | RFC 6996, RFC 7432, RFC 8365, RFC 9136 (EVPN IP prefix routes); PF-01 evidence |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-014: Data-centre fabric and DR model
+
+| Field | Content |
+|---|---|
+| Design objective | A scalable, multi-tenant DC fabric with sub-second recovery and a DR site that can take over Tier-1 services without stretching Layer 2. |
+| Business requirement | BR-12, BR-13, BR-22, BR-23; TR-DC-01 to 08; brief §7C ("confirm platform compatibility before complex DC features"). |
+| Technical reasoning | The platform was tested **before** this decision. PF-01 (13/13 PASS) proved eBGP underlay ECMP, EVPN type-2/3/5, L2VNI bridging, L3VNI symmetric IRB and wire-level VXLAN (VNI 10010/50001 in captures) on FRR 10.7.1 with the WSL kernel. PF-01b showed a silent link failure costs **9.2 s** with BGP timers alone but **0.8 s** with BFD 300 ms × 3, so BFD is mandatory to meet DEC-011. Symmetric IRB means a leaf needs only the subnets it serves (PF-01 C7). A routed DCI keeps the failure domains of the two DCs separate. |
+| Alternatives considered | (a) Three-tier DC with spanning tree (large L2 domains). (b) OSPF underlay + iBGP EVPN with spine route reflectors (valid; rejected for consistency with eBGP everywhere and simpler failure isolation). (c) Asymmetric IRB (every leaf needs every VNI). (d) Stretched L2 between DCs (shared fate; rejected by TR-DC-06). |
+| Selected approach | Per DC: 2 spines, leaf pairs (border, service, server); eBGP underlay (RFC 7938) with BFD 300 ms × 3; BGP EVPN overlay; one L3VNI per VRF; distributed anycast gateway; explicit route targets; EVPN multihoming for servers subject to PF-04 (fallback: active/standby bonds); routed EVPN type-5 DCI, encrypted; DR by advertising the same service subnets from DRDC on an audited activation. |
+| Advantages | Proven on the platform; horizontal scale; no Layer 2 between DCs; sub-second fabric recovery measured, not assumed. |
+| Disadvantages | EVPN operational complexity; same-IP DR needs strict activation control to avoid both DCs advertising the same subnets (split brain). |
+| Failure scenarios | Spine or link loss: ECMP + BFD (≤ 1 s, [V] PF-01/01b). Leaf loss: multihoming or bond. Split brain at DR activation: activation requires PDC prefixes to be withdrawn first (procedure and automated check in Phase 10). |
+| Validation approach | PF-01, PF-01b (done); PF-04 (Phase 10); LAB 4 and LAB 6; tests T-11, T-12, T-19, T-20, T-21. |
+| Sources | RFC 7938, RFC 7432, RFC 8365, RFC 9135 (EVPN IRB), RFC 9136; evidence `18_.../Phase04/PF-01_evpn_run1.txt`, `PF-01b_silent_failure_run1.txt` |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-015: Macro-segmentation model
+
+| Field | Content |
+|---|---|
+| Design objective | Contain compromise and limit compliance scope by separating populations at the routing layer. |
+| Business requirement | BR-07, BR-10, BR-12, BR-13, BR-14, BR-16, BR-18; TR-DC-03, TR-SEC-03, TR-SEC-05, TR-SEC-06. |
+| Technical reasoning | A destination with no route is unreachable regardless of ACL mistakes, so VRFs are the first control and firewalls the second (AP-2). Leaking routes between VRFs by route-target import would bypass inspection, so it is forbidden; all inter-VRF traffic goes through a stateful firewall that logs it. Keeping SWIFT, PARTNER, DMZ and PROD off the WAN shrinks their exposure. Branch payment terminals in a CDE subnet put only that segment in PCI scope. |
+| Alternatives considered | (a) One routing table with ACLs/firewall zones only (a single misconfiguration exposes everything). (b) A VRF per branch zone (too many VRFs; operational burden). (c) Route-target leaking for shared services (bypasses inspection). |
+| Selected approach | Nine VRFs: USER, ATM, CDE, IOT, PROD, DMZ, PARTNER, SWIFT, MGMT, plus a local front-door GUEST/INET VRF. Inter-VRF traffic only via the DC firewall cluster or the branch firewall. Zones within a VRF are enforced by firewall policy (Phase 11 matrix). |
+| Advantages | Strong isolation; smaller PCI and SWIFT scope; clear policy ownership. |
+| Disadvantages | Shared services (DNS, NTP, AAA) need firewall rules from every VRF; more VRF configuration on DC and border devices. |
+| Failure scenarios | Firewall cluster failure isolates VRFs from each other (fail closed), not from their own services. Covered by firewall HA (PF-03). |
+| Validation approach | T-03, T-05, T-06, T-19, T-20 (segmentation tested from every zone). |
+| Sources | PCI DSS v4.0.1 Req. 1 and 11 [K]; CSCF v2026 1.1 [K]; EG-FinCSF guideline Zero-Trust Principles (S-025) |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-016: Routing-domain design and redistribution policy
+
+| Field | Content |
+|---|---|
+| Design objective | A routing design that is loop-free by construction, summarised, and easy to reason about during an incident. |
+| Business requirement | BR-03, BR-22; TR-WAN-03 to 05; brief §8 (OSPF multi-area, eBGP/iBGP where appropriate, redistribution only where justified). |
+| Technical reasoning | Mutual redistribution between two protocols is the classic source of routing loops and sub-optimal paths. Here each domain has one protocol: OSPF inside the campus (multi-area, stub areas for blocks) and BGP everywhere policy matters. At the one place they meet (the HQ border), routes are *originated* one way (default + aggregates into OSPF; HQ aggregate into BGP), never redistributed back. Aggregates are anchored by discard routes and advertised only while a component exists. |
+| Alternatives considered | (a) OSPF everywhere (no policy control over the WAN; flooding at scale). (b) Mutual redistribution with tags (works, but fragile and hard to troubleshoot). (c) iBGP with route reflectors on the WAN (possible; eBGP per branch preferred for loop prevention and policy). |
+| Selected approach | Placeholder ASN plan: hubs 65000; PDC spines 65110 (leaves 65111–65199); DRDC spines 65210 (leaves 65211–65299); HQ border 65300; branches 4200000000 + site-id; public AS 64496; ISPs 64497/64498 (documentation ASNs). No mutual redistribution; summarise at block, site and region boundaries; branches never transit. |
+| Advantages | No redistribution loops possible; small routing tables at the edges; per-site policy. |
+| Disadvantages | Many ASNs to manage (automation required, DEC-009 templates). |
+| Failure scenarios | Missing summary component: discard route prevents loops; monitoring alerts on aggregate state (T-15). Wrong advertisement from a branch: outbound prefix list blocks it (T-16). |
+| Validation approach | T-07, T-08, T-15, T-16; automated routing checks (TR-AUT-02). |
+| Sources | RFC 6996, RFC 5398, RFC 4271 |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-017: Internet edge and DR inbound strategy
+
+| Field | Content |
+|---|---|
+| Design objective | Keep digital channels reachable through the loss of an ISP, an edge device or the whole PDC. |
+| Business requirement | BR-06, BR-23, BR-24; TR-SEC-01, TR-SEC-02. |
+| Technical reasoning | Two ISPs in each DC remove the provider single point of failure; two edge routers with iBGP remove the device single point of failure. Advertising the public service prefixes from PDC normally, and from DRDC with AS-path prepending, gives an automatic inbound fallback path while keeping traffic symmetric in normal operation (stateful firewalls need symmetry). On DR activation the prepend moves to PDC. |
+| Alternatives considered | (a) Single ISP per DC (provider SPOF). (b) Active/active anycast of services from both DCs (needs active/active applications; not assumed). (c) DNS-based failover only (slow, cache-dependent). |
+| Selected approach | Per DC: ISP A and ISP B, two edge routers (public AS 64496, documentation), perimeter firewall pair, DMZ; PDC advertises service prefixes, DRDC advertises them prepended; outbound via local ISPs with BGP default or partial routes. |
+| Advantages | Inbound and outbound resilience; deterministic, symmetric paths. |
+| Disadvantages | Inbound convergence on the Internet takes minutes and is outside the bank's control (DEC-011 ≤ 3 min, documented). |
+| Failure scenarios | ISP loss: the other ISP carries traffic (T-10). Edge router loss: iBGP partner. PDC loss: prepended DRDC path becomes best after DR activation. |
+| Validation approach | T-10, T-13, T-21 in LAB 2 and LAB 6. |
+| Sources | RFC 4271; RFC 5398 (documentation ASNs); RFC 5737 |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-018: Guest Wi-Fi breakout
+
+| Field | Content |
+|---|---|
+| Design objective | Guests get Internet access and can never reach a bank system. |
+| Business requirement | BR-14; TR-BRN-03; T-06. |
+| Technical reasoning | If guest traffic lives in a front-door VRF whose only route is a default to the local Internet underlay, there is **no route** to any internal VRF: isolation by routing, not only by ACL. Tunnelling guest traffic to the DC would consume WAN and hub capacity for non-bank traffic and bring untrusted traffic into the DC. |
+| Alternatives considered | (a) Tunnel guest traffic to a DC guest DMZ (central logging, but WAN cost and untrusted traffic in the DC). (b) Guest in the USER VRF with ACLs (one ACL error exposes the branch). |
+| Selected approach | Guest SSID → GUEST VLAN → front-door GUEST/INET VRF → NAT → local Internet transport, through the branch firewall with DNS filtering. Never carried on the overlay. |
+| Advantages | Isolation by construction; no WAN or DC load. |
+| Disadvantages | Guest logging is distributed per branch (logs sent to the SIEM over the MGMT VRF). Small branches with LTE-only backup may limit guest service during failover. |
+| Failure scenarios | Internet transport down: guest service down (acceptable; not a banking service). |
+| Validation approach | T-06 in LAB 3: guest client reaches the Internet test host; every internal VRF unreachable. |
+| Sources | HLD §4, §8 |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
+
+## DEC-019: Management architecture and SWIFT secure zone
+
+| Field | Content |
+|---|---|
+| Design objective | Administer the network even when production is down, and isolate the SWIFT environment to CSCF v2026 standards. |
+| Business requirement | BR-09, BR-13, BR-15, BR-19, BR-20; TR-SEC-06 to 09; TR-OPS-01 to 05; DEC-010. |
+| Technical reasoning | An out-of-band network at HQ and the DCs keeps management reachable during production failures (TR-OPS-04). Branches cannot justify dedicated OOB circuits at scale, so they use the MGMT VRF on the overlay (large branches may add LTE OOB). For SWIFT, a **locally hosted** secure zone (A1/A2-style) is the most demanding architecture to segment, which is why it is modelled: separate operator and administrator jump servers with MFA, no Internet route, and a protected back-office flow (CSCF 2.4, mandatory from v2026). |
+| Alternatives considered | (a) In-band management everywhere (lost when production fails). (b) SWIFT via a service bureau or Type B/A4 (simpler, but demonstrates less segmentation engineering). |
+| Selected approach | OOB at HQ and DCs; MGMT VRF everywhere; AAA, NTP, logging, NMS, backup and jump hosts duplicated in both DCs; NOC/SOC at HQ with DRDC consoles; SWIFT VRF in both DCs with jump-server-only entry. |
+| Advantages | Management survives production failures; SWIFT exposure limited to two jump paths. |
+| Disadvantages | Extra OOB hardware and VRF; SWIFT DR copy must be kept in sync. |
+| Failure scenarios | Production down: OOB path used (T-14 variant). Jump server down: second jump server in the other DC. |
+| Validation approach | T-14, T-20, T-22, T-24, T-25 in LAB 5 and LAB 6. |
+| Sources | S-035, S-036 (CSCF v2026); S-025 (EG-FinCSF Remote Access Security guideline) |
+| Approval | **Proposed.** Owner approval needed before Phase 5. |
