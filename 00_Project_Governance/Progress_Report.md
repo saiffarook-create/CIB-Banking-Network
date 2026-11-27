@@ -1,4 +1,4 @@
-﻿# Progress Report
+# Progress Report
 
 Last updated: **2026-11-27**
 
@@ -7,22 +7,22 @@ Last updated: **2026-11-27**
 | Phase | Title | Status | Gate evidence |
 |---|---|---|---|
 | 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
-| 1 | Free software preparation and installation | **Blocked** on EC-3 and EC-4 (EC-1 and EC-2 met: DEC-001 and DEC-004 approved) | â€” |
+| 1 | Free software preparation and installation | **Blocked** on EC-3 and EC-4 (EC-1 and EC-2 met: DEC-001 and DEC-004 approved) | — |
 | 2 | Software verification and initial lab test | Not started | V-01 to V-09 defined |
-| 3 | Research and business requirements | Not started | â€” |
-| 4 | High-Level Architecture | Not started | â€” |
-| 5 | Physical and logical topology | Not started | â€” |
-| 6 | IP addressing, VLANs and VRFs | Not started | â€” |
-| 7 | Campus network implementation | Not started | â€” |
-| 8 | WAN implementation | Not started | â€” |
-| 9 | Banking branch implementation | Not started | â€” |
-| 10 | Data Center and DR implementation | Not started | â€” |
-| 11 | Security implementation | Not started | â€” |
-| 12 | Enterprise integration | Not started | â€” |
-| 13 | Automation | Not started | â€” |
-| 14 | Testing and troubleshooting | Not started | â€” |
-| 15 | Independent engineering review | Not started | â€” |
-| 16 | Final documentation and presentation | Not started | â€” |
+| 3 | Research and business requirements | Not started | — |
+| 4 | High-Level Architecture | Not started | — |
+| 5 | Physical and logical topology | Not started | — |
+| 6 | IP addressing, VLANs and VRFs | Not started | — |
+| 7 | Campus network implementation | Not started | — |
+| 8 | WAN implementation | Not started | — |
+| 9 | Banking branch implementation | Not started | — |
+| 10 | Data Center and DR implementation | Not started | — |
+| 11 | Security implementation | Not started | — |
+| 12 | Enterprise integration | Not started | — |
+| 13 | Automation | Not started | — |
+| 14 | Testing and troubleshooting | Not started | — |
+| 15 | Independent engineering review | Not started | — |
+| 16 | Final documentation and presentation | Not started | — |
 
 ## Phase 0 summary
 
@@ -56,10 +56,10 @@ Last updated: **2026-11-27**
 | F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done and verified after reboot** | HCL-003 |
 | DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
 | F.3 VMware 26H1u1 upgrade | **Done and verified** (26.0.1, VMnet adapters fixed). CEIP disabled by the owner (per-user preference). | HCL-005, HCL-006 |
-| DEC-007 stage 2: boot test, remove originals | After the upgrade | â€” |
-| F.4 WSL tuning | Pending | â€” |
+| DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
+| F.4 WSL tuning | Pending | — |
 | F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |
-| F.5 Applications: installs | Pending (after C: is freed) | â€” |
+| F.5 Applications: installs | Pending (after C: is freed) | — |
 
 ## Next engineering dependency
 
