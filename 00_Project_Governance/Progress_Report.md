@@ -7,7 +7,7 @@ Last updated: **2026-11-27**
 | Phase | Title | Status | Gate evidence |
 |---|---|---|---|
 | 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
-| 1 | Free software preparation and installation | **Blocked** on EC-3 and EC-4 (EC-1 and EC-2 met: DEC-001 and DEC-004 approved) | — |
+| 1 | Free software preparation and installation | **In progress**: EC-1 to EC-4 met (EC-4 without a restore point; System Protection off) | HCL-001 to HCL-008 |
 | 2 | Software verification and initial lab test | Not started | V-01 to V-09 defined |
 | 3 | Research and business requirements | Not started | — |
 | 4 | High-Level Architecture | Not started | — |
@@ -56,7 +56,7 @@ Last updated: **2026-11-27**
 | F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done and verified after reboot** | HCL-003 |
 | DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
 | F.3 VMware 26H1u1 upgrade | **Done and verified** (26.0.1, VMnet adapters fixed). CEIP disabled by the owner (per-user preference). | HCL-005, HCL-006 |
-| DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
+| DEC-007 stage 2: boot test, remove originals | **Done**: both VMs boot from D:/G:; originals deleted; **C: 36.8 GB free (EC-3 met)** | HCL-007, HCL-008 |
 | F.4 WSL tuning | Pending | — |
 | F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |
 | F.5 Applications: installs | Pending (after C: is freed) | — |

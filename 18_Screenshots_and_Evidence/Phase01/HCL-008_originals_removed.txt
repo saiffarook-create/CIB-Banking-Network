@@ -1,0 +1,26 @@
+CIB-Banking-Network :: HCL-008  DEC-007 closure: OneDrive originals removed
+Date     : 2026-11-27 (UTC+02:00)
+Approval : project owner, explicit final confirmation ("Yes, delete them"), after being told the
+           deletion is immediate on this PC and that recovery depends on the OneDrive online recycle bin.
+
+Pre-delete safety checks (all passed)
+  - No vmware-vmx process running.
+  - Copies complete: G:\VMs\arian747 35 files / 20.78 GB; D:\VMs\Windows 7 x64 33 files / 8.34 GB
+    (more files than the originals: today's logs and state).
+  - VMware library references only E:\Kali, D:\VMs\Windows 7 x64, G:\VMs\arian747.
+  - No active (non-empty) VMware lock folders in the originals.
+  - OneDrive reported the originals as cloud-managed and fully local (placeholder status 14).
+
+Deleted (Remove-Item -Recurse; deliberately not via the Windows Recycle Bin, which lives on C:)
+  C:\Users\Dell\OneDrive - <work-tenant>\Documents\Virtual Machines\arian747        34 files  20.57 GB
+  C:\Users\Dell\OneDrive - <work-tenant>\Documents\Virtual Machines\Windows 7 x64   28 files   8.34 GB
+  The parent folder "Virtual Machines" was kept (now empty).
+
+Recovery path
+  The OneDrive client was running (since 02:12) and will sync the deletion. Synced items then go to
+  the OneDrive (work) online recycle bin: 93-day default retention unless the organisation changed
+  it. This was not verified from the PC.
+
+Result
+  C: free 7.9 GB -> 36.8 GB.  Phase 1 entry criterion EC-3 (>= 25 GB free on C:) is now MET.
+  Personal VMs now live only on local, non-synced storage (D:, G:, E:).
