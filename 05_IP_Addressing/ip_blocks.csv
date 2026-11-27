@@ -1,0 +1,116 @@
+prefix,level,vrf,scope,site,region,parent,name
+10.0.0.0/8,enterprise,,routed,,,,Reference Bank internal space (RFC 1918)
+10.0.0.0/12,category,,dc-service,,,,DC shared service subnets: same IP in PDC and DRDC (DEC-014)
+10.0.0.0/14,vrf,PROD,dc-service,,,,PROD application subnets
+10.4.0.0/16,vrf,CDE,dc-service,,,,CDE card systems
+10.5.0.0/16,vrf,SWIFT,dc-service,,,,SWIFT secure zone
+10.6.0.0/16,vrf,DMZ,dc-service,,,,DMZ (private side; public side 203.0.113.0/24)
+10.7.0.0/16,vrf,ATM,dc-service,,,,ATM host side
+10.8.0.0/16,vrf,PARTNER,dc-service,,,,Partner circuits and NAT pools
+10.9.0.0/16,vrf,IOT,dc-service,,,,"DC-side IOT services (recorders, building management)"
+10.10.0.0/15,reserved,,reserved,,,,Reserved: future DC service VRFs
+10.12.0.0/14,reserved,,reserved,,,,Reserved: future DC service VRFs
+10.16.0.0/13,category,,routed,,,,"DC infrastructure and management, unique per DC"
+10.24.0.0/13,category,,routed,,,,"Inter-site links (DCI, metro) and future DC / cloud"
+10.24.0.0/24,function,,routed,,,,DCI underlay /31s
+10.24.1.0/24,function,,routed,,,,HQ metro per-VRF /31s
+10.32.0.0/12,category,,routed,,,,Head-office campuses (hq01 = 10.32.0.0/16)
+10.48.0.0/12,reserved,,reserved,,,,Reserved
+10.64.0.0/11,vrf,USER,routed,,,,"Branch USER: region /13, site /23"
+10.96.0.0/14,vrf,IOT,routed,,,,"Branch IOT: region /16, site /26"
+10.100.0.0/15,vrf,MGMT,routed,,,,"Branch MGMT: region /17, site /27"
+10.102.0.0/16,vrf,ATM,routed,,,,"Branch ATM: region /18, site /28"
+10.103.0.0/16,vrf,CDE,routed,,,,"Branch CDE: region /18, site /28"
+10.104.0.0/16,vrf,INFRA,routed,,,,"Branch underlay (loopbacks, HA link): region /18, site /28"
+10.105.0.0/16,transport,,transport,,,,"MPLS PE-CE /31s (front door, in no VRF)"
+10.106.0.0/15,vrf,ATM,routed,,,,"Off-site ATM: region /17, ATM /29"
+10.108.0.0/18,vrf,INFRA,routed,,,,"Off-site ATM underlay loopbacks: region /20, /32"
+10.109.0.0/18,vrf,MGMT,routed,,,,"Off-site ATM management loopbacks: region /20, /32"
+10.110.0.0/15,reserved,,reserved,,,,Reserved: branch growth
+10.112.0.0/12,reserved,,reserved,,,,Reserved: branch growth
+10.128.0.0/9,reserved,,reserved,,,,"Reserved: cloud, acquisitions, renumbering buffer"
+172.16.0.0/12,lab,,lab,,,,"Lab platform only (WSL, Docker, Hyper-V NAT, containerlab); never in the bank plan (TR-IP-03)"
+192.168.0.0/16,category,GUEST,local,,,,"Guest, front-door only: HQ 192.168.0.0/20; every branch reuses 192.168.100.0/24"
+198.51.100.0/24,external,,external,,,,"RFC 5737: provider-assigned Internet addresses (ISP links, hub and branch circuits)"
+203.0.113.0/24,external,,public,,,,RFC 5737: the bank's public services prefix (DEC-017)
+192.0.2.0/24,external,,external,,,,"RFC 5737: Internet core, transit and test hosts (lab)"
+100.64.0.0/24,external,,external,,,,RFC 6598 shared space: LTE operator CGNAT (lab)
+10.64.0.0/13,region,USER,routed,,1,10.64.0.0/11,Branch USER region 1
+10.72.0.0/13,region,USER,routed,,2,10.64.0.0/11,Branch USER region 2
+10.80.0.0/13,region,USER,routed,,3,10.64.0.0/11,Branch USER region 3
+10.88.0.0/13,region,USER,routed,,4,10.64.0.0/11,Branch USER region 4
+10.96.0.0/16,region,IOT,routed,,1,10.96.0.0/14,Branch IOT region 1
+10.97.0.0/16,region,IOT,routed,,2,10.96.0.0/14,Branch IOT region 2
+10.98.0.0/16,region,IOT,routed,,3,10.96.0.0/14,Branch IOT region 3
+10.99.0.0/16,region,IOT,routed,,4,10.96.0.0/14,Branch IOT region 4
+10.100.0.0/17,region,MGMT,routed,,1,10.100.0.0/15,Branch MGMT region 1
+10.100.128.0/17,region,MGMT,routed,,2,10.100.0.0/15,Branch MGMT region 2
+10.101.0.0/17,region,MGMT,routed,,3,10.100.0.0/15,Branch MGMT region 3
+10.101.128.0/17,region,MGMT,routed,,4,10.100.0.0/15,Branch MGMT region 4
+10.102.0.0/18,region,ATM,routed,,1,10.102.0.0/16,Branch ATM region 1
+10.102.64.0/18,region,ATM,routed,,2,10.102.0.0/16,Branch ATM region 2
+10.102.128.0/18,region,ATM,routed,,3,10.102.0.0/16,Branch ATM region 3
+10.102.192.0/18,region,ATM,routed,,4,10.102.0.0/16,Branch ATM region 4
+10.103.0.0/18,region,CDE,routed,,1,10.103.0.0/16,Branch CDE region 1
+10.103.64.0/18,region,CDE,routed,,2,10.103.0.0/16,Branch CDE region 2
+10.103.128.0/18,region,CDE,routed,,3,10.103.0.0/16,Branch CDE region 3
+10.103.192.0/18,region,CDE,routed,,4,10.103.0.0/16,Branch CDE region 4
+10.104.0.0/18,region,INFRA,routed,,1,10.104.0.0/16,Branch INFRA region 1
+10.104.64.0/18,region,INFRA,routed,,2,10.104.0.0/16,Branch INFRA region 2
+10.104.128.0/18,region,INFRA,routed,,3,10.104.0.0/16,Branch INFRA region 3
+10.104.192.0/18,region,INFRA,routed,,4,10.104.0.0/16,Branch INFRA region 4
+10.106.0.0/17,region,ATM,routed,,1,10.106.0.0/15,Off-site ATM ATM region 1
+10.106.128.0/17,region,ATM,routed,,2,10.106.0.0/15,Off-site ATM ATM region 2
+10.107.0.0/17,region,ATM,routed,,3,10.106.0.0/15,Off-site ATM ATM region 3
+10.107.128.0/17,region,ATM,routed,,4,10.106.0.0/15,Off-site ATM ATM region 4
+10.108.0.0/20,region,INFRA,routed,,1,10.108.0.0/18,Off-site ATM INFRA region 1
+10.108.16.0/20,region,INFRA,routed,,2,10.108.0.0/18,Off-site ATM INFRA region 2
+10.108.32.0/20,region,INFRA,routed,,3,10.108.0.0/18,Off-site ATM INFRA region 3
+10.108.48.0/20,region,INFRA,routed,,4,10.108.0.0/18,Off-site ATM INFRA region 4
+10.109.0.0/20,region,MGMT,routed,,1,10.109.0.0/18,Off-site ATM MGMT region 1
+10.109.16.0/20,region,MGMT,routed,,2,10.109.0.0/18,Off-site ATM MGMT region 2
+10.109.32.0/20,region,MGMT,routed,,3,10.109.0.0/18,Off-site ATM MGMT region 3
+10.109.48.0/20,region,MGMT,routed,,4,10.109.0.0/18,Off-site ATM MGMT region 4
+10.16.0.0/14,site,,routed,dc01,,10.16.0.0/13,dc01 infrastructure
+10.16.0.0/24,function,,routed,dc01,,10.16.0.0/14,dc01 loopbacks
+10.16.1.0/24,function,,routed,dc01,,10.16.0.0/14,dc01 fabric /31s
+10.16.2.0/23,function,,routed,dc01,,10.16.0.0/14,dc01 VRF hand-off /31s
+10.16.4.0/24,function,,routed,dc01,,10.16.0.0/14,dc01 edge /31s
+10.16.5.0/24,function,,routed,dc01,,10.16.0.0/14,dc01 firewall HA /31s
+10.16.8.0/21,function,MGMT,routed,dc01,,10.16.0.0/14,dc01 MGMT services aggregate
+10.16.16.0/24,function,MGMT,oob,dc01,,10.16.0.0/14,dc01 OOB
+10.20.0.0/14,site,,routed,dc02,,10.16.0.0/13,dc02 infrastructure
+10.20.0.0/24,function,,routed,dc02,,10.20.0.0/14,dc02 loopbacks
+10.20.1.0/24,function,,routed,dc02,,10.20.0.0/14,dc02 fabric /31s
+10.20.2.0/23,function,,routed,dc02,,10.20.0.0/14,dc02 VRF hand-off /31s
+10.20.4.0/24,function,,routed,dc02,,10.20.0.0/14,dc02 edge /31s
+10.20.5.0/24,function,,routed,dc02,,10.20.0.0/14,dc02 firewall HA /31s
+10.20.8.0/21,function,MGMT,routed,dc02,,10.20.0.0/14,dc02 MGMT services aggregate
+10.20.16.0/24,function,MGMT,oob,dc02,,10.20.0.0/14,dc02 OOB
+10.32.0.0/16,site,,routed,hq01,,10.32.0.0/12,hq01 campus
+10.32.0.0/18,function,USER,routed,hq01,,10.32.0.0/16,hq01 USER
+10.32.64.0/20,function,IOT,routed,hq01,,10.32.0.0/16,hq01 IOT
+10.32.80.0/20,function,MGMT,routed,hq01,,10.32.0.0/16,hq01 MGMT (incl. NOC/SOC)
+10.32.96.0/20,function,,routed,hq01,,10.32.0.0/16,hq01 infrastructure
+192.168.0.0/20,function,GUEST,local,hq01,,192.168.0.0/16,"hq01 guest (wireless, DOC)"
+10.64.2.0/23,site,USER,routed,b1001,1,10.64.0.0/13,b1001 USER
+10.96.0.64/26,site,IOT,routed,b1001,1,10.96.0.0/16,b1001 IOT
+10.100.0.32/27,site,MGMT,routed,b1001,1,10.100.0.0/17,b1001 MGMT
+10.102.0.16/28,site,ATM,routed,b1001,1,10.102.0.0/18,b1001 ATM
+10.103.0.16/28,site,CDE,routed,b1001,1,10.103.0.0/18,b1001 CDE
+10.104.0.16/28,site,INFRA,routed,b1001,1,10.104.0.0/18,b1001 INFRA
+10.64.4.0/23,site,USER,routed,b1002,1,10.64.0.0/13,b1002 USER
+10.96.0.128/26,site,IOT,routed,b1002,1,10.96.0.0/16,b1002 IOT
+10.100.0.64/27,site,MGMT,routed,b1002,1,10.100.0.0/17,b1002 MGMT
+10.102.0.32/28,site,ATM,routed,b1002,1,10.102.0.0/18,b1002 ATM
+10.103.0.32/28,site,CDE,routed,b1002,1,10.103.0.0/18,b1002 CDE
+10.104.0.32/28,site,INFRA,routed,b1002,1,10.104.0.0/18,b1002 INFRA
+10.64.6.0/23,site,USER,routed,b1003,1,10.64.0.0/13,b1003 USER
+10.96.0.192/26,site,IOT,routed,b1003,1,10.96.0.0/16,b1003 IOT
+10.100.0.96/27,site,MGMT,routed,b1003,1,10.100.0.0/17,b1003 MGMT
+10.102.0.48/28,site,ATM,routed,b1003,1,10.102.0.0/18,b1003 ATM
+10.103.0.48/28,site,CDE,routed,b1003,1,10.103.0.0/18,b1003 CDE
+10.104.0.48/28,site,INFRA,routed,b1003,1,10.104.0.0/18,b1003 INFRA
+10.106.0.8/29,site,ATM,routed,a100001,1,10.106.0.0/17,a100001 ATM
+10.108.0.1/32,site,INFRA,routed,a100001,1,10.108.0.0/20,a100001 INFRA
+10.109.0.1/32,site,MGMT,routed,a100001,1,10.109.0.0/20,a100001 MGMT

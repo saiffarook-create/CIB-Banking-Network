@@ -14,13 +14,15 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 | 3 | Research and business requirements | **Done. Approved** (DEC-009 to DEC-011 approved; requirements baselined at v1.0) |
 | 4 | High-Level Architecture | **Done. Approved** (DEC-012 to DEC-019 approved; HLD baselined v1.0) |
 | 5 | Physical and logical topology | **Done. Approved** (DEC-020 to DEC-022 approved; HLD v1.1) |
-| 6 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
+| 6 | IP addressing, VLANs and VRFs | **Done. Approved with conditions** (owner decides DEC-023 to DEC-025 and DEC-008 before Phase 7) |
+| 7 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:
 
 - [Progress report](00_Project_Governance/Progress_Report.md)
 - [Decision log](00_Project_Governance/Decision_Log.md)
 - [Business requirements](02_Business_Requirements/Business_Requirements.md) and [technical requirements](02_Business_Requirements/Technical_Requirements.md)
+- [IP addressing plan](05_IP_Addressing/IP_Addressing_Plan.md), [IP plan spreadsheet](05_IP_Addressing/IP_Plan.xlsx), [VLAN/VRF allocation](06_VLAN_and_VRF/VLAN_VRF_Allocation.md) and [Phase 6 review](00_Project_Governance/PHASE-06_Examiner_Review.md)
 - [Physical topology](07_Physical_Topology/Physical_Topology.md), [logical topology](08_Logical_Topology/Logical_Topology.md) and [Phase 5 review](00_Project_Governance/PHASE-05_Examiner_Review.md)
 - [High-Level Design](03_High_Level_Design/HLD.md) and [Phase 4 review](00_Project_Governance/PHASE-04_Examiner_Review.md)
 - [Phase 2 test report](15_Testing/phase2/PHASE-02_Test_Report_and_Review.md) and [Phase 3 review](00_Project_Governance/PHASE-03_Examiner_Review.md)

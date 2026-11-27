@@ -23,3 +23,4 @@
 *.png       binary
 *.jpg       binary
 *.pkt       binary
+*.xlsx      binary

@@ -1,0 +1,15 @@
+PASS  clean copy                                 expected no FAIL got no FAIL
+PASS  M01 duplicate prefix at another branch     expected I04     got ['I04', 'I08']
+PASS  M02 gateway outside its subnet             expected I05     got ['I05']
+PASS  M03 DHCP range includes the gateway        expected I05     got ['I05']
+PASS  M04 wrong broadcast address                expected I05     got ['I05']
+PASS  M05 /31 ends in different /31s             expected I06     got ['I06']
+PASS  M06 loopback reused on another router      expected I07     got ['I06', 'I07']
+PASS  M07 site block not derived from site-id    expected I09     got ['I09']
+PASS  M08 VLAN outside its VRF range             expected I10     got ['I10']
+PASS  M09 subnet inside the lab range            expected I02     got ['I02', 'I05', 'I08']
+PASS  M10 routing device without loopback        expected I07     got ['I07']
+PASS  M11 site summary missing                   expected I08     got ['I08']
+PASS  M12 L3 link left unaddressed               expected I12     got ['I12']
+PASS  M13 prefix with host bits                  expected I01     got ['I01']
+# mutation tests: 14 PASS, 0 FAIL

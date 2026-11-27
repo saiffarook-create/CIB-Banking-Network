@@ -1,0 +1,87 @@
+scope,vlan,name,vrf,l2vni,subnet_size,tiers,note
+branch,13,USER-WIFI,USER,,/25,large standard small,site-local; same ID at every branch
+branch,10,USER-TELLER,USER,,/26,large standard small,site-local; same ID at every branch
+branch,11,USER-STAFF,USER,,/26,large standard small,site-local; same ID at every branch
+branch,14,USER-VOICE,USER,,/26,large standard small,site-local; same ID at every branch
+branch,12,USER-CORP,USER,,/27,large,site-local; same ID at every branch
+branch,15,USER-PRINT,USER,,/28,large standard small,site-local; same ID at every branch
+branch,20,ATM,ATM,,/28,large standard small,site-local; same ID at every branch
+branch,30,CDE-POS,CDE,,/28,large standard,site-local; same ID at every branch
+branch,40,IOT-CCTV,IOT,,/27,large standard small,site-local; same ID at every branch
+branch,41,IOT-BMS,IOT,,/27,large standard,site-local; same ID at every branch
+branch,90,MGMT,MGMT,,/28,large standard small,site-local; same ID at every branch
+branch,60,GUEST,GUEST,,/24,large standard small,front-door only; 192.168.100.0/24 reused
+all,998,NATIVE-UNUSED,,,,,native VLAN on trunks (carries nothing)
+all,999,PARKING,,,,,"unused ports, shut down"
+hq-block,1010,HQ-AS01-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1011,HQ-AS01-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1014,HQ-AS01-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1018,HQ-AS01-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1019,HQ-AS01-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1020,HQ-AS02-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1021,HQ-AS02-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1024,HQ-AS02-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1028,HQ-AS02-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1029,HQ-AS02-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1030,HQ-AS03-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1031,HQ-AS03-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1034,HQ-AS03-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1038,HQ-AS03-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1039,HQ-AS03-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1040,HQ-AS04-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1041,HQ-AS04-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1044,HQ-AS04-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1048,HQ-AS04-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1049,HQ-AS04-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1050,HQ-AS05-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1051,HQ-AS05-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1054,HQ-AS05-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1058,HQ-AS05-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1059,HQ-AS05-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1060,HQ-AS06-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1061,HQ-AS06-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1064,HQ-AS06-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1068,HQ-AS06-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1069,HQ-AS06-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1070,HQ-AS07-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1071,HQ-AS07-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1074,HQ-AS07-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1078,HQ-AS07-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1079,HQ-AS07-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1080,HQ-AS08-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1081,HQ-AS08-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1084,HQ-AS08-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1088,HQ-AS08-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1089,HQ-AS08-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1090,HQ-AS09-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1091,HQ-AS09-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1094,HQ-AS09-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1098,HQ-AS09-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1099,HQ-AS09-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1100,HQ-AS10-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1101,HQ-AS10-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1104,HQ-AS10-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1108,HQ-AS10-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1109,HQ-AS10-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1110,HQ-AS11-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1111,HQ-AS11-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1114,HQ-AS11-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1118,HQ-AS11-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1119,HQ-AS11-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1120,HQ-AS12-STAFF,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1121,HQ-AS12-VOICE,USER,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1124,HQ-AS12-IOT,IOT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1128,HQ-AS12-NOC,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1129,HQ-AS12-MGMT,MGMT,,,,"one access switch only (loop-free, DEC-012)"
+hq-block,1901,HQ-B1-WIFI,USER,,/22,,terminated on WLC (DOC)
+hq-block,1902,HQ-B2-WIFI,USER,,/22,,terminated on WLC (DOC)
+hq-block,1903,HQ-B3-WIFI,USER,,/22,,terminated on WLC (DOC)
+hq-block,1904,HQ-B4-WIFI,USER,,/22,,terminated on WLC (DOC)
+dc,100,PROD-APP,PROD,10100,/24,,same in both DCs
+dc,200,CDE-CARD,CDE,10200,/24,,same in both DCs
+dc,250,SWIFT-MSG,SWIFT,10250,/26,,same in both DCs
+dc,251,SWIFT-JUMP,SWIFT,10251,/27,,same in both DCs
+dc,300,DMZ-WEB,DMZ,10300,/24,,same in both DCs
+dc,350,ATM-HOST,ATM,10350,/24,,same in both DCs
+dc,450,IOT-NVR,IOT,10450,/24,,same in both DCs
+dc,900,MGMT-SVC,MGMT,10900,/24,,unique subnet per DC

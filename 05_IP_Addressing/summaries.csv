@@ -1,0 +1,39 @@
+advertised_by,vrf,prefix,toward,covers
+dc01 border leaves,MGMT,10.16.8.0/21,"WAN hubs, HQ",dc01 MGMT services
+dc02 border leaves,MGMT,10.20.8.0/21,"WAN hubs, HQ",dc02 MGMT services
+active DC border leaves (PDC; DRDC after DR activation),PROD,10.0.0.0/14,"WAN hubs, HQ",DC service subnets
+active DC border leaves (PDC; DRDC after DR activation),CDE,10.4.0.0/16,"WAN hubs, HQ",DC service subnets
+active DC border leaves (PDC; DRDC after DR activation),ATM,10.7.0.0/16,"WAN hubs, HQ",DC service subnets
+active DC border leaves (PDC; DRDC after DR activation),IOT,10.9.0.0/16,"WAN hubs, HQ",DC service subnets
+hq01 core (HQ border),USER,10.32.0.0/18,DC border leaves (metro),hq01 USER
+hq01 core (HQ border),IOT,10.32.64.0/20,DC border leaves (metro),hq01 IOT
+hq01 core (HQ border),MGMT,10.32.80.0/20,DC border leaves (metro),hq01 MGMT
+b1001 routers,USER,10.64.2.0/23,WAN hubs,b1001 USER
+b1001 routers,ATM,10.102.0.16/28,WAN hubs,b1001 ATM
+b1001 routers,CDE,10.103.0.16/28,WAN hubs,b1001 CDE
+b1001 routers,IOT,10.96.0.64/26,WAN hubs,b1001 IOT
+b1001 routers,MGMT,10.100.0.32/27,WAN hubs,b1001 MGMT
+b1001 routers,default,10.104.0.16/28,WAN hubs,b1001 INFRA
+b1002 routers,USER,10.64.4.0/23,WAN hubs,b1002 USER
+b1002 routers,ATM,10.102.0.32/28,WAN hubs,b1002 ATM
+b1002 routers,CDE,10.103.0.32/28,WAN hubs,b1002 CDE
+b1002 routers,IOT,10.96.0.128/26,WAN hubs,b1002 IOT
+b1002 routers,MGMT,10.100.0.64/27,WAN hubs,b1002 MGMT
+b1002 routers,default,10.104.0.32/28,WAN hubs,b1002 INFRA
+b1003 routers,USER,10.64.6.0/23,WAN hubs,b1003 USER
+b1003 routers,ATM,10.102.0.48/28,WAN hubs,b1003 ATM
+b1003 routers,IOT,10.96.0.192/26,WAN hubs,b1003 IOT
+b1003 routers,MGMT,10.100.0.96/27,WAN hubs,b1003 MGMT
+b1003 routers,default,10.104.0.48/28,WAN hubs,b1003 INFRA
+a100001-ar01,ATM,10.106.0.8/29,ATM hubs,a100001 ATM
+a100001-ar01,default,10.108.0.1/32,ATM hubs,a100001 INFRA
+a100001-ar01,MGMT,10.109.0.1/32,ATM hubs,a100001 MGMT
+WAN hubs,USER,10.64.0.0/13,DC border leaves,region 1 USER
+WAN hubs,IOT,10.96.0.0/16,DC border leaves,region 1 IOT
+WAN hubs,MGMT,10.100.0.0/17,DC border leaves,region 1 MGMT
+WAN hubs,ATM,10.102.0.0/18,DC border leaves,region 1 ATM
+WAN hubs,CDE,10.103.0.0/18,DC border leaves,region 1 CDE
+WAN hubs,default,10.104.0.0/18,DC border leaves,region 1 INFRA
+WAN hubs,ATM,10.106.0.0/17,DC border leaves,region 1 ATM
+WAN hubs,default,10.108.0.0/20,DC border leaves,region 1 INFRA
+WAN hubs,MGMT,10.109.0.0/20,DC border leaves,region 1 MGMT

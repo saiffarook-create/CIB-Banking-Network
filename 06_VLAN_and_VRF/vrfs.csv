@@ -1,0 +1,11 @@
+vrf,id,rt,rd,l3vni,linux_table,on_wan,description
+USER,10,65000:10,<router loopback>:<id>,50010,1010,yes,"Staff, tellers, corporate users, voice, printers, corporate Wi-Fi"
+ATM,20,65000:20,<router loopback>:<id>,50020,1020,yes,ATMs (branch and off-site) and the ATM host
+CDE,30,65000:30,<router loopback>:<id>,50030,1030,yes,Card data environment: card systems and branch payment terminals
+IOT,40,65000:40,<router loopback>:<id>,50040,1040,yes,"CCTV, access control, building systems"
+PROD,50,65000:50,<router loopback>:<id>,50050,1050,dc-dc,Internal application servers
+DMZ,60,65000:60,<router loopback>:<id>,50060,1060,no,Internet-facing presentation tier
+PARTNER,70,65000:70,<router loopback>:<id>,50070,1070,no,"External parties (payment rails, card networks, SWIFT network, providers)"
+SWIFT,80,65000:80,<router loopback>:<id>,50080,1080,dc-dc,SWIFT secure zone
+MGMT,90,65000:90,<router loopback>:<id>,50090,1090,yes,"Device management, AAA, NTP, logging, NMS, jump hosts"
+GUEST,99,,,,1099,never,"Guest Wi-Fi, local breakout only (front-door, never routed)"

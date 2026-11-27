@@ -1,0 +1,14 @@
+# IP plan validation (T-23): 115 blocks, 57 subnets, 594 interface addresses, 38 summaries, 86 VLANs, 10 VRFs
+PASS  I01 every block, subnet and summary is a valid network (no host bits)
+PASS  I02 RFC 1918 plan in 10/8, guest in 192.168/16, externals in RFC 5737/6598, nothing in lab 172.16/12
+PASS  I03 every block and subnet lies inside its parent block
+PASS  I04 no duplicate or overlapping routed subnets or sibling blocks (guest reuse is local-scope only)
+PASS  I05 gateways/routers valid and distinct; mask, network, broadcast and usable count correct; DHCP inside, clear of gateway and statics
+PASS  I06 every /31 link has two ends in one /31; no duplicate addresses (except same-IP DR and local guest)
+PASS  I07 every routing device has a unique /32 loopback
+PASS  I08 summaries cover every routed subnet, nest site -> region, and never overlap across VRFs
+PASS  I09 site code, address slot and ASN agree (DEC-020); slots within capacity
+PASS  I10 VLAN IDs/names follow the convention; L2VNI = 10000+VLAN; L3VNI = 50000+VRF id; unique RTs
+PASS  I11 every server, jump host and endpoint has a valid host address (not network/broadcast/gateway)
+PASS  I12 every Layer 3 link in links.csv is addressed at both ends
+# result: 12 PASS, 0 FAIL

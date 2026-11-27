@@ -26,6 +26,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-020 | Naming, site-code, region and site-id standard (drives ASNs and the Phase 6 address plan) | 5 | **Approved** by the project owner | 2026-11-27 |
 | DEC-021 | Physical design standards: dual-homing, diversity, OOB and link classes, enforced by validator rules R01 to R18 | 5 | **Approved** by the project owner | 2026-11-27 |
 | DEC-022 | Dedicated off-site ATM hub per DC (ha01); corrects the HLD v1.0 hub-sizing estimate | 5 | **Approved** by the project owner | 2026-11-27 |
+| DEC-023 | IPv4 addressing architecture: VRF -> region -> site hierarchy in 10/8, site slot = DEC-020 sequence, same-IP DR service blocks, 172.16/12 lab-only | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
+| DEC-024 | VLAN, VRF, VNI, RT and RD numbering conventions | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
+| DEC-025 | Gateway, static, DHCP and management addressing conventions | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
 
 ---
 
@@ -403,3 +406,51 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Validation approach | R14 (every DC has hm/hi/ha dual-attached), R16 (ATM tunnels to both DCs); LAB 2/3 tests T-05, T-09. |
 | Sources | `Physical_Topology.md` §5; `sot_build.py` capacity(); HLD v1.0 §7.1 erratum |
 | Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
+
+## DEC-023: IPv4 addressing architecture
+
+| Field | Content |
+|---|---|
+| Design objective | An address plan that summarises cleanly per VRF, gives security policy one object per population, scales to DEC-009 capacity without renumbering, and can be validated mechanically. |
+| Business requirement | BR-03, BR-14, BR-21; TR-IP-01 to 05; brief §10 (RFC 1918, by site and function, VLSM, no overlaps, summaries, automated overlap validation); DEC-009, DEC-014, DEC-020. |
+| Technical reasoning | In a multi-VRF network, summarisation and firewall objects are per VRF. A site-first plan (one block per branch, split by VRF) interleaves every VRF across thousands of blocks, so a hub cannot summarise ATM routes and a firewall cannot name "all ATMs" in one object. VRF-first makes each population contiguous: all branch ATMs are `10.102.0.0/16`, region 1 USER is `10.64.0.0/13`. Deriving each site's slot from its DEC-020 sequence ties name, ASN and prefix together, so a mismatch is detectable (I09). Reserving `172.16.0.0/12` for the lab platform removes any chance of collision with WSL, Docker or Hyper-V NAT. Same-IP DR (DEC-014) needs service subnets that exist once and are present in both DCs. |
+| Alternatives considered | (a) Site-first (one /21 per branch): simple per site, but no per-VRF summarisation and no population-wide firewall objects. (b) Sequential allocation from a free pool: compact, but no derivable relationship between name and prefix. (c) Unique guest subnets per branch: needs about 100x more guest space for an unrouted population. |
+| Selected approach | 10/8 split by VRF, then 4 regions, then site slot = DEC-020 sequence (1,024 branch slots and 4,096 off-site ATM slots per region); DC service VRFs in `10.0.0.0/12` (same IP in both DCs); DC infrastructure unique per DC (`10.16/14`, `10.20/14`); HQ `10.32.0.0/16`; guest `192.168.100.0/24` reused locally at branches; external/provider space from RFC 5737/6598; 172.16/12 lab only. Full plan in `05_IP_Addressing/IP_Addressing_Plan.md`. |
+| Advantages | One summary per VRF per region at the hubs; one firewall object per population; deterministic, derivable addressing; about 64 % of 10/8 left unassigned for growth. |
+| Disadvantages | Per-site VRF blocks are sized for a large branch, so small branches carry unused space (acceptable at about 10 % slot utilisation). Guest reuse means guest attribution relies on per-branch NAT logs. |
+| Failure scenarios | A device addressed by hand outside the generator: I04/I06/I09 catch duplicates, overlaps and name/prefix mismatches (proven by mutations M01, M06, M07). |
+| Validation approach | `ipam_validate.py` I01–I12 (T-23): 12/12 PASS; `test_ipam.py`: 15/15 (14 injected faults plus the clean copy). |
+| Sources | RFC 1918, RFC 5737, RFC 6598, RFC 6996; DEC-009, DEC-014, DEC-020 |
+| Approval | **Proposed.** Owner approval needed before Phase 7. |
+
+## DEC-024: VLAN, VRF, VNI, RT and RD numbering conventions
+
+| Field | Content |
+|---|---|
+| Design objective | Numbers that tell an engineer the security zone at a glance and make cross-layer mismatches impossible to miss. |
+| Business requirement | Brief §10 ("consistent VLAN naming and numbering convention"); TR-CAM-06 (native VLAN carries no user traffic); DEC-012, DEC-014, DEC-015. |
+| Technical reasoning | One number per VRF reused everywhere (ID = RT suffix = L3VNI − 50000 = kernel table − 1000 = transit sub-interface tag) removes a class of mapping errors. Branch VLANs use the tens digit for the VRF, so a port's VLAN reveals its zone. HQ VLANs are per access switch, because a VLAN spanning two access switches would loop through the distribution pair (DEC-012). Explicit enterprise route targets are required because auto-derived targets differ per leaf AS in eBGP EVPN (found in PF-01). Type-1 route distinguishers (`loopback:id`) keep the same prefix from two DCs distinct. |
+| Alternatives considered | (a) Free VLAN allocation per site (unreadable, error-prone). (b) Auto-derived RTs (breaks eBGP EVPN with per-leaf ASNs). (c) Per-VRF arbitrary L3VNIs (no derivable mapping). |
+| Selected approach | VRF IDs USER 10, ATM 20, CDE 30, IOT 40, PROD 50, DMZ 60, PARTNER 70, SWIFT 80, MGMT 90, GUEST 99; RT `65000:<id>`; L3VNI `50000+<id>`; RD `<loopback>:<id>`. Branch VLANs 10–15, 20, 30, 40–41, 60, 90; native 998, parking 999; HQ `1000 + 10 × switch + function`; DC L2VNI `10000 + VLAN`. Detail in `06_VLAN_and_VRF/VLAN_VRF_Allocation.md`. |
+| Advantages | Readable, derivable, validated (I10). |
+| Disadvantages | Branch tens-digit scheme allows 10 VLANs per VRF per site (sufficient for the template). |
+| Failure scenarios | A VLAN placed in the wrong VRF range or misnamed: I10 fails (mutation M08). |
+| Validation approach | I10; mutation M08. |
+| Sources | PF-01 evidence (explicit RTs); RFC 7432 (route distinguishers and targets); DEC-012 |
+| Approval | **Proposed.** Owner approval needed before Phase 7. |
+
+## DEC-025: Gateway, static, DHCP and management addressing conventions
+
+| Field | Content |
+|---|---|
+| Design objective | Predictable host addressing in every subnet, DHCP only where the population is dynamic, and management reachable independently of user traffic. |
+| Business requirement | Brief §10 (default gateways, DHCP scopes, management addresses); BR-12, BR-13, BR-15; TR-SEC-08, TR-OPS-04. |
+| Technical reasoning | A fixed gateway position (`.1`) and fixed FHRP router positions (`.2`/`.3`) let configurations and troubleshooting assume the layout everywhere. Restricted or inventory-controlled populations (ATM, CDE, IOT, MGMT, printers) get static addresses, so an unknown device cannot obtain an address in them: a control that supports PCI and SWIFT asset discipline. DHCP for user populations is relayed to two servers, one in each DC, so the loss of either DC does not stop address assignment. Management uses OOB in DC/HQ and a MGMT-VRF loopback on branch routers, so it does not depend on any user-facing interface being up. |
+| Alternatives considered | (a) DHCP everywhere with reservations (an unknown device still gets an address in restricted VRFs). (b) A single DHCP server (DC single point of failure). (c) In-band management on user VLANs (fails with user-plane faults; violates AP-8). |
+| Selected approach | Gateway `.1` (VIP with two routers; anycast in DCs); routers `.2/.3`; static range from `.2` or `.4` to `.20` (whole range in /28–/29); DHCP `.21`–broadcast−1 for USER subnets only, relayed to `10.16.8.11` and `10.20.8.11`; guest DHCP local; management via OOB (DC/HQ), MGMT loopbacks (branch routers), first static address (switches). |
+| Advantages | Uniform, auditable; restricted VRFs closed to unknown devices; no DHCP single point of failure. |
+| Disadvantages | Static populations need inventory-driven address assignment (automation in Phase 13). |
+| Failure scenarios | DHCP range overlapping the gateway or statics: I05 fails (mutation M03). |
+| Validation approach | I05, I11; mutations M02, M03, M04, M14. |
+| Sources | HLD v1.1 §11 (management), AP-8; PCI DSS v4.0.1 Req. 1 and 2 [K] |
+| Approval | **Proposed.** Owner approval needed before Phase 7. |

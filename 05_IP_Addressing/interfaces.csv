@@ -1,0 +1,595 @@
+device,interface,vrf,address,peer,peer_interface,link_id,purpose
+b1001-br01,lo,default,10.104.0.17/32,,,,underlay loopback / router-id / VTEP
+b1001-br01,lo-mgmt,MGMT,10.100.0.49/32,,,,management loopback
+b1001-br02,lo,default,10.104.0.18/32,,,,underlay loopback / router-id / VTEP
+b1001-br02,lo-mgmt,MGMT,10.100.0.50/32,,,,management loopback
+b1002-br01,lo,default,10.104.0.33/32,,,,underlay loopback / router-id / VTEP
+b1002-br01,lo-mgmt,MGMT,10.100.0.81/32,,,,management loopback
+b1003-br01,lo,default,10.104.0.49/32,,,,underlay loopback / router-id / VTEP
+b1003-br01,lo-mgmt,MGMT,10.100.0.113/32,,,,management loopback
+a100001-ar01,lo,default,10.108.0.1/32,,,,underlay loopback / router-id / VTEP
+a100001-ar01,lo-mgmt,MGMT,10.109.0.1/32,,,,management loopback
+dc01-sp01,lo,default,10.16.0.1/32,,,,router-id / VTEP
+dc01-sp02,lo,default,10.16.0.2/32,,,,router-id / VTEP
+dc01-bl01,lo,default,10.16.0.3/32,,,,router-id / VTEP
+dc01-bl02,lo,default,10.16.0.4/32,,,,router-id / VTEP
+dc01-sl01,lo,default,10.16.0.5/32,,,,router-id / VTEP
+dc01-sl02,lo,default,10.16.0.6/32,,,,router-id / VTEP
+dc01-lf01,lo,default,10.16.0.7/32,,,,router-id / VTEP
+dc01-lf02,lo,default,10.16.0.8/32,,,,router-id / VTEP
+dc01-hm01,lo,default,10.16.0.9/32,,,,router-id / VTEP
+dc01-hi01,lo,default,10.16.0.10/32,,,,router-id / VTEP
+dc01-ha01,lo,default,10.16.0.11/32,,,,router-id / VTEP
+dc01-er01,lo,default,10.16.0.12/32,,,,router-id / VTEP
+dc01-er02,lo,default,10.16.0.13/32,,,,router-id / VTEP
+dc01-pe01,lo,default,10.16.0.14/32,,,,router-id / VTEP
+dc01-df01,lo,default,10.16.0.15/32,,,,router-id / VTEP
+dc01-df02,lo,default,10.16.0.16/32,,,,router-id / VTEP
+dc01-pf01,lo,default,10.16.0.17/32,,,,router-id / VTEP
+dc01-pf02,lo,default,10.16.0.18/32,,,,router-id / VTEP
+dc02-sp01,lo,default,10.20.0.1/32,,,,router-id / VTEP
+dc02-sp02,lo,default,10.20.0.2/32,,,,router-id / VTEP
+dc02-bl01,lo,default,10.20.0.3/32,,,,router-id / VTEP
+dc02-bl02,lo,default,10.20.0.4/32,,,,router-id / VTEP
+dc02-sl01,lo,default,10.20.0.5/32,,,,router-id / VTEP
+dc02-sl02,lo,default,10.20.0.6/32,,,,router-id / VTEP
+dc02-lf01,lo,default,10.20.0.7/32,,,,router-id / VTEP
+dc02-lf02,lo,default,10.20.0.8/32,,,,router-id / VTEP
+dc02-hm01,lo,default,10.20.0.9/32,,,,router-id / VTEP
+dc02-hi01,lo,default,10.20.0.10/32,,,,router-id / VTEP
+dc02-ha01,lo,default,10.20.0.11/32,,,,router-id / VTEP
+dc02-er01,lo,default,10.20.0.12/32,,,,router-id / VTEP
+dc02-er02,lo,default,10.20.0.13/32,,,,router-id / VTEP
+dc02-pe01,lo,default,10.20.0.14/32,,,,router-id / VTEP
+dc02-df01,lo,default,10.20.0.15/32,,,,router-id / VTEP
+dc02-df02,lo,default,10.20.0.16/32,,,,router-id / VTEP
+dc02-pf01,lo,default,10.20.0.17/32,,,,router-id / VTEP
+dc02-pf02,lo,default,10.20.0.18/32,,,,router-id / VTEP
+hq01-cs01,lo,default,10.32.96.1/32,,,,router-id
+hq01-cs02,lo,default,10.32.96.2/32,,,,router-id
+hq01-ds01,lo,default,10.32.96.3/32,,,,router-id
+hq01-ds02,lo,default,10.32.96.4/32,,,,router-id
+x-card-r01,lo,default,192.0.2.241/32,,,,"router-id (external, lab)"
+x-ebc-r01,lo,default,192.0.2.242/32,,,,"router-id (external, lab)"
+x-inet-r01,lo,default,192.0.2.243/32,,,,"router-id (external, lab)"
+x-ispa-r01,lo,default,192.0.2.244/32,,,,"router-id (external, lab)"
+x-ispb-r01,lo,default,192.0.2.245/32,,,,"router-id (external, lab)"
+x-lte-r01,lo,default,192.0.2.246/32,,,,"router-id (external, lab)"
+x-mpls-r01,lo,default,192.0.2.247/32,,,,"router-id (external, lab)"
+x-svcp-r01,lo,default,192.0.2.248/32,,,,"router-id (external, lab)"
+x-swnet-r01,lo,default,192.0.2.249/32,,,,"router-id (external, lab)"
+x-ispa-r01,eth1,INET,192.0.2.0/31,x-inet-r01,eth1,L0001,transit circuit
+x-inet-r01,eth1,INET,192.0.2.1/31,x-ispa-r01,eth1,L0001,transit circuit
+x-ispb-r01,eth1,INET,192.0.2.2/31,x-inet-r01,eth2,L0002,transit circuit
+x-inet-r01,eth2,INET,192.0.2.3/31,x-ispb-r01,eth1,L0002,transit circuit
+x-lte-r01,eth1,INET,192.0.2.4/31,x-inet-r01,eth3,L0003,transit circuit
+x-inet-r01,eth3,INET,192.0.2.5/31,x-lte-r01,eth1,L0003,transit circuit
+hq01-cs01,eth1.10,USER,10.32.97.0/31,hq01-cs02,eth1.10,L0005,OSPF area 0
+hq01-cs02,eth1.10,USER,10.32.97.1/31,hq01-cs01,eth1.10,L0005,OSPF area 0
+hq01-cs01,eth1.40,IOT,10.32.97.2/31,hq01-cs02,eth1.40,L0005,OSPF area 0
+hq01-cs02,eth1.40,IOT,10.32.97.3/31,hq01-cs01,eth1.40,L0005,OSPF area 0
+hq01-cs01,eth1.90,MGMT,10.32.97.4/31,hq01-cs02,eth1.90,L0005,OSPF area 0
+hq01-cs02,eth1.90,MGMT,10.32.97.5/31,hq01-cs01,eth1.90,L0005,OSPF area 0
+hq01-ds01,eth1.10,USER,10.32.97.6/31,hq01-cs01,eth2.10,L0006,OSPF area 0
+hq01-cs01,eth2.10,USER,10.32.97.7/31,hq01-ds01,eth1.10,L0006,OSPF area 0
+hq01-ds01,eth1.40,IOT,10.32.97.8/31,hq01-cs01,eth2.40,L0006,OSPF area 0
+hq01-cs01,eth2.40,IOT,10.32.97.9/31,hq01-ds01,eth1.40,L0006,OSPF area 0
+hq01-ds01,eth1.90,MGMT,10.32.97.10/31,hq01-cs01,eth2.90,L0006,OSPF area 0
+hq01-cs01,eth2.90,MGMT,10.32.97.11/31,hq01-ds01,eth1.90,L0006,OSPF area 0
+hq01-ds01,eth2.10,USER,10.32.97.12/31,hq01-cs02,eth2.10,L0007,OSPF area 0
+hq01-cs02,eth2.10,USER,10.32.97.13/31,hq01-ds01,eth2.10,L0007,OSPF area 0
+hq01-ds01,eth2.40,IOT,10.32.97.14/31,hq01-cs02,eth2.40,L0007,OSPF area 0
+hq01-cs02,eth2.40,IOT,10.32.97.15/31,hq01-ds01,eth2.40,L0007,OSPF area 0
+hq01-ds01,eth2.90,MGMT,10.32.97.16/31,hq01-cs02,eth2.90,L0007,OSPF area 0
+hq01-cs02,eth2.90,MGMT,10.32.97.17/31,hq01-ds01,eth2.90,L0007,OSPF area 0
+hq01-ds02,eth1.10,USER,10.32.97.18/31,hq01-cs01,eth3.10,L0008,OSPF area 0
+hq01-cs01,eth3.10,USER,10.32.97.19/31,hq01-ds02,eth1.10,L0008,OSPF area 0
+hq01-ds02,eth1.40,IOT,10.32.97.20/31,hq01-cs01,eth3.40,L0008,OSPF area 0
+hq01-cs01,eth3.40,IOT,10.32.97.21/31,hq01-ds02,eth1.40,L0008,OSPF area 0
+hq01-ds02,eth1.90,MGMT,10.32.97.22/31,hq01-cs01,eth3.90,L0008,OSPF area 0
+hq01-cs01,eth3.90,MGMT,10.32.97.23/31,hq01-ds02,eth1.90,L0008,OSPF area 0
+hq01-ds02,eth2.10,USER,10.32.97.24/31,hq01-cs02,eth3.10,L0009,OSPF area 0
+hq01-cs02,eth3.10,USER,10.32.97.25/31,hq01-ds02,eth2.10,L0009,OSPF area 0
+hq01-ds02,eth2.40,IOT,10.32.97.26/31,hq01-cs02,eth3.40,L0009,OSPF area 0
+hq01-cs02,eth3.40,IOT,10.32.97.27/31,hq01-ds02,eth2.40,L0009,OSPF area 0
+hq01-ds02,eth2.90,MGMT,10.32.97.28/31,hq01-cs02,eth3.90,L0009,OSPF area 0
+hq01-cs02,eth3.90,MGMT,10.32.97.29/31,hq01-ds02,eth2.90,L0009,OSPF area 0
+hq01-ds01,eth3.10,USER,10.32.97.30/31,hq01-ds02,eth3.10,L0010,OSPF area 1
+hq01-ds02,eth3.10,USER,10.32.97.31/31,hq01-ds01,eth3.10,L0010,OSPF area 1
+hq01-ds01,eth3.40,IOT,10.32.97.32/31,hq01-ds02,eth3.40,L0010,OSPF area 1
+hq01-ds02,eth3.40,IOT,10.32.97.33/31,hq01-ds01,eth3.40,L0010,OSPF area 1
+hq01-ds01,eth3.90,MGMT,10.32.97.34/31,hq01-ds02,eth3.90,L0010,OSPF area 1
+hq01-ds02,eth3.90,MGMT,10.32.97.35/31,hq01-ds01,eth3.90,L0010,OSPF area 1
+hq01-cs01,oob0,OOB,10.32.100.10/24,hq01-ob01,eth1,L0022,out-of-band management
+hq01-cs02,oob0,OOB,10.32.100.11/24,hq01-ob01,eth2,L0023,out-of-band management
+hq01-ds01,oob0,OOB,10.32.100.12/24,hq01-ob01,eth3,L0024,out-of-band management
+hq01-ds02,oob0,OOB,10.32.100.13/24,hq01-ob01,eth4,L0025,out-of-band management
+hq01-as01,oob0,OOB,10.32.100.14/24,hq01-ob01,eth5,L0026,out-of-band management
+hq01-as02,oob0,OOB,10.32.100.15/24,hq01-ob01,eth6,L0027,out-of-band management
+dc01-bl01,eth1,default,10.16.1.0/31,dc01-sp01,eth1,L0028,fabric underlay
+dc01-sp01,eth1,default,10.16.1.1/31,dc01-bl01,eth1,L0028,fabric underlay
+dc01-bl01,eth2,default,10.16.1.2/31,dc01-sp02,eth1,L0029,fabric underlay
+dc01-sp02,eth1,default,10.16.1.3/31,dc01-bl01,eth2,L0029,fabric underlay
+dc01-bl02,eth1,default,10.16.1.4/31,dc01-sp01,eth2,L0030,fabric underlay
+dc01-sp01,eth2,default,10.16.1.5/31,dc01-bl02,eth1,L0030,fabric underlay
+dc01-bl02,eth2,default,10.16.1.6/31,dc01-sp02,eth2,L0031,fabric underlay
+dc01-sp02,eth2,default,10.16.1.7/31,dc01-bl02,eth2,L0031,fabric underlay
+dc01-sl01,eth1,default,10.16.1.8/31,dc01-sp01,eth3,L0032,fabric underlay
+dc01-sp01,eth3,default,10.16.1.9/31,dc01-sl01,eth1,L0032,fabric underlay
+dc01-sl01,eth2,default,10.16.1.10/31,dc01-sp02,eth3,L0033,fabric underlay
+dc01-sp02,eth3,default,10.16.1.11/31,dc01-sl01,eth2,L0033,fabric underlay
+dc01-sl02,eth1,default,10.16.1.12/31,dc01-sp01,eth4,L0034,fabric underlay
+dc01-sp01,eth4,default,10.16.1.13/31,dc01-sl02,eth1,L0034,fabric underlay
+dc01-sl02,eth2,default,10.16.1.14/31,dc01-sp02,eth4,L0035,fabric underlay
+dc01-sp02,eth4,default,10.16.1.15/31,dc01-sl02,eth2,L0035,fabric underlay
+dc01-lf01,eth1,default,10.16.1.16/31,dc01-sp01,eth5,L0036,fabric underlay
+dc01-sp01,eth5,default,10.16.1.17/31,dc01-lf01,eth1,L0036,fabric underlay
+dc01-lf01,eth2,default,10.16.1.18/31,dc01-sp02,eth5,L0037,fabric underlay
+dc01-sp02,eth5,default,10.16.1.19/31,dc01-lf01,eth2,L0037,fabric underlay
+dc01-lf02,eth1,default,10.16.1.20/31,dc01-sp01,eth6,L0038,fabric underlay
+dc01-sp01,eth6,default,10.16.1.21/31,dc01-lf02,eth1,L0038,fabric underlay
+dc01-lf02,eth2,default,10.16.1.22/31,dc01-sp02,eth6,L0039,fabric underlay
+dc01-sp02,eth6,default,10.16.1.23/31,dc01-lf02,eth2,L0039,fabric underlay
+dc01-hm01,eth1.10,USER,10.16.2.0/31,dc01-bl01,eth3.10,L0040,USER hand-off
+dc01-bl01,eth3.10,USER,10.16.2.1/31,dc01-hm01,eth1.10,L0040,USER hand-off
+dc01-hm01,eth1.20,ATM,10.16.2.2/31,dc01-bl01,eth3.20,L0040,ATM hand-off
+dc01-bl01,eth3.20,ATM,10.16.2.3/31,dc01-hm01,eth1.20,L0040,ATM hand-off
+dc01-hm01,eth1.30,CDE,10.16.2.4/31,dc01-bl01,eth3.30,L0040,CDE hand-off
+dc01-bl01,eth3.30,CDE,10.16.2.5/31,dc01-hm01,eth1.30,L0040,CDE hand-off
+dc01-hm01,eth1.40,IOT,10.16.2.6/31,dc01-bl01,eth3.40,L0040,IOT hand-off
+dc01-bl01,eth3.40,IOT,10.16.2.7/31,dc01-hm01,eth1.40,L0040,IOT hand-off
+dc01-hm01,eth1.90,MGMT,10.16.2.8/31,dc01-bl01,eth3.90,L0040,MGMT hand-off
+dc01-bl01,eth3.90,MGMT,10.16.2.9/31,dc01-hm01,eth1.90,L0040,MGMT hand-off
+dc01-hm01,eth2.10,USER,10.16.2.10/31,dc01-bl02,eth3.10,L0041,USER hand-off
+dc01-bl02,eth3.10,USER,10.16.2.11/31,dc01-hm01,eth2.10,L0041,USER hand-off
+dc01-hm01,eth2.20,ATM,10.16.2.12/31,dc01-bl02,eth3.20,L0041,ATM hand-off
+dc01-bl02,eth3.20,ATM,10.16.2.13/31,dc01-hm01,eth2.20,L0041,ATM hand-off
+dc01-hm01,eth2.30,CDE,10.16.2.14/31,dc01-bl02,eth3.30,L0041,CDE hand-off
+dc01-bl02,eth3.30,CDE,10.16.2.15/31,dc01-hm01,eth2.30,L0041,CDE hand-off
+dc01-hm01,eth2.40,IOT,10.16.2.16/31,dc01-bl02,eth3.40,L0041,IOT hand-off
+dc01-bl02,eth3.40,IOT,10.16.2.17/31,dc01-hm01,eth2.40,L0041,IOT hand-off
+dc01-hm01,eth2.90,MGMT,10.16.2.18/31,dc01-bl02,eth3.90,L0041,MGMT hand-off
+dc01-bl02,eth3.90,MGMT,10.16.2.19/31,dc01-hm01,eth2.90,L0041,MGMT hand-off
+dc01-hi01,eth1.10,USER,10.16.2.20/31,dc01-bl01,eth4.10,L0042,USER hand-off
+dc01-bl01,eth4.10,USER,10.16.2.21/31,dc01-hi01,eth1.10,L0042,USER hand-off
+dc01-hi01,eth1.20,ATM,10.16.2.22/31,dc01-bl01,eth4.20,L0042,ATM hand-off
+dc01-bl01,eth4.20,ATM,10.16.2.23/31,dc01-hi01,eth1.20,L0042,ATM hand-off
+dc01-hi01,eth1.30,CDE,10.16.2.24/31,dc01-bl01,eth4.30,L0042,CDE hand-off
+dc01-bl01,eth4.30,CDE,10.16.2.25/31,dc01-hi01,eth1.30,L0042,CDE hand-off
+dc01-hi01,eth1.40,IOT,10.16.2.26/31,dc01-bl01,eth4.40,L0042,IOT hand-off
+dc01-bl01,eth4.40,IOT,10.16.2.27/31,dc01-hi01,eth1.40,L0042,IOT hand-off
+dc01-hi01,eth1.90,MGMT,10.16.2.28/31,dc01-bl01,eth4.90,L0042,MGMT hand-off
+dc01-bl01,eth4.90,MGMT,10.16.2.29/31,dc01-hi01,eth1.90,L0042,MGMT hand-off
+dc01-hi01,eth2.10,USER,10.16.2.30/31,dc01-bl02,eth4.10,L0043,USER hand-off
+dc01-bl02,eth4.10,USER,10.16.2.31/31,dc01-hi01,eth2.10,L0043,USER hand-off
+dc01-hi01,eth2.20,ATM,10.16.2.32/31,dc01-bl02,eth4.20,L0043,ATM hand-off
+dc01-bl02,eth4.20,ATM,10.16.2.33/31,dc01-hi01,eth2.20,L0043,ATM hand-off
+dc01-hi01,eth2.30,CDE,10.16.2.34/31,dc01-bl02,eth4.30,L0043,CDE hand-off
+dc01-bl02,eth4.30,CDE,10.16.2.35/31,dc01-hi01,eth2.30,L0043,CDE hand-off
+dc01-hi01,eth2.40,IOT,10.16.2.36/31,dc01-bl02,eth4.40,L0043,IOT hand-off
+dc01-bl02,eth4.40,IOT,10.16.2.37/31,dc01-hi01,eth2.40,L0043,IOT hand-off
+dc01-hi01,eth2.90,MGMT,10.16.2.38/31,dc01-bl02,eth4.90,L0043,MGMT hand-off
+dc01-bl02,eth4.90,MGMT,10.16.2.39/31,dc01-hi01,eth2.90,L0043,MGMT hand-off
+dc01-ha01,eth1.20,ATM,10.16.2.40/31,dc01-bl01,eth5.20,L0044,ATM hand-off
+dc01-bl01,eth5.20,ATM,10.16.2.41/31,dc01-ha01,eth1.20,L0044,ATM hand-off
+dc01-ha01,eth1.90,MGMT,10.16.2.42/31,dc01-bl01,eth5.90,L0044,MGMT hand-off
+dc01-bl01,eth5.90,MGMT,10.16.2.43/31,dc01-ha01,eth1.90,L0044,MGMT hand-off
+dc01-ha01,eth2.20,ATM,10.16.2.44/31,dc01-bl02,eth5.20,L0045,ATM hand-off
+dc01-bl02,eth5.20,ATM,10.16.2.45/31,dc01-ha01,eth2.20,L0045,ATM hand-off
+dc01-ha01,eth2.90,MGMT,10.16.2.46/31,dc01-bl02,eth5.90,L0045,MGMT hand-off
+dc01-bl02,eth5.90,MGMT,10.16.2.47/31,dc01-ha01,eth2.90,L0045,MGMT hand-off
+dc01-er01,eth1,INET,10.16.4.0/31,dc01-er02,eth1,L0046,Internet edge (outside the perimeter firewall)
+dc01-er02,eth1,INET,10.16.4.1/31,dc01-er01,eth1,L0046,Internet edge (outside the perimeter firewall)
+dc01-er01,eth2,INET,10.16.4.2/31,dc01-pf01,eth1,L0047,Internet edge (outside the perimeter firewall)
+dc01-pf01,eth1,INET,10.16.4.3/31,dc01-er01,eth2,L0047,Internet edge (outside the perimeter firewall)
+dc01-er01,eth3,INET,10.16.4.4/31,dc01-pf02,eth1,L0048,Internet edge (outside the perimeter firewall)
+dc01-pf02,eth1,INET,10.16.4.5/31,dc01-er01,eth3,L0048,Internet edge (outside the perimeter firewall)
+dc01-er02,eth2,INET,10.16.4.6/31,dc01-pf01,eth2,L0049,Internet edge (outside the perimeter firewall)
+dc01-pf01,eth2,INET,10.16.4.7/31,dc01-er02,eth2,L0049,Internet edge (outside the perimeter firewall)
+dc01-er02,eth3,INET,10.16.4.8/31,dc01-pf02,eth2,L0050,Internet edge (outside the perimeter firewall)
+dc01-pf02,eth2,INET,10.16.4.9/31,dc01-er02,eth3,L0050,Internet edge (outside the perimeter firewall)
+dc01-pf01,eth3,HA,10.16.5.0/31,dc01-pf02,eth3,L0051,firewall state sync (not routed)
+dc01-pf02,eth3,HA,10.16.5.1/31,dc01-pf01,eth3,L0051,firewall state sync (not routed)
+dc01-pf01,eth4.60,DMZ,10.16.2.48/31,dc01-bl01,eth6.60,L0052,DMZ hand-off
+dc01-bl01,eth6.60,DMZ,10.16.2.49/31,dc01-pf01,eth4.60,L0052,DMZ hand-off
+dc01-pf01,eth5.60,DMZ,10.16.2.50/31,dc01-bl02,eth6.60,L0053,DMZ hand-off
+dc01-bl02,eth6.60,DMZ,10.16.2.51/31,dc01-pf01,eth5.60,L0053,DMZ hand-off
+dc01-pf02,eth4.60,DMZ,10.16.2.52/31,dc01-bl01,eth7.60,L0054,DMZ hand-off
+dc01-bl01,eth7.60,DMZ,10.16.2.53/31,dc01-pf02,eth4.60,L0054,DMZ hand-off
+dc01-pf02,eth5.60,DMZ,10.16.2.54/31,dc01-bl02,eth7.60,L0055,DMZ hand-off
+dc01-bl02,eth7.60,DMZ,10.16.2.55/31,dc01-pf02,eth5.60,L0055,DMZ hand-off
+dc01-pe01,eth1.70,PARTNER,10.16.2.56/31,dc01-bl01,eth8.70,L0056,PARTNER hand-off
+dc01-bl01,eth8.70,PARTNER,10.16.2.57/31,dc01-pe01,eth1.70,L0056,PARTNER hand-off
+dc01-pe01,eth2.70,PARTNER,10.16.2.58/31,dc01-bl02,eth8.70,L0057,PARTNER hand-off
+dc01-bl02,eth8.70,PARTNER,10.16.2.59/31,dc01-pe01,eth2.70,L0057,PARTNER hand-off
+dc01-df01,eth1.10,USER,10.16.2.60/31,dc01-sl01,eth3.10,L0058,USER hand-off
+dc01-sl01,eth3.10,USER,10.16.2.61/31,dc01-df01,eth1.10,L0058,USER hand-off
+dc01-df01,eth1.20,ATM,10.16.2.62/31,dc01-sl01,eth3.20,L0058,ATM hand-off
+dc01-sl01,eth3.20,ATM,10.16.2.63/31,dc01-df01,eth1.20,L0058,ATM hand-off
+dc01-df01,eth1.30,CDE,10.16.2.64/31,dc01-sl01,eth3.30,L0058,CDE hand-off
+dc01-sl01,eth3.30,CDE,10.16.2.65/31,dc01-df01,eth1.30,L0058,CDE hand-off
+dc01-df01,eth1.40,IOT,10.16.2.66/31,dc01-sl01,eth3.40,L0058,IOT hand-off
+dc01-sl01,eth3.40,IOT,10.16.2.67/31,dc01-df01,eth1.40,L0058,IOT hand-off
+dc01-df01,eth1.50,PROD,10.16.2.68/31,dc01-sl01,eth3.50,L0058,PROD hand-off
+dc01-sl01,eth3.50,PROD,10.16.2.69/31,dc01-df01,eth1.50,L0058,PROD hand-off
+dc01-df01,eth1.60,DMZ,10.16.2.70/31,dc01-sl01,eth3.60,L0058,DMZ hand-off
+dc01-sl01,eth3.60,DMZ,10.16.2.71/31,dc01-df01,eth1.60,L0058,DMZ hand-off
+dc01-df01,eth1.70,PARTNER,10.16.2.72/31,dc01-sl01,eth3.70,L0058,PARTNER hand-off
+dc01-sl01,eth3.70,PARTNER,10.16.2.73/31,dc01-df01,eth1.70,L0058,PARTNER hand-off
+dc01-df01,eth1.80,SWIFT,10.16.2.74/31,dc01-sl01,eth3.80,L0058,SWIFT hand-off
+dc01-sl01,eth3.80,SWIFT,10.16.2.75/31,dc01-df01,eth1.80,L0058,SWIFT hand-off
+dc01-df01,eth1.90,MGMT,10.16.2.76/31,dc01-sl01,eth3.90,L0058,MGMT hand-off
+dc01-sl01,eth3.90,MGMT,10.16.2.77/31,dc01-df01,eth1.90,L0058,MGMT hand-off
+dc01-df01,eth2.10,USER,10.16.2.78/31,dc01-sl02,eth3.10,L0059,USER hand-off
+dc01-sl02,eth3.10,USER,10.16.2.79/31,dc01-df01,eth2.10,L0059,USER hand-off
+dc01-df01,eth2.20,ATM,10.16.2.80/31,dc01-sl02,eth3.20,L0059,ATM hand-off
+dc01-sl02,eth3.20,ATM,10.16.2.81/31,dc01-df01,eth2.20,L0059,ATM hand-off
+dc01-df01,eth2.30,CDE,10.16.2.82/31,dc01-sl02,eth3.30,L0059,CDE hand-off
+dc01-sl02,eth3.30,CDE,10.16.2.83/31,dc01-df01,eth2.30,L0059,CDE hand-off
+dc01-df01,eth2.40,IOT,10.16.2.84/31,dc01-sl02,eth3.40,L0059,IOT hand-off
+dc01-sl02,eth3.40,IOT,10.16.2.85/31,dc01-df01,eth2.40,L0059,IOT hand-off
+dc01-df01,eth2.50,PROD,10.16.2.86/31,dc01-sl02,eth3.50,L0059,PROD hand-off
+dc01-sl02,eth3.50,PROD,10.16.2.87/31,dc01-df01,eth2.50,L0059,PROD hand-off
+dc01-df01,eth2.60,DMZ,10.16.2.88/31,dc01-sl02,eth3.60,L0059,DMZ hand-off
+dc01-sl02,eth3.60,DMZ,10.16.2.89/31,dc01-df01,eth2.60,L0059,DMZ hand-off
+dc01-df01,eth2.70,PARTNER,10.16.2.90/31,dc01-sl02,eth3.70,L0059,PARTNER hand-off
+dc01-sl02,eth3.70,PARTNER,10.16.2.91/31,dc01-df01,eth2.70,L0059,PARTNER hand-off
+dc01-df01,eth2.80,SWIFT,10.16.2.92/31,dc01-sl02,eth3.80,L0059,SWIFT hand-off
+dc01-sl02,eth3.80,SWIFT,10.16.2.93/31,dc01-df01,eth2.80,L0059,SWIFT hand-off
+dc01-df01,eth2.90,MGMT,10.16.2.94/31,dc01-sl02,eth3.90,L0059,MGMT hand-off
+dc01-sl02,eth3.90,MGMT,10.16.2.95/31,dc01-df01,eth2.90,L0059,MGMT hand-off
+dc01-df02,eth1.10,USER,10.16.2.96/31,dc01-sl01,eth4.10,L0060,USER hand-off
+dc01-sl01,eth4.10,USER,10.16.2.97/31,dc01-df02,eth1.10,L0060,USER hand-off
+dc01-df02,eth1.20,ATM,10.16.2.98/31,dc01-sl01,eth4.20,L0060,ATM hand-off
+dc01-sl01,eth4.20,ATM,10.16.2.99/31,dc01-df02,eth1.20,L0060,ATM hand-off
+dc01-df02,eth1.30,CDE,10.16.2.100/31,dc01-sl01,eth4.30,L0060,CDE hand-off
+dc01-sl01,eth4.30,CDE,10.16.2.101/31,dc01-df02,eth1.30,L0060,CDE hand-off
+dc01-df02,eth1.40,IOT,10.16.2.102/31,dc01-sl01,eth4.40,L0060,IOT hand-off
+dc01-sl01,eth4.40,IOT,10.16.2.103/31,dc01-df02,eth1.40,L0060,IOT hand-off
+dc01-df02,eth1.50,PROD,10.16.2.104/31,dc01-sl01,eth4.50,L0060,PROD hand-off
+dc01-sl01,eth4.50,PROD,10.16.2.105/31,dc01-df02,eth1.50,L0060,PROD hand-off
+dc01-df02,eth1.60,DMZ,10.16.2.106/31,dc01-sl01,eth4.60,L0060,DMZ hand-off
+dc01-sl01,eth4.60,DMZ,10.16.2.107/31,dc01-df02,eth1.60,L0060,DMZ hand-off
+dc01-df02,eth1.70,PARTNER,10.16.2.108/31,dc01-sl01,eth4.70,L0060,PARTNER hand-off
+dc01-sl01,eth4.70,PARTNER,10.16.2.109/31,dc01-df02,eth1.70,L0060,PARTNER hand-off
+dc01-df02,eth1.80,SWIFT,10.16.2.110/31,dc01-sl01,eth4.80,L0060,SWIFT hand-off
+dc01-sl01,eth4.80,SWIFT,10.16.2.111/31,dc01-df02,eth1.80,L0060,SWIFT hand-off
+dc01-df02,eth1.90,MGMT,10.16.2.112/31,dc01-sl01,eth4.90,L0060,MGMT hand-off
+dc01-sl01,eth4.90,MGMT,10.16.2.113/31,dc01-df02,eth1.90,L0060,MGMT hand-off
+dc01-df02,eth2.10,USER,10.16.2.114/31,dc01-sl02,eth4.10,L0061,USER hand-off
+dc01-sl02,eth4.10,USER,10.16.2.115/31,dc01-df02,eth2.10,L0061,USER hand-off
+dc01-df02,eth2.20,ATM,10.16.2.116/31,dc01-sl02,eth4.20,L0061,ATM hand-off
+dc01-sl02,eth4.20,ATM,10.16.2.117/31,dc01-df02,eth2.20,L0061,ATM hand-off
+dc01-df02,eth2.30,CDE,10.16.2.118/31,dc01-sl02,eth4.30,L0061,CDE hand-off
+dc01-sl02,eth4.30,CDE,10.16.2.119/31,dc01-df02,eth2.30,L0061,CDE hand-off
+dc01-df02,eth2.40,IOT,10.16.2.120/31,dc01-sl02,eth4.40,L0061,IOT hand-off
+dc01-sl02,eth4.40,IOT,10.16.2.121/31,dc01-df02,eth2.40,L0061,IOT hand-off
+dc01-df02,eth2.50,PROD,10.16.2.122/31,dc01-sl02,eth4.50,L0061,PROD hand-off
+dc01-sl02,eth4.50,PROD,10.16.2.123/31,dc01-df02,eth2.50,L0061,PROD hand-off
+dc01-df02,eth2.60,DMZ,10.16.2.124/31,dc01-sl02,eth4.60,L0061,DMZ hand-off
+dc01-sl02,eth4.60,DMZ,10.16.2.125/31,dc01-df02,eth2.60,L0061,DMZ hand-off
+dc01-df02,eth2.70,PARTNER,10.16.2.126/31,dc01-sl02,eth4.70,L0061,PARTNER hand-off
+dc01-sl02,eth4.70,PARTNER,10.16.2.127/31,dc01-df02,eth2.70,L0061,PARTNER hand-off
+dc01-df02,eth2.80,SWIFT,10.16.2.128/31,dc01-sl02,eth4.80,L0061,SWIFT hand-off
+dc01-sl02,eth4.80,SWIFT,10.16.2.129/31,dc01-df02,eth2.80,L0061,SWIFT hand-off
+dc01-df02,eth2.90,MGMT,10.16.2.130/31,dc01-sl02,eth4.90,L0061,MGMT hand-off
+dc01-sl02,eth4.90,MGMT,10.16.2.131/31,dc01-df02,eth2.90,L0061,MGMT hand-off
+dc01-df01,eth3,HA,10.16.5.2/31,dc01-df02,eth3,L0062,firewall state sync (not routed)
+dc01-df02,eth3,HA,10.16.5.3/31,dc01-df01,eth3,L0062,firewall state sync (not routed)
+dc01-er01,eth4,INET,198.51.100.0/31,x-ispa-r01,eth2,L0081,isp circuit
+x-ispa-r01,eth2,INET,198.51.100.1/31,dc01-er01,eth4,L0081,isp circuit
+dc01-er02,eth4,INET,198.51.100.2/31,x-ispb-r01,eth2,L0082,isp circuit
+x-ispb-r01,eth2,INET,198.51.100.3/31,dc01-er02,eth4,L0082,isp circuit
+dc01-hm01,eth3,TRANSPORT,10.105.0.0/31,x-mpls-r01,eth1,L0083,wan-mpls circuit
+x-mpls-r01,eth1,TRANSPORT,10.105.0.1/31,dc01-hm01,eth3,L0083,wan-mpls circuit
+dc01-hi01,eth3,INET,198.51.100.64/31,x-ispa-r01,eth3,L0084,wan-inet circuit
+x-ispa-r01,eth3,INET,198.51.100.65/31,dc01-hi01,eth3,L0084,wan-inet circuit
+dc01-ha01,eth3,INET,198.51.100.66/31,x-ispb-r01,eth3,L0085,wan-inet circuit
+x-ispb-r01,eth3,INET,198.51.100.67/31,dc01-ha01,eth3,L0085,wan-inet circuit
+dc01-pe01,eth3,PARTNER,10.8.0.0/31,x-ebc-r01,eth1,L0086,partner circuit
+x-ebc-r01,eth1,PARTNER,10.8.0.1/31,dc01-pe01,eth3,L0086,partner circuit
+dc01-pe01,eth4,PARTNER,10.8.0.2/31,x-card-r01,eth1,L0087,partner circuit
+x-card-r01,eth1,PARTNER,10.8.0.3/31,dc01-pe01,eth4,L0087,partner circuit
+dc01-pe01,eth5,PARTNER,10.8.0.4/31,x-swnet-r01,eth1,L0088,partner circuit
+x-swnet-r01,eth1,PARTNER,10.8.0.5/31,dc01-pe01,eth5,L0088,partner circuit
+dc01-pe01,eth6,PARTNER,10.8.0.6/31,x-svcp-r01,eth1,L0089,partner circuit
+x-svcp-r01,eth1,PARTNER,10.8.0.7/31,dc01-pe01,eth6,L0089,partner circuit
+dc01-sp01,oob0,OOB,10.16.16.10/24,dc01-ob01,eth1,L0090,out-of-band management
+dc01-sp02,oob0,OOB,10.16.16.11/24,dc01-ob01,eth2,L0091,out-of-band management
+dc01-bl01,oob0,OOB,10.16.16.12/24,dc01-ob01,eth3,L0092,out-of-band management
+dc01-bl02,oob0,OOB,10.16.16.13/24,dc01-ob01,eth4,L0093,out-of-band management
+dc01-sl01,oob0,OOB,10.16.16.14/24,dc01-ob01,eth5,L0094,out-of-band management
+dc01-sl02,oob0,OOB,10.16.16.15/24,dc01-ob01,eth6,L0095,out-of-band management
+dc01-lf01,oob0,OOB,10.16.16.16/24,dc01-ob01,eth7,L0096,out-of-band management
+dc01-lf02,oob0,OOB,10.16.16.17/24,dc01-ob01,eth8,L0097,out-of-band management
+dc01-hm01,oob0,OOB,10.16.16.18/24,dc01-ob01,eth9,L0098,out-of-band management
+dc01-hi01,oob0,OOB,10.16.16.19/24,dc01-ob01,eth10,L0099,out-of-band management
+dc01-ha01,oob0,OOB,10.16.16.20/24,dc01-ob01,eth11,L0100,out-of-band management
+dc01-er01,oob0,OOB,10.16.16.21/24,dc01-ob01,eth12,L0101,out-of-band management
+dc01-er02,oob0,OOB,10.16.16.22/24,dc01-ob01,eth13,L0102,out-of-band management
+dc01-pf01,oob0,OOB,10.16.16.23/24,dc01-ob01,eth14,L0103,out-of-band management
+dc01-pf02,oob0,OOB,10.16.16.24/24,dc01-ob01,eth15,L0104,out-of-band management
+dc01-df01,oob0,OOB,10.16.16.25/24,dc01-ob01,eth16,L0105,out-of-band management
+dc01-df02,oob0,OOB,10.16.16.26/24,dc01-ob01,eth17,L0106,out-of-band management
+dc01-pe01,oob0,OOB,10.16.16.27/24,dc01-ob01,eth18,L0107,out-of-band management
+dc02-bl01,eth1,default,10.20.1.0/31,dc02-sp01,eth1,L0108,fabric underlay
+dc02-sp01,eth1,default,10.20.1.1/31,dc02-bl01,eth1,L0108,fabric underlay
+dc02-bl01,eth2,default,10.20.1.2/31,dc02-sp02,eth1,L0109,fabric underlay
+dc02-sp02,eth1,default,10.20.1.3/31,dc02-bl01,eth2,L0109,fabric underlay
+dc02-bl02,eth1,default,10.20.1.4/31,dc02-sp01,eth2,L0110,fabric underlay
+dc02-sp01,eth2,default,10.20.1.5/31,dc02-bl02,eth1,L0110,fabric underlay
+dc02-bl02,eth2,default,10.20.1.6/31,dc02-sp02,eth2,L0111,fabric underlay
+dc02-sp02,eth2,default,10.20.1.7/31,dc02-bl02,eth2,L0111,fabric underlay
+dc02-sl01,eth1,default,10.20.1.8/31,dc02-sp01,eth3,L0112,fabric underlay
+dc02-sp01,eth3,default,10.20.1.9/31,dc02-sl01,eth1,L0112,fabric underlay
+dc02-sl01,eth2,default,10.20.1.10/31,dc02-sp02,eth3,L0113,fabric underlay
+dc02-sp02,eth3,default,10.20.1.11/31,dc02-sl01,eth2,L0113,fabric underlay
+dc02-sl02,eth1,default,10.20.1.12/31,dc02-sp01,eth4,L0114,fabric underlay
+dc02-sp01,eth4,default,10.20.1.13/31,dc02-sl02,eth1,L0114,fabric underlay
+dc02-sl02,eth2,default,10.20.1.14/31,dc02-sp02,eth4,L0115,fabric underlay
+dc02-sp02,eth4,default,10.20.1.15/31,dc02-sl02,eth2,L0115,fabric underlay
+dc02-lf01,eth1,default,10.20.1.16/31,dc02-sp01,eth5,L0116,fabric underlay
+dc02-sp01,eth5,default,10.20.1.17/31,dc02-lf01,eth1,L0116,fabric underlay
+dc02-lf01,eth2,default,10.20.1.18/31,dc02-sp02,eth5,L0117,fabric underlay
+dc02-sp02,eth5,default,10.20.1.19/31,dc02-lf01,eth2,L0117,fabric underlay
+dc02-lf02,eth1,default,10.20.1.20/31,dc02-sp01,eth6,L0118,fabric underlay
+dc02-sp01,eth6,default,10.20.1.21/31,dc02-lf02,eth1,L0118,fabric underlay
+dc02-lf02,eth2,default,10.20.1.22/31,dc02-sp02,eth6,L0119,fabric underlay
+dc02-sp02,eth6,default,10.20.1.23/31,dc02-lf02,eth2,L0119,fabric underlay
+dc02-hm01,eth1.10,USER,10.20.2.0/31,dc02-bl01,eth3.10,L0120,USER hand-off
+dc02-bl01,eth3.10,USER,10.20.2.1/31,dc02-hm01,eth1.10,L0120,USER hand-off
+dc02-hm01,eth1.20,ATM,10.20.2.2/31,dc02-bl01,eth3.20,L0120,ATM hand-off
+dc02-bl01,eth3.20,ATM,10.20.2.3/31,dc02-hm01,eth1.20,L0120,ATM hand-off
+dc02-hm01,eth1.30,CDE,10.20.2.4/31,dc02-bl01,eth3.30,L0120,CDE hand-off
+dc02-bl01,eth3.30,CDE,10.20.2.5/31,dc02-hm01,eth1.30,L0120,CDE hand-off
+dc02-hm01,eth1.40,IOT,10.20.2.6/31,dc02-bl01,eth3.40,L0120,IOT hand-off
+dc02-bl01,eth3.40,IOT,10.20.2.7/31,dc02-hm01,eth1.40,L0120,IOT hand-off
+dc02-hm01,eth1.90,MGMT,10.20.2.8/31,dc02-bl01,eth3.90,L0120,MGMT hand-off
+dc02-bl01,eth3.90,MGMT,10.20.2.9/31,dc02-hm01,eth1.90,L0120,MGMT hand-off
+dc02-hm01,eth2.10,USER,10.20.2.10/31,dc02-bl02,eth3.10,L0121,USER hand-off
+dc02-bl02,eth3.10,USER,10.20.2.11/31,dc02-hm01,eth2.10,L0121,USER hand-off
+dc02-hm01,eth2.20,ATM,10.20.2.12/31,dc02-bl02,eth3.20,L0121,ATM hand-off
+dc02-bl02,eth3.20,ATM,10.20.2.13/31,dc02-hm01,eth2.20,L0121,ATM hand-off
+dc02-hm01,eth2.30,CDE,10.20.2.14/31,dc02-bl02,eth3.30,L0121,CDE hand-off
+dc02-bl02,eth3.30,CDE,10.20.2.15/31,dc02-hm01,eth2.30,L0121,CDE hand-off
+dc02-hm01,eth2.40,IOT,10.20.2.16/31,dc02-bl02,eth3.40,L0121,IOT hand-off
+dc02-bl02,eth3.40,IOT,10.20.2.17/31,dc02-hm01,eth2.40,L0121,IOT hand-off
+dc02-hm01,eth2.90,MGMT,10.20.2.18/31,dc02-bl02,eth3.90,L0121,MGMT hand-off
+dc02-bl02,eth3.90,MGMT,10.20.2.19/31,dc02-hm01,eth2.90,L0121,MGMT hand-off
+dc02-hi01,eth1.10,USER,10.20.2.20/31,dc02-bl01,eth4.10,L0122,USER hand-off
+dc02-bl01,eth4.10,USER,10.20.2.21/31,dc02-hi01,eth1.10,L0122,USER hand-off
+dc02-hi01,eth1.20,ATM,10.20.2.22/31,dc02-bl01,eth4.20,L0122,ATM hand-off
+dc02-bl01,eth4.20,ATM,10.20.2.23/31,dc02-hi01,eth1.20,L0122,ATM hand-off
+dc02-hi01,eth1.30,CDE,10.20.2.24/31,dc02-bl01,eth4.30,L0122,CDE hand-off
+dc02-bl01,eth4.30,CDE,10.20.2.25/31,dc02-hi01,eth1.30,L0122,CDE hand-off
+dc02-hi01,eth1.40,IOT,10.20.2.26/31,dc02-bl01,eth4.40,L0122,IOT hand-off
+dc02-bl01,eth4.40,IOT,10.20.2.27/31,dc02-hi01,eth1.40,L0122,IOT hand-off
+dc02-hi01,eth1.90,MGMT,10.20.2.28/31,dc02-bl01,eth4.90,L0122,MGMT hand-off
+dc02-bl01,eth4.90,MGMT,10.20.2.29/31,dc02-hi01,eth1.90,L0122,MGMT hand-off
+dc02-hi01,eth2.10,USER,10.20.2.30/31,dc02-bl02,eth4.10,L0123,USER hand-off
+dc02-bl02,eth4.10,USER,10.20.2.31/31,dc02-hi01,eth2.10,L0123,USER hand-off
+dc02-hi01,eth2.20,ATM,10.20.2.32/31,dc02-bl02,eth4.20,L0123,ATM hand-off
+dc02-bl02,eth4.20,ATM,10.20.2.33/31,dc02-hi01,eth2.20,L0123,ATM hand-off
+dc02-hi01,eth2.30,CDE,10.20.2.34/31,dc02-bl02,eth4.30,L0123,CDE hand-off
+dc02-bl02,eth4.30,CDE,10.20.2.35/31,dc02-hi01,eth2.30,L0123,CDE hand-off
+dc02-hi01,eth2.40,IOT,10.20.2.36/31,dc02-bl02,eth4.40,L0123,IOT hand-off
+dc02-bl02,eth4.40,IOT,10.20.2.37/31,dc02-hi01,eth2.40,L0123,IOT hand-off
+dc02-hi01,eth2.90,MGMT,10.20.2.38/31,dc02-bl02,eth4.90,L0123,MGMT hand-off
+dc02-bl02,eth4.90,MGMT,10.20.2.39/31,dc02-hi01,eth2.90,L0123,MGMT hand-off
+dc02-ha01,eth1.20,ATM,10.20.2.40/31,dc02-bl01,eth5.20,L0124,ATM hand-off
+dc02-bl01,eth5.20,ATM,10.20.2.41/31,dc02-ha01,eth1.20,L0124,ATM hand-off
+dc02-ha01,eth1.90,MGMT,10.20.2.42/31,dc02-bl01,eth5.90,L0124,MGMT hand-off
+dc02-bl01,eth5.90,MGMT,10.20.2.43/31,dc02-ha01,eth1.90,L0124,MGMT hand-off
+dc02-ha01,eth2.20,ATM,10.20.2.44/31,dc02-bl02,eth5.20,L0125,ATM hand-off
+dc02-bl02,eth5.20,ATM,10.20.2.45/31,dc02-ha01,eth2.20,L0125,ATM hand-off
+dc02-ha01,eth2.90,MGMT,10.20.2.46/31,dc02-bl02,eth5.90,L0125,MGMT hand-off
+dc02-bl02,eth5.90,MGMT,10.20.2.47/31,dc02-ha01,eth2.90,L0125,MGMT hand-off
+dc02-er01,eth1,INET,10.20.4.0/31,dc02-er02,eth1,L0126,Internet edge (outside the perimeter firewall)
+dc02-er02,eth1,INET,10.20.4.1/31,dc02-er01,eth1,L0126,Internet edge (outside the perimeter firewall)
+dc02-er01,eth2,INET,10.20.4.2/31,dc02-pf01,eth1,L0127,Internet edge (outside the perimeter firewall)
+dc02-pf01,eth1,INET,10.20.4.3/31,dc02-er01,eth2,L0127,Internet edge (outside the perimeter firewall)
+dc02-er01,eth3,INET,10.20.4.4/31,dc02-pf02,eth1,L0128,Internet edge (outside the perimeter firewall)
+dc02-pf02,eth1,INET,10.20.4.5/31,dc02-er01,eth3,L0128,Internet edge (outside the perimeter firewall)
+dc02-er02,eth2,INET,10.20.4.6/31,dc02-pf01,eth2,L0129,Internet edge (outside the perimeter firewall)
+dc02-pf01,eth2,INET,10.20.4.7/31,dc02-er02,eth2,L0129,Internet edge (outside the perimeter firewall)
+dc02-er02,eth3,INET,10.20.4.8/31,dc02-pf02,eth2,L0130,Internet edge (outside the perimeter firewall)
+dc02-pf02,eth2,INET,10.20.4.9/31,dc02-er02,eth3,L0130,Internet edge (outside the perimeter firewall)
+dc02-pf01,eth3,HA,10.20.5.0/31,dc02-pf02,eth3,L0131,firewall state sync (not routed)
+dc02-pf02,eth3,HA,10.20.5.1/31,dc02-pf01,eth3,L0131,firewall state sync (not routed)
+dc02-pf01,eth4.60,DMZ,10.20.2.48/31,dc02-bl01,eth6.60,L0132,DMZ hand-off
+dc02-bl01,eth6.60,DMZ,10.20.2.49/31,dc02-pf01,eth4.60,L0132,DMZ hand-off
+dc02-pf01,eth5.60,DMZ,10.20.2.50/31,dc02-bl02,eth6.60,L0133,DMZ hand-off
+dc02-bl02,eth6.60,DMZ,10.20.2.51/31,dc02-pf01,eth5.60,L0133,DMZ hand-off
+dc02-pf02,eth4.60,DMZ,10.20.2.52/31,dc02-bl01,eth7.60,L0134,DMZ hand-off
+dc02-bl01,eth7.60,DMZ,10.20.2.53/31,dc02-pf02,eth4.60,L0134,DMZ hand-off
+dc02-pf02,eth5.60,DMZ,10.20.2.54/31,dc02-bl02,eth7.60,L0135,DMZ hand-off
+dc02-bl02,eth7.60,DMZ,10.20.2.55/31,dc02-pf02,eth5.60,L0135,DMZ hand-off
+dc02-pe01,eth1.70,PARTNER,10.20.2.56/31,dc02-bl01,eth8.70,L0136,PARTNER hand-off
+dc02-bl01,eth8.70,PARTNER,10.20.2.57/31,dc02-pe01,eth1.70,L0136,PARTNER hand-off
+dc02-pe01,eth2.70,PARTNER,10.20.2.58/31,dc02-bl02,eth8.70,L0137,PARTNER hand-off
+dc02-bl02,eth8.70,PARTNER,10.20.2.59/31,dc02-pe01,eth2.70,L0137,PARTNER hand-off
+dc02-df01,eth1.10,USER,10.20.2.60/31,dc02-sl01,eth3.10,L0138,USER hand-off
+dc02-sl01,eth3.10,USER,10.20.2.61/31,dc02-df01,eth1.10,L0138,USER hand-off
+dc02-df01,eth1.20,ATM,10.20.2.62/31,dc02-sl01,eth3.20,L0138,ATM hand-off
+dc02-sl01,eth3.20,ATM,10.20.2.63/31,dc02-df01,eth1.20,L0138,ATM hand-off
+dc02-df01,eth1.30,CDE,10.20.2.64/31,dc02-sl01,eth3.30,L0138,CDE hand-off
+dc02-sl01,eth3.30,CDE,10.20.2.65/31,dc02-df01,eth1.30,L0138,CDE hand-off
+dc02-df01,eth1.40,IOT,10.20.2.66/31,dc02-sl01,eth3.40,L0138,IOT hand-off
+dc02-sl01,eth3.40,IOT,10.20.2.67/31,dc02-df01,eth1.40,L0138,IOT hand-off
+dc02-df01,eth1.50,PROD,10.20.2.68/31,dc02-sl01,eth3.50,L0138,PROD hand-off
+dc02-sl01,eth3.50,PROD,10.20.2.69/31,dc02-df01,eth1.50,L0138,PROD hand-off
+dc02-df01,eth1.60,DMZ,10.20.2.70/31,dc02-sl01,eth3.60,L0138,DMZ hand-off
+dc02-sl01,eth3.60,DMZ,10.20.2.71/31,dc02-df01,eth1.60,L0138,DMZ hand-off
+dc02-df01,eth1.70,PARTNER,10.20.2.72/31,dc02-sl01,eth3.70,L0138,PARTNER hand-off
+dc02-sl01,eth3.70,PARTNER,10.20.2.73/31,dc02-df01,eth1.70,L0138,PARTNER hand-off
+dc02-df01,eth1.80,SWIFT,10.20.2.74/31,dc02-sl01,eth3.80,L0138,SWIFT hand-off
+dc02-sl01,eth3.80,SWIFT,10.20.2.75/31,dc02-df01,eth1.80,L0138,SWIFT hand-off
+dc02-df01,eth1.90,MGMT,10.20.2.76/31,dc02-sl01,eth3.90,L0138,MGMT hand-off
+dc02-sl01,eth3.90,MGMT,10.20.2.77/31,dc02-df01,eth1.90,L0138,MGMT hand-off
+dc02-df01,eth2.10,USER,10.20.2.78/31,dc02-sl02,eth3.10,L0139,USER hand-off
+dc02-sl02,eth3.10,USER,10.20.2.79/31,dc02-df01,eth2.10,L0139,USER hand-off
+dc02-df01,eth2.20,ATM,10.20.2.80/31,dc02-sl02,eth3.20,L0139,ATM hand-off
+dc02-sl02,eth3.20,ATM,10.20.2.81/31,dc02-df01,eth2.20,L0139,ATM hand-off
+dc02-df01,eth2.30,CDE,10.20.2.82/31,dc02-sl02,eth3.30,L0139,CDE hand-off
+dc02-sl02,eth3.30,CDE,10.20.2.83/31,dc02-df01,eth2.30,L0139,CDE hand-off
+dc02-df01,eth2.40,IOT,10.20.2.84/31,dc02-sl02,eth3.40,L0139,IOT hand-off
+dc02-sl02,eth3.40,IOT,10.20.2.85/31,dc02-df01,eth2.40,L0139,IOT hand-off
+dc02-df01,eth2.50,PROD,10.20.2.86/31,dc02-sl02,eth3.50,L0139,PROD hand-off
+dc02-sl02,eth3.50,PROD,10.20.2.87/31,dc02-df01,eth2.50,L0139,PROD hand-off
+dc02-df01,eth2.60,DMZ,10.20.2.88/31,dc02-sl02,eth3.60,L0139,DMZ hand-off
+dc02-sl02,eth3.60,DMZ,10.20.2.89/31,dc02-df01,eth2.60,L0139,DMZ hand-off
+dc02-df01,eth2.70,PARTNER,10.20.2.90/31,dc02-sl02,eth3.70,L0139,PARTNER hand-off
+dc02-sl02,eth3.70,PARTNER,10.20.2.91/31,dc02-df01,eth2.70,L0139,PARTNER hand-off
+dc02-df01,eth2.80,SWIFT,10.20.2.92/31,dc02-sl02,eth3.80,L0139,SWIFT hand-off
+dc02-sl02,eth3.80,SWIFT,10.20.2.93/31,dc02-df01,eth2.80,L0139,SWIFT hand-off
+dc02-df01,eth2.90,MGMT,10.20.2.94/31,dc02-sl02,eth3.90,L0139,MGMT hand-off
+dc02-sl02,eth3.90,MGMT,10.20.2.95/31,dc02-df01,eth2.90,L0139,MGMT hand-off
+dc02-df02,eth1.10,USER,10.20.2.96/31,dc02-sl01,eth4.10,L0140,USER hand-off
+dc02-sl01,eth4.10,USER,10.20.2.97/31,dc02-df02,eth1.10,L0140,USER hand-off
+dc02-df02,eth1.20,ATM,10.20.2.98/31,dc02-sl01,eth4.20,L0140,ATM hand-off
+dc02-sl01,eth4.20,ATM,10.20.2.99/31,dc02-df02,eth1.20,L0140,ATM hand-off
+dc02-df02,eth1.30,CDE,10.20.2.100/31,dc02-sl01,eth4.30,L0140,CDE hand-off
+dc02-sl01,eth4.30,CDE,10.20.2.101/31,dc02-df02,eth1.30,L0140,CDE hand-off
+dc02-df02,eth1.40,IOT,10.20.2.102/31,dc02-sl01,eth4.40,L0140,IOT hand-off
+dc02-sl01,eth4.40,IOT,10.20.2.103/31,dc02-df02,eth1.40,L0140,IOT hand-off
+dc02-df02,eth1.50,PROD,10.20.2.104/31,dc02-sl01,eth4.50,L0140,PROD hand-off
+dc02-sl01,eth4.50,PROD,10.20.2.105/31,dc02-df02,eth1.50,L0140,PROD hand-off
+dc02-df02,eth1.60,DMZ,10.20.2.106/31,dc02-sl01,eth4.60,L0140,DMZ hand-off
+dc02-sl01,eth4.60,DMZ,10.20.2.107/31,dc02-df02,eth1.60,L0140,DMZ hand-off
+dc02-df02,eth1.70,PARTNER,10.20.2.108/31,dc02-sl01,eth4.70,L0140,PARTNER hand-off
+dc02-sl01,eth4.70,PARTNER,10.20.2.109/31,dc02-df02,eth1.70,L0140,PARTNER hand-off
+dc02-df02,eth1.80,SWIFT,10.20.2.110/31,dc02-sl01,eth4.80,L0140,SWIFT hand-off
+dc02-sl01,eth4.80,SWIFT,10.20.2.111/31,dc02-df02,eth1.80,L0140,SWIFT hand-off
+dc02-df02,eth1.90,MGMT,10.20.2.112/31,dc02-sl01,eth4.90,L0140,MGMT hand-off
+dc02-sl01,eth4.90,MGMT,10.20.2.113/31,dc02-df02,eth1.90,L0140,MGMT hand-off
+dc02-df02,eth2.10,USER,10.20.2.114/31,dc02-sl02,eth4.10,L0141,USER hand-off
+dc02-sl02,eth4.10,USER,10.20.2.115/31,dc02-df02,eth2.10,L0141,USER hand-off
+dc02-df02,eth2.20,ATM,10.20.2.116/31,dc02-sl02,eth4.20,L0141,ATM hand-off
+dc02-sl02,eth4.20,ATM,10.20.2.117/31,dc02-df02,eth2.20,L0141,ATM hand-off
+dc02-df02,eth2.30,CDE,10.20.2.118/31,dc02-sl02,eth4.30,L0141,CDE hand-off
+dc02-sl02,eth4.30,CDE,10.20.2.119/31,dc02-df02,eth2.30,L0141,CDE hand-off
+dc02-df02,eth2.40,IOT,10.20.2.120/31,dc02-sl02,eth4.40,L0141,IOT hand-off
+dc02-sl02,eth4.40,IOT,10.20.2.121/31,dc02-df02,eth2.40,L0141,IOT hand-off
+dc02-df02,eth2.50,PROD,10.20.2.122/31,dc02-sl02,eth4.50,L0141,PROD hand-off
+dc02-sl02,eth4.50,PROD,10.20.2.123/31,dc02-df02,eth2.50,L0141,PROD hand-off
+dc02-df02,eth2.60,DMZ,10.20.2.124/31,dc02-sl02,eth4.60,L0141,DMZ hand-off
+dc02-sl02,eth4.60,DMZ,10.20.2.125/31,dc02-df02,eth2.60,L0141,DMZ hand-off
+dc02-df02,eth2.70,PARTNER,10.20.2.126/31,dc02-sl02,eth4.70,L0141,PARTNER hand-off
+dc02-sl02,eth4.70,PARTNER,10.20.2.127/31,dc02-df02,eth2.70,L0141,PARTNER hand-off
+dc02-df02,eth2.80,SWIFT,10.20.2.128/31,dc02-sl02,eth4.80,L0141,SWIFT hand-off
+dc02-sl02,eth4.80,SWIFT,10.20.2.129/31,dc02-df02,eth2.80,L0141,SWIFT hand-off
+dc02-df02,eth2.90,MGMT,10.20.2.130/31,dc02-sl02,eth4.90,L0141,MGMT hand-off
+dc02-sl02,eth4.90,MGMT,10.20.2.131/31,dc02-df02,eth2.90,L0141,MGMT hand-off
+dc02-df01,eth3,HA,10.20.5.2/31,dc02-df02,eth3,L0142,firewall state sync (not routed)
+dc02-df02,eth3,HA,10.20.5.3/31,dc02-df01,eth3,L0142,firewall state sync (not routed)
+dc02-er01,eth4,INET,198.51.100.4/31,x-ispa-r01,eth4,L0161,isp circuit
+x-ispa-r01,eth4,INET,198.51.100.5/31,dc02-er01,eth4,L0161,isp circuit
+dc02-er02,eth4,INET,198.51.100.6/31,x-ispb-r01,eth4,L0162,isp circuit
+x-ispb-r01,eth4,INET,198.51.100.7/31,dc02-er02,eth4,L0162,isp circuit
+dc02-hm01,eth3,TRANSPORT,10.105.0.2/31,x-mpls-r01,eth2,L0163,wan-mpls circuit
+x-mpls-r01,eth2,TRANSPORT,10.105.0.3/31,dc02-hm01,eth3,L0163,wan-mpls circuit
+dc02-hi01,eth3,INET,198.51.100.68/31,x-ispb-r01,eth5,L0164,wan-inet circuit
+x-ispb-r01,eth5,INET,198.51.100.69/31,dc02-hi01,eth3,L0164,wan-inet circuit
+dc02-ha01,eth3,INET,198.51.100.70/31,x-ispa-r01,eth5,L0165,wan-inet circuit
+x-ispa-r01,eth5,INET,198.51.100.71/31,dc02-ha01,eth3,L0165,wan-inet circuit
+dc02-pe01,eth3,PARTNER,10.8.0.8/31,x-ebc-r01,eth2,L0166,partner circuit
+x-ebc-r01,eth2,PARTNER,10.8.0.9/31,dc02-pe01,eth3,L0166,partner circuit
+dc02-pe01,eth4,PARTNER,10.8.0.10/31,x-card-r01,eth2,L0167,partner circuit
+x-card-r01,eth2,PARTNER,10.8.0.11/31,dc02-pe01,eth4,L0167,partner circuit
+dc02-pe01,eth5,PARTNER,10.8.0.12/31,x-swnet-r01,eth2,L0168,partner circuit
+x-swnet-r01,eth2,PARTNER,10.8.0.13/31,dc02-pe01,eth5,L0168,partner circuit
+dc02-pe01,eth6,PARTNER,10.8.0.14/31,x-svcp-r01,eth2,L0169,partner circuit
+x-svcp-r01,eth2,PARTNER,10.8.0.15/31,dc02-pe01,eth6,L0169,partner circuit
+dc02-sp01,oob0,OOB,10.20.16.10/24,dc02-ob01,eth1,L0170,out-of-band management
+dc02-sp02,oob0,OOB,10.20.16.11/24,dc02-ob01,eth2,L0171,out-of-band management
+dc02-bl01,oob0,OOB,10.20.16.12/24,dc02-ob01,eth3,L0172,out-of-band management
+dc02-bl02,oob0,OOB,10.20.16.13/24,dc02-ob01,eth4,L0173,out-of-band management
+dc02-sl01,oob0,OOB,10.20.16.14/24,dc02-ob01,eth5,L0174,out-of-band management
+dc02-sl02,oob0,OOB,10.20.16.15/24,dc02-ob01,eth6,L0175,out-of-band management
+dc02-lf01,oob0,OOB,10.20.16.16/24,dc02-ob01,eth7,L0176,out-of-band management
+dc02-lf02,oob0,OOB,10.20.16.17/24,dc02-ob01,eth8,L0177,out-of-band management
+dc02-hm01,oob0,OOB,10.20.16.18/24,dc02-ob01,eth9,L0178,out-of-band management
+dc02-hi01,oob0,OOB,10.20.16.19/24,dc02-ob01,eth10,L0179,out-of-band management
+dc02-ha01,oob0,OOB,10.20.16.20/24,dc02-ob01,eth11,L0180,out-of-band management
+dc02-er01,oob0,OOB,10.20.16.21/24,dc02-ob01,eth12,L0181,out-of-band management
+dc02-er02,oob0,OOB,10.20.16.22/24,dc02-ob01,eth13,L0182,out-of-band management
+dc02-pf01,oob0,OOB,10.20.16.23/24,dc02-ob01,eth14,L0183,out-of-band management
+dc02-pf02,oob0,OOB,10.20.16.24/24,dc02-ob01,eth15,L0184,out-of-band management
+dc02-df01,oob0,OOB,10.20.16.25/24,dc02-ob01,eth16,L0185,out-of-band management
+dc02-df02,oob0,OOB,10.20.16.26/24,dc02-ob01,eth17,L0186,out-of-band management
+dc02-pe01,oob0,OOB,10.20.16.27/24,dc02-ob01,eth18,L0187,out-of-band management
+dc01-bl01,eth10,default,10.24.0.0/31,dc02-bl01,eth10,L0188,DCI underlay (EVPN type-5 above)
+dc02-bl01,eth10,default,10.24.0.1/31,dc01-bl01,eth10,L0188,DCI underlay (EVPN type-5 above)
+dc01-bl02,eth10,default,10.24.0.2/31,dc02-bl02,eth10,L0189,DCI underlay (EVPN type-5 above)
+dc02-bl02,eth10,default,10.24.0.3/31,dc01-bl02,eth10,L0189,DCI underlay (EVPN type-5 above)
+hq01-cs01,eth5.10,USER,10.24.1.0/31,dc01-bl02,eth11.10,L0190,eBGP metro per VRF
+dc01-bl02,eth11.10,USER,10.24.1.1/31,hq01-cs01,eth5.10,L0190,eBGP metro per VRF
+hq01-cs01,eth5.40,IOT,10.24.1.2/31,dc01-bl02,eth11.40,L0190,eBGP metro per VRF
+dc01-bl02,eth11.40,IOT,10.24.1.3/31,hq01-cs01,eth5.40,L0190,eBGP metro per VRF
+hq01-cs01,eth5.90,MGMT,10.24.1.4/31,dc01-bl02,eth11.90,L0190,eBGP metro per VRF
+dc01-bl02,eth11.90,MGMT,10.24.1.5/31,hq01-cs01,eth5.90,L0190,eBGP metro per VRF
+hq01-cs02,eth5.10,USER,10.24.1.6/31,dc02-bl02,eth11.10,L0191,eBGP metro per VRF
+dc02-bl02,eth11.10,USER,10.24.1.7/31,hq01-cs02,eth5.10,L0191,eBGP metro per VRF
+hq01-cs02,eth5.40,IOT,10.24.1.8/31,dc02-bl02,eth11.40,L0191,eBGP metro per VRF
+dc02-bl02,eth11.40,IOT,10.24.1.9/31,hq01-cs02,eth5.40,L0191,eBGP metro per VRF
+hq01-cs02,eth5.90,MGMT,10.24.1.10/31,dc02-bl02,eth11.90,L0191,eBGP metro per VRF
+dc02-bl02,eth11.90,MGMT,10.24.1.11/31,hq01-cs02,eth5.90,L0191,eBGP metro per VRF
+b1001-br01,eth1,default,10.104.0.30/31,b1001-br02,eth1,L0192,branch pair underlay (EVPN iBGP)
+b1001-br02,eth1,default,10.104.0.31/31,b1001-br01,eth1,L0192,branch pair underlay (EVPN iBGP)
+b1001-br01,eth3,TRANSPORT,10.105.0.4/31,x-mpls-r01,eth3,L0201,wan-mpls circuit
+x-mpls-r01,eth3,TRANSPORT,10.105.0.5/31,b1001-br01,eth3,L0201,wan-mpls circuit
+b1001-br02,eth3,INET,198.51.100.72/31,x-inet-r01,eth5,L0202,wan-inet circuit
+x-inet-r01,eth5,INET,198.51.100.73/31,b1001-br02,eth3,L0202,wan-inet circuit
+b1002-br01,eth2,TRANSPORT,10.105.0.6/31,x-mpls-r01,eth4,L0206,wan-mpls circuit
+x-mpls-r01,eth4,TRANSPORT,10.105.0.7/31,b1002-br01,eth2,L0206,wan-mpls circuit
+b1002-br01,eth3,INET,198.51.100.74/31,x-inet-r01,eth6,L0207,wan-inet circuit
+x-inet-r01,eth6,INET,198.51.100.75/31,b1002-br01,eth3,L0207,wan-inet circuit
+b1003-br01,eth3,INET,198.51.100.76/31,x-inet-r01,eth7,L0210,wan-inet circuit
+x-inet-r01,eth7,INET,198.51.100.77/31,b1003-br01,eth3,L0210,wan-inet circuit
+b1003-br01,eth4,INET,100.64.0.0/31,x-lte-r01,eth2,L0211,wan-lte circuit
+x-lte-r01,eth2,INET,100.64.0.1/31,b1003-br01,eth4,L0211,wan-lte circuit
+a100001-ar01,eth2,INET,100.64.0.2/31,x-lte-r01,eth3,L0213,wan-lte circuit
+x-lte-r01,eth3,INET,100.64.0.3/31,a100001-ar01,eth2,L0213,wan-lte circuit
+a100001-ar01,eth3,INET,198.51.100.78/31,x-inet-r01,eth8,L0214,wan-inet circuit
+x-inet-r01,eth8,INET,198.51.100.79/31,a100001-ar01,eth3,L0214,wan-inet circuit
+dc01-ob01,vlan-oob,OOB,10.16.16.1/24,,,,OOB gateway
+dc02-ob01,vlan-oob,OOB,10.20.16.1/24,,,,OOB gateway
+hq01-ob01,vlan-oob,OOB,10.32.100.1/24,,,,OOB gateway
+hq01-ep01,eth1,USER,10.32.0.11/25,,,,HQ-AS01-STAFF
+hq01-ep02,eth1,IOT,10.32.64.43/27,,,,HQ-AS02-IOT
+hq01-ep03,eth1,MGMT,10.32.88.27/28,,,,HQ-AS02-NOC
+dc01-sv01,eth1/eth2 (bond),PROD,10.0.0.11/24,,,,PROD-APP (dual-homed)
+dc01-sv02,eth1/eth2 (bond),ATM,10.7.0.11/24,,,,ATM-HOST (dual-homed)
+dc01-sv03,eth1/eth2 (bond),CDE,10.4.0.11/24,,,,CDE-CARD (dual-homed)
+dc01-sv04,eth1/eth2 (bond),SWIFT,10.5.0.11/26,,,,SWIFT-MSG (dual-homed)
+dc01-sv05,eth1/eth2 (bond),MGMT,10.16.8.11/24,,,,MGMT-SVC (dual-homed)
+dc01-sv06,eth1/eth2 (bond),DMZ,10.6.0.11/24,,,,DMZ-WEB (dual-homed)
+dc01-jh01,eth1/eth2 (bond),SWIFT,10.5.0.75/27,,,,SWIFT-JUMP (dual-homed)
+dc01-jh02,eth1/eth2 (bond),SWIFT,10.5.0.76/27,,,,SWIFT-JUMP (dual-homed)
+dc01-jh03,eth1/eth2 (bond),MGMT,10.16.8.12/24,,,,MGMT-SVC (dual-homed)
+dc02-sv01,eth1/eth2 (bond),PROD,10.0.0.11/24,,,,PROD-APP (dual-homed)
+dc02-sv02,eth1/eth2 (bond),ATM,10.7.0.11/24,,,,ATM-HOST (dual-homed)
+dc02-sv03,eth1/eth2 (bond),CDE,10.4.0.11/24,,,,CDE-CARD (dual-homed)
+dc02-sv04,eth1/eth2 (bond),SWIFT,10.5.0.11/26,,,,SWIFT-MSG (dual-homed)
+dc02-sv05,eth1/eth2 (bond),MGMT,10.20.8.11/24,,,,MGMT-SVC (dual-homed)
+dc02-sv06,eth1/eth2 (bond),DMZ,10.6.0.11/24,,,,DMZ-WEB (dual-homed)
+dc02-jh01,eth1/eth2 (bond),SWIFT,10.5.0.75/27,,,,SWIFT-JUMP (dual-homed)
+dc02-jh02,eth1/eth2 (bond),SWIFT,10.5.0.76/27,,,,SWIFT-JUMP (dual-homed)
+dc02-jh03,eth1/eth2 (bond),MGMT,10.20.8.12/24,,,,MGMT-SVC (dual-homed)
+b1001-ep01,eth1,USER,10.64.2.139/26,,,,USER-TELLER
+b1001-ep02,eth1,USER,10.64.2.203/26,,,,USER-STAFF
+b1001-ep03,eth1,ATM,10.102.0.20/28,,,,ATM
+b1001-ep04,eth1,CDE,10.103.0.20/28,,,,CDE-POS
+b1001-ep05,eth1,IOT,10.96.0.75/27,,,,IOT-CCTV
+b1001-ep06,eth1,GUEST,192.168.100.11/24,,,,GUEST
+b1002-ep01,eth1,USER,10.64.4.139/26,,,,USER-TELLER
+b1002-ep02,eth1,ATM,10.102.0.36/28,,,,ATM
+b1003-ep01,eth1,USER,10.64.6.139/26,,,,USER-TELLER
+b1003-ep02,eth1,IOT,10.96.0.203/27,,,,IOT-CCTV
+a100001-ep01,eth1,ATM,10.106.0.10/29,,,,ATM
+hq01-as01,vlan1019,MGMT,10.32.80.4/29,,,,switch management
+hq01-as02,vlan1029,MGMT,10.32.80.12/29,,,,switch management
+b1001-sw01,vlan90,MGMT,10.100.0.36/28,,,,switch management
+b1002-sw01,vlan90,MGMT,10.100.0.68/28,,,,switch management
+x-inet-ep01,eth1,INET,192.0.2.130/26,,,,Internet test host
+x-inet-r01,lan0,INET,192.0.2.129/26,x-inet-ep01,eth1,,Internet test LAN gateway
