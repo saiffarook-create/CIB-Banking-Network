@@ -1,0 +1,138 @@
+CIB-Banking-Network :: Phase 2 test V-04 run 2 (harness v1.1, keep-alive session holding the distro)
+Run: 2026-11-27 14:59:49 +02:00 | wsl.exe -d Containerlab -u root -- bash 15_Testing/phase2/v04_clab_smoke.sh 13_Containerlab/p2-smoke
+----
+== environment ==
+containerlab: 0.83.0  docker: 27.5.1
+running containers before (incl. other labs): 29
+== stage lab into Linux filesystem ==
+  /root/cib-labs/p2-smoke:
+  common
+  p2-smoke.clab.yml
+  r1
+  r2
+  
+  /root/cib-labs/p2-smoke/common:
+  daemons
+  vtysh.conf
+  
+  /root/cib-labs/p2-smoke/r1:
+  frr.conf
+  
+  /root/cib-labs/p2-smoke/r2:
+  frr.conf
+== pull image ==
+quay.io/frrouting/frr:10.7.1
+image id sha256:27be65e6d6382c092d5ec87105eb8d38bee9e257e21963289623b24ceb3c99cd  repo digest quay.io/frrouting/frr@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2  size 197205640
+== deploy ==
+14:59:30 INFO Created link: r1:eth1 ▪┄┄▪ r2:eth1
+14:59:30 INFO Adding host entries path=/etc/hosts
+14:59:30 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-p2-smoke.conf
+╭─────────────────┬──────────────────────────────┬─────────┬────────────────╮
+│       Name      │          Kind/Image          │  State  │ IPv4/6 Address │
+├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+│ cib-p2-smoke-r1 │ linux                        │ running │ 172.31.255.11  │
+│                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+│ cib-p2-smoke-r2 │ linux                        │ running │ 172.31.255.12  │
+│                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+╰─────────────────┴──────────────────────────────┴─────────┴────────────────╯
+== wait for convergence (max 90 s) ==
+  converged after ~12 s
+== cib-p2-smoke-r1 : show ip ospf neighbor ==
+  
+  Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+  198.51.100.2      1 Full/-          1.333s            38.662s 192.0.2.2       eth1:192.0.2.1                       1     0     0
+  
+== cib-p2-smoke-r1 : show bgp ipv4 unicast summary ==
+  BGP router identifier 198.51.100.1, local AS number 64496 VRF default vrf-id 0
+  BGP table version 2
+  RIB entries 2, using 320 bytes of memory
+  Peers 1, using 23 KiB of memory
+  
+  Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+  192.0.2.2       4      64497         9        11        2    0    0 00:00:08            1        1 eBGP to r2
+  
+  Total number of neighbors 1
+== cib-p2-smoke-r2 : show ip ospf neighbor ==
+  
+  Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+  198.51.100.1      1 Full/-          1.787s            38.159s 192.0.2.1       eth1:192.0.2.2                       1     0     0
+  
+== cib-p2-smoke-r2 : show bgp ipv4 unicast summary ==
+  BGP router identifier 198.51.100.2, local AS number 64497 VRF default vrf-id 0
+  BGP table version 2
+  RIB entries 2, using 320 bytes of memory
+  Peers 1, using 23 KiB of memory
+  
+  Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+  192.0.2.1       4      64496        10         9        2    0    0 00:00:08            1        1 eBGP to r1
+  
+  Total number of neighbors 1
+== r1 : show ip route ==
+  Codes: K - kernel route, C - connected, L - local, S - static,
+         R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+         T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+         f - OpenFabric, t - Table-Direct,
+         > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+         t - trapped, o - offload failure
+  
+  IPv4 unicast VRF default:
+  K>* 0.0.0.0/0 [0/0] via 172.31.255.1, eth0, weight 1, 00:00:13
+  C>* 172.31.255.0/24 is directly connected, eth0, weight 1, 00:00:13
+  L>* 172.31.255.11/32 is directly connected, eth0, weight 1, 00:00:13
+  C>* 192.0.2.0/30 is directly connected, eth1, weight 1, 00:00:13
+  L>* 192.0.2.1/32 is directly connected, eth1, weight 1, 00:00:13
+  L * 198.51.100.1/32 is directly connected, lo, weight 1, 00:00:13
+  C>* 198.51.100.1/32 is directly connected, lo, weight 1, 00:00:13
+  B>* 198.51.100.2/32 [20/0] via 192.0.2.2, eth1, weight 1, 00:00:08
+== r1 : show ip route 198.51.100.2/32 ==
+  Routing entry for 198.51.100.2/32
+    Known via "bgp", distance 20, metric 0, best
+    Last update 00:00:08 ago
+    Flags: Selected 
+    Status: Installed 
+    * 192.0.2.2, via eth1, weight 1
+  
+== r1 : advertised-routes to r2 ==
+  BGP table version is 2, local router ID is 198.51.100.1, vrf id 0
+  Default local pref 100, local AS 64496
+  Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath,
+                 i internal, r RIB-failure, S Stale, R Removed
+  Nexthop codes: @NNN nexthop's vrf id, < announce-nh-self
+  Origin codes:  i - IGP, e - EGP, ? - incomplete
+  RPKI validation codes: V valid, I invalid, N Not found
+  
+       Network          Next Hop            Metric LocPrf Weight Path
+   *>  198.51.100.1/32  0.0.0.0                  0             0 i
+  
+  Total number of prefixes 1, total number of paths 1
+== r1 : ping r2 loopback from r1 loopback ==
+  PING 198.51.100.2 (198.51.100.2) from 198.51.100.1: 56 data bytes
+  64 bytes from 198.51.100.2: seq=0 ttl=64 time=0.065 ms
+  64 bytes from 198.51.100.2: seq=1 ttl=64 time=0.169 ms
+  64 bytes from 198.51.100.2: seq=2 ttl=64 time=0.134 ms
+  
+  --- 198.51.100.2 ping statistics ---
+  3 packets transmitted, 3 packets received, 0% packet loss
+  round-trip min/avg/max = 0.065/0.122/0.169 ms
+== containerlab inspect ==
+  14:59:46 INFO Parsing & checking topology file=p2-smoke.clab.yml
+  ╭─────────────────┬──────────────────────────────┬─────────┬────────────────╮
+  │       Name      │          Kind/Image          │  State  │ IPv4/6 Address │
+  ├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+  │ cib-p2-smoke-r1 │ linux                        │ running │ 172.31.255.11  │
+  │                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+  ├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+  │ cib-p2-smoke-r2 │ linux                        │ running │ 172.31.255.12  │
+  │                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+  ╰─────────────────┴──────────────────────────────┴─────────┴────────────────╯
+== verdict ==
+  [PASS] OSPF neighbour Full on r1
+  [PASS] OSPF neighbour Full on r2
+  [PASS] eBGP r1->r2 Established, 1 pfx rcvd
+  [PASS] eBGP r2->r1 Established, 1 pfx rcvd
+  [PASS] r1 selects 198.51.100.2/32 via BGP
+  [PASS] r1 advertises only its own loopback
+  [PASS] loopback-to-loopback ping
+  [PASS] mgmt IPs on 172.31.255.0/24 (not mora's 172.20.20.0/24)
+RESULT: 8 passed, 0 failed -> PASS

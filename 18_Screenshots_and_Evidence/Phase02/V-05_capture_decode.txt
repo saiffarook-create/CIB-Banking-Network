@@ -1,0 +1,59 @@
+CIB-Banking-Network :: Phase 2 test V-05 (capture + Wireshark decode)
+Run: 2026-11-27 15:01:55 +02:00
+Capture: tcpdump 4.99.3 in netns cib-p2-smoke-r1, iface eth1, filter 'ip proto 89 or tcp port 179', 35 s, BGP hard reset at t~3 s
+Decode: Windows tshark 4.6.10 on 16_Wireshark_Captures/V-05_p2-smoke_r1-eth1_ospf_bgp.pcap
+----
+15:01:20 clearing BGP session r1 -> 192.0.2.2 (hard reset) to capture session setup --- tcpdump --- tcpdump: listening on eth1, link-type EN10MB (Ethernet), snapshot length 262144 bytes 43 packets captured 43 packets received by filter 0 packets dropped by kernel -rwxrwxrwx 1 root root 4453 Nov 27 15:01 /mnt/c/Users/Dell/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/e2d9e61e-36f2-426b-8c9b-1c633d4b0e87/91835bff-9df0-4ac5-aefe-379ba9b32fac/scratch-2026-11-26-ed67a3/CIB-Banking-Network/16_Wireshark_Captures/V-05_p2-smoke_r1-eth1_ospf_bgp.pcap --- session state after capture --- Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc 192.0.2.2       4      64497        15        20        4    0    0 00:00:30            1        1 eBGP to r2 --- tshark summary --- frame.number frame.time_relative ip.src ip.dst _ws.col.protocol _ws.col.info 1 0.000000000 192.0.2.1 192.0.2.2 BGP NOTIFICATION\ Message 6 0.551473000 192.0.2.1 224.0.0.5 OSPF Hello\ Packet 7 0.601220000 192.0.2.2 224.0.0.5 OSPF Hello\ Packet 14 2.014100000 192.0.2.2 192.0.2.1 BGP OPEN\ Message 16 2.015021000 192.0.2.2 192.0.2.1 BGP OPEN\ Message 18 2.015203000 192.0.2.1 192.0.2.2 BGP OPEN\ Message 20 2.015388000 192.0.2.1 192.0.2.2 BGP OPEN\ Message 22 2.015644000 192.0.2.1 192.0.2.2 BGP NOTIFICATION\ Message 24 2.015788000 192.0.2.2 192.0.2.1 BGP NOTIFICATION\ Message 25 2.015974000 192.0.2.1 192.0.2.2 BGP NOTIFICATION\ Message 26 2.016126000 192.0.2.1 192.0.2.2 BGP KEEPALIVE\ Message 27 2.016141000 192.0.2.2 192.0.2.1 BGP NOTIFICATION\ Message 28 2.016164000 192.0.2.2 192.0.2.1 BGP KEEPALIVE\ Message 34 3.119518000 192.0.2.1 192.0.2.2 BGP UPDATE\ Message,\ UPDATE\ Message 36 3.120828000 192.0.2.2 192.0.2.1 BGP UPDATE\ Message,\ UPDATE\ Message 38 10.551850000 192.0.2.1 224.0.0.5 OSPF Hello\ Packet 39 10.602535000 192.0.2.2 224.0.0.5 OSPF Hello\ Packet 40 20.552847000 192.0.2.1 224.0.0.5 OSPF Hello\ Packet 41 20.603091000 192.0.2.2 224.0.0.5 OSPF Hello\ Packet 42 30.553132000 192.0.2.1 224.0.0.5 OSPF Hello\ Packet 43 30.604376000 192.0.2.2 224.0.0.5 OSPF Hello\ Packet --- OSPF Hello --- --- BGP OPEN ---
+
+--- detail decode (by frame number; tshark -c counts packets READ, not matched) ---
+[frame 6: OSPF Hello]
+Version: 2
+Message Type: Hello Packet (1)
+Source OSPF Router: 198.51.100.1
+Area ID: 0.0.0.0 (Backbone)
+Auth Type: Null (0)
+Network Mask: 255.255.255.252
+Hello Interval [sec]: 10
+Router Priority: 1
+Router Dead Interval [sec]: 40
+Active Neighbor: 198.51.100.2
+[frame 14: BGP OPEN]
+Type: OPEN Message (1)
+Version: 4
+My AS: 64497
+Hold Time: 180
+BGP Identifier: 198.51.100.2
+Capability: Multiprotocol extensions capability
+Capability: Route refresh capability
+Capability: Enhanced route refresh capability
+Capability: Support for 4-octet AS number capability
+Capability: BGP-Extended Message
+[NOTIFICATIONs: frame | src | dst | sport | dport | major | cease-subcode]
+tshark: Some fields aren't valid:
+	bgp.notify.minor_cease
+[NOTIFICATIONs: verbose excerpt]
+Frame 1: Packet, 89 bytes on wire (712 bits), 89 bytes captured (712 bits)
+Internet Protocol Version 4, Src: 192.0.2.1, Dst: 192.0.2.2
+Transmission Control Protocol, Src Port: 179, Dst Port: 45534, Seq: 1, Ack: 1, Len: 23
+Major error Code: Cease (6)
+Minor error Code (Cease): Hard Reset (9)
+Frame 22: Packet, 87 bytes on wire (696 bits), 87 bytes captured (696 bits)
+Internet Protocol Version 4, Src: 192.0.2.1, Dst: 192.0.2.2
+Transmission Control Protocol, Src Port: 59402, Dst Port: 179, Seq: 111, Ack: 111, Len: 21
+Major error Code: Cease (6)
+Minor error Code (Cease): Connection Collision Resolution (7)
+Frame 24: Packet, 87 bytes on wire (696 bits), 87 bytes captured (696 bits)
+Internet Protocol Version 4, Src: 192.0.2.2, Dst: 192.0.2.1
+Transmission Control Protocol, Src Port: 179, Dst Port: 59402, Seq: 111, Ack: 132, Len: 21
+Major error Code: Cease (6)
+Minor error Code (Cease): Connection Collision Resolution (7)
+Frame 25: Packet, 87 bytes on wire (696 bits), 87 bytes captured (696 bits)
+Internet Protocol Version 4, Src: 192.0.2.1, Dst: 192.0.2.2
+Transmission Control Protocol, Src Port: 59402, Dst Port: 179, Seq: 132, Ack: 132, Len: 21
+Major error Code: Cease (6)
+Minor error Code (Cease): Connection Collision Resolution (7)
+Frame 27: Packet, 87 bytes on wire (696 bits), 87 bytes captured (696 bits)
+Internet Protocol Version 4, Src: 192.0.2.2, Dst: 192.0.2.1
+Transmission Control Protocol, Src Port: 179, Dst Port: 59402, Seq: 132, Ack: 153, Len: 21
+Major error Code: Cease (6)
+Minor error Code (Cease): Connection Collision Resolution (7)

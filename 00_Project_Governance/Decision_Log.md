@@ -4,13 +4,14 @@ Every significant decision is recorded here in a fixed format. The status is one
 
 | ID | Title | Phase | Status | Date |
 |---|---|---|---|---|
-| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved**; V-02 PASS (KVM in GNS3 VM, HCL-010); V-03 (WSL) pending | 2026-11-27 |
+| DEC-001 | Single-hypervisor lab platform (Windows hypervisor) | 0 | **Approved and CONFIRMED**: V-02 PASS (KVM in GNS3 VM) + V-03 PASS (KVM in WSL2) | 2026-11-27 |
 | DEC-002 | Containerlab/FRR as primary engine; GNS3 secondary | 0 | **Proposed** | 2026-11-27 |
 | DEC-003 | Defer Cisco Modeling Labs Free | 0 | **Proposed** | 2026-11-27 |
 | DEC-004 | Disposition of VMware Workstation 17.6.3 | 0 | **Approved**: option (a), upgrade to 26H1u1 | 2026-11-27 |
 | DEC-005 | Ansible control node in a dedicated WSL distro without Docker | 0 | **Implemented** (HCL-011): Ubuntu 26.04 on D:, Python 3.14.4 venv | 2026-11-27 |
 | DEC-006 | CIB lab management subnet must not overlap 172.20.20.0/24 | 0 | **Proposed** (subnet chosen in Phase 6) | 2026-11-27 |
-| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved**; copy verified (HCL-001); both boot tests passed (HCL-007); originals awaiting final delete confirmation | 2026-11-27 |
+| DEC-007 | Revised disk placement (VMware VMs leave OneDrive) | 0 | **Approved and implemented**: copy verified (HCL-001); both boot tests passed (HCL-007); originals deleted with owner confirmation (HCL-008) | 2026-11-27 |
+| DEC-008 | Containerlab lab persistence vs. WSL idle shutdown (P2-01) | 2 | **Proposed, owner choice** (needed before Phase 7) | 2026-11-27 |
 
 ---
 
@@ -28,7 +29,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | (a) Nested KVM in the GNS3 VM on Hyper-V is too slow or unstable. Fallback: run QEMU nodes through KVM in WSL2 (V-03). (b) `/dev/kvm` cannot be enabled in WSL2. Mitigation: GNS3 VM covers QEMU workloads. (c) Both fail. Escalate to Option 3, with your approval. |
 | Validation approach | Phase 2 tests V-01, V-02, V-03 and V-09. |
 | Sources | S-003, S-004, S-020, S-021, S-007 (see `01_Research/Source_Register.md`) |
-| Approval | **Approved by the project owner on 2026-11-27.** Per examiner finding EX-01, the decision is re-confirmed at the Phase 2 gate once tests V-02 (KVM in the GNS3 VM) and V-03 (KVM in WSL2) have run. If both fail, the fallback in "Failure scenarios" is brought back to the owner. |
+| Approval | **Approved by the project owner on 2026-11-27.** Per examiner finding EX-01, the decision is re-confirmed at the Phase 2 gate once tests V-02 (KVM in the GNS3 VM) and V-03 (KVM in WSL2) have run. If both fail, the fallback in "Failure scenarios" is brought back to the owner. **Re-confirmed at the Phase 2 gate:** V-02 and V-03 both PASS (`15_Testing/phase2/PHASE-02_Test_Report_and_Review.md`); no fallback needed. |
 
 ## DEC-002: Containerlab/FRR primary, GNS3 secondary
 
@@ -148,3 +149,19 @@ Every significant decision is recorded here in a fixed format. The status is one
 4. After the VMware 26H1u1 upgrade, open each `.vmx` from its new path and answer **"I Moved It"**. That keeps the VM's UUID and MAC address.
 5. Only after each VM boots from its new path, delete the OneDrive originals. They go to the OneDrive recycle bin.
 6. Re-run the inventory and record the result as HCL-001.
+
+## DEC-008: Containerlab lab persistence vs. WSL idle shutdown
+
+| Field | Content |
+|---|---|
+| Design objective | A lab that is up when the engineer comes back to it, and that never looks up while its links are silently gone. |
+| Business requirement | The brief requires evidence-based testing. A lab that half-restarts (containers running, links missing) produces false FAIL results and wastes troubleshooting time. |
+| Technical reasoning | WSL stops a distro once no Windows-side session is attached and the idle timeout has expired (default 15 s) [V: T-2 in the Phase 2 report]. Docker daemons inside the distro do not keep it alive [V]. On the next start, Docker restarts the containers from their restart policy, but containerlab creates its veth links only at `deploy` time, so the links are gone [V: `V-04_clab_smoke_verify.txt`]. |
+| Alternatives considered | **(a)** Keep a session open (`wsl -d Containerlab -- sleep infinity`) while a lab is in use; end it when finished. **(b)** Set `instanceIdleTimeout=-1` under `[general]` in `.wslconfig`, so distros never idle-stop. **(c)** Accept idle stops, and always run `containerlab deploy --reconfigure` before working with a lab. |
+| Selected approach | **Recommended: (a)**, wrapped in a start/stop helper script written in Phase 7, so the keep-alive is never forgotten. Owner to choose. |
+| Advantages | (a) No host configuration change; RAM is released when work ends; the owner's mora lab behaves as today. (b) Simplest day-to-day. (c) Always starts from a clean, known state. |
+| Disadvantages | (a) One more step per session (removed by the helper). (b) Global: every distro, including mora and CIB-Automation, holds RAM until `wsl --shutdown`; a `.wslconfig` change needs a WSL restart. (c) Loses runtime state (counters, logs, captures) at every stop; redeploy takes 5 to 10 s plus convergence. |
+| Failure scenarios | (a) Keep-alive closed by accident or by reboot: the lab drops, which the verification script detects. (b) WSL updates may change idle behaviour. (c) None beyond lost state. |
+| Validation approach | V-04 persistence re-run under the chosen option, after more than 60 s with no other session attached. |
+| Sources | Phase 2 evidence `V-04_clab_smoke_verify.txt`, `V-04_clab_smoke_persistence.txt`; S-020 (Microsoft Learn, WSL advanced settings; re-read the `[general]` section before applying option b). |
+| Approval | **Proposed.** Owner decision needed before Phase 7. |

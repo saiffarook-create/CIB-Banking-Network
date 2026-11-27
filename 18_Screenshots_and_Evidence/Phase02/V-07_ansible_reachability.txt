@@ -1,0 +1,29 @@
+CIB-Banking-Network :: Phase 2 test V-07 (Ansible control node -> lab management plane)
+Run: 2026-11-27 15:04:08 +02:00 | wsl -d CIB-Automation -u dell: ansible-playbook -i inventory.yml v07_reachability.yml (14_Automation/ansible/p2-smoke)
+Note: control node is a DIFFERENT WSL distro from the lab (Containerlab); reachability proves the shared WSL network namespace assumed in DEC-005.
+----
+
+PLAY [V-07 reachability from the control node to the lab management network] ***
+
+TASK [ICMP to the management IP] ***********************************************
+[WARNING]: Host 'r1' is using the discovered Python interpreter at '/usr/bin/python3.14', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'r2' is using the discovered Python interpreter at '/usr/bin/python3.14', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [r1]
+ok: [r2]
+
+TASK [TCP 179 (bgpd) open on the management IP] ********************************
+ok: [r1]
+ok: [r2]
+
+TASK [Report] ******************************************************************
+ok: [r1] => {
+    "msg": "r1 (172.31.255.11, AS64496): rtt min/avg/max/mdev = 0.112/0.359/0.607/0.247 ms"
+}
+ok: [r2] => {
+    "msg": "r2 (172.31.255.12, AS64497): rtt min/avg/max/mdev = 0.153/1.145/2.138/0.992 ms"
+}
+
+PLAY RECAP *********************************************************************
+r1                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+r2                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

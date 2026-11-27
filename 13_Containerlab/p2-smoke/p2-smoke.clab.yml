@@ -1,0 +1,37 @@
+# -----------------------------------------------------------------------------
+# Phase 2 smoke test (V-04 / V-05 / V-07): platform verification, NOT part of the CIB design.
+# Project  : CIB-Banking-Network            Version 1.0 (2026-11-27)
+# Engine   : containerlab 0.83.0 on WSL2 (distro "Containerlab", Docker Engine 27.5.1)
+# Image    : quay.io/frrouting/frr:10.7.1 (FRRouting 10.7.1, Alpine-based official image)
+# Addresses: documentation ranges only (RFC 5737 / RFC 5398), so they can never collide with the
+#            CIB plan (Phase 6). The management subnet is temporary and avoids mora's
+#            172.20.20.0/24 (DEC-006). Destroy the lab after the test.
+# -----------------------------------------------------------------------------
+name: p2-smoke
+prefix: cib
+
+mgmt:
+  network: cib-p2-mgmt
+  ipv4-subnet: 172.31.255.0/24
+
+topology:
+  kinds:
+    linux:
+      image: quay.io/frrouting/frr:10.7.1
+  nodes:
+    r1:
+      kind: linux
+      mgmt-ipv4: 172.31.255.11
+      binds:
+        - common/daemons:/etc/frr/daemons
+        - common/vtysh.conf:/etc/frr/vtysh.conf
+        - r1/frr.conf:/etc/frr/frr.conf
+    r2:
+      kind: linux
+      mgmt-ipv4: 172.31.255.12
+      binds:
+        - common/daemons:/etc/frr/daemons
+        - common/vtysh.conf:/etc/frr/vtysh.conf
+        - r2/frr.conf:/etc/frr/frr.conf
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]

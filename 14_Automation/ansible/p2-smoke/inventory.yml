@@ -1,0 +1,14 @@
+# Phase 2 smoke-test inventory (V-07). NOT part of the CIB design.
+# Hosts are the p2-smoke FRR containers, addressed by their containerlab management IPs.
+all:
+  children:
+    p2_smoke_routers:
+      hosts:
+        r1:
+          ansible_host: 172.31.255.11
+          bgp_asn: 64496
+          loopback: 198.51.100.1
+        r2:
+          ansible_host: 172.31.255.12
+          bgp_asn: 64497
+          loopback: 198.51.100.2

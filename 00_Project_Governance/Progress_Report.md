@@ -7,8 +7,8 @@ Last updated: **2026-11-27**
 | Phase | Title | Status | Gate evidence |
 |---|---|---|---|
 | 0 | Workstation inspection and resource assessment | **Done. Awaiting owner review.** | `PHASE-00_Workstation_Assessment.md`, `PHASE-00_Examiner_Review.md`, `18_.../Phase00/*` |
-| 1 | Free software preparation and installation | **In progress**: EC-1 to EC-4 met (EC-4 without a restore point; System Protection off) | HCL-001 to HCL-008 |
-| 2 | Software verification and initial lab test | Not started | V-01 to V-09 defined |
+| 1 | Free software preparation and installation | **Done. Approved** (`PHASE-01_Examiner_Review.md`) | HCL-001 to HCL-011 |
+| 2 | Software verification and initial lab test | **Done. Approved with conditions**: 8 PASS, V-08 deferred, DEC-008 open | `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md` |
 | 3 | Research and business requirements | Not started | — |
 | 4 | High-Level Architecture | Not started | — |
 | 5 | Physical and logical topology | Not started | — |
@@ -63,6 +63,13 @@ Last updated: **2026-11-27**
 | F.5 Applications: installs | **Done**: draw.io 32.7.4, Wireshark 4.6.10, Npcap 1.90, GNS3 2.2.61 | HCL-009 |
 | F.5 GNS3 VM (Hyper-V) + GNS3 connection | **Done**: connected; **V-02 PASS (KVM in the GNS3 VM)** | HCL-009, HCL-010 |
 
+## Phase 2 summary
+
+- **Result:** 8 of 9 tests PASS with saved evidence; V-08 (Packet Tracer) deferred to Phase 7. Full report: `15_Testing/phase2/PHASE-02_Test_Report_and_Review.md`.
+- **DEC-001 confirmed:** KVM works both inside the GNS3 VM (V-02) and inside WSL2 (V-03), with VBS/HVCI left on.
+- **Capacity (measured, replaces the Phase 0 estimate):** about 19 MiB of container memory per FRR router (about 21 MiB including kernel overhead); 30 routers deployed in 7.5 s and converged in about 15 s.
+- **New owner decision:** DEC-008, lab persistence when WSL idle-stops a distro (P2-01).
+
 ## Next engineering dependency
 
-Phase 1 runbook execution: Hyper-V role, then applications, then WSL tuning. The Phase 2 gate (V-02 and V-03 nested KVM tests) then confirms or overturns DEC-001.
+Phase 3 (research and business requirements) is documentation work and does not depend on DEC-008. DEC-008 must be decided before Phase 7 builds the first long-running lab.

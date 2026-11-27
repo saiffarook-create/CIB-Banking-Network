@@ -1,0 +1,29 @@
+---
+# -----------------------------------------------------------------------------
+# V-07  Can the Ansible control node (WSL distro CIB-Automation) reach the lab management plane?
+# Project : CIB-Banking-Network, Phase 2   Version 1.0 (2026-11-27)
+# Control : ansible 15.0.0 / ansible-core 2.22.0, Python 3.14.4 venv (user dell)
+# Targets : p2-smoke FRR 10.7.1 containers. They run NO SSH server, so this play checks reachability
+#           only (ICMP + TCP 179, where bgpd listens on all addresses). Device configuration over
+#           SSH/NETCONF is a Phase 13 deliverable on SSH-capable images.
+# Usage   : ansible-playbook -i inventory.yml v07_reachability.yml
+# -----------------------------------------------------------------------------
+- name: V-07 reachability from the control node to the lab management network
+  hosts: p2_smoke_routers
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: ICMP to the management IP
+      ansible.builtin.command: "ping -c 2 -W 2 {{ ansible_host }}"
+      changed_when: false
+      register: icmp
+
+    - name: TCP 179 (bgpd) open on the management IP
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: 179
+        timeout: 5
+
+    - name: Report
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ({{ ansible_host }}, AS{{ bgp_asn }}): {{ icmp.stdout_lines[-1] }}"

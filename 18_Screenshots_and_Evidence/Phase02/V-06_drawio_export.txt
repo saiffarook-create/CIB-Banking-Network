@@ -1,0 +1,12 @@
+CIB-Banking-Network :: Phase 2 test V-06 (draw.io Desktop 32.7.4: editable diagram + headless export)
+Run: 2026-11-27 15:05:44 +02:00
+Source  : 08_Logical_Topology/p2-smoke.drawio (uncompressed mxGraph XML, Git-diffable; well-formed XML check passed)
+Command : "C:\Program Files\draw.io\draw.io.exe" --export --format png --scale 1.5 --border 10 --output p2-smoke.png p2-smoke.drawio
+Result  : exit 0 in about 9 s; PNG 1292x587 (final revision 213657 bytes, sha256 5ac37208236ee7259d2049365f470230ee45d542d7e0ed8f85842572a42cdd81)
+Review  : export 1 showed the link label overlapping both router boxes; layout revised twice
+          (wider router spacing, short link label, protocol note moved below). The final render was
+          checked visually: no overlaps.
+Consistency with configs (manual cross-check):
+  r1: AS 64496, RID/lo 198.51.100.1, eth1 192.0.2.1/30, eth0 172.31.255.11  == r1/frr.conf + p2-smoke.clab.yml
+  r2: AS 64497, RID/lo 198.51.100.2, eth1 192.0.2.2/30, eth0 172.31.255.12  == r2/frr.conf + p2-smoke.clab.yml
+RESULT: PASS

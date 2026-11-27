@@ -1,0 +1,79 @@
+CIB-Banking-Network :: Phase 2 test V-04 re-verification (harness v1.1, text-based checks)
+Run: 2026-11-27 14:58:09 +02:00 | VERIFY_ONLY=1 bash 15_Testing/phase2/v04_clab_smoke.sh (lab left running from the first run)
+Reason: first run's 4 FAILs were harness defects (python3 absent in Containerlab distro), see V-04_clab_smoke.txt
+----
+== environment ==
+containerlab: 0.83.0  docker: 27.5.1
+running containers before (incl. other labs): 29
+== VERIFY_ONLY=1: skipping stage/pull/deploy; verifying the running lab ==
+== cib-p2-smoke-r1 : show ip ospf neighbor ==
+  
+  Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+  
+== cib-p2-smoke-r1 : show bgp ipv4 unicast summary ==
+  BGP router identifier 198.51.100.1, local AS number 64496 VRF default vrf-id 0
+  BGP table version 1
+  RIB entries 1, using 160 bytes of memory
+  Peers 1, using 23 KiB of memory
+  
+  Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+  192.0.2.2       4      64497         0         0        0    0    0    never         Idle        0 eBGP to r2
+  
+  Total number of neighbors 1
+== cib-p2-smoke-r2 : show ip ospf neighbor ==
+  
+  Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+  
+== cib-p2-smoke-r2 : show bgp ipv4 unicast summary ==
+  BGP router identifier 198.51.100.2, local AS number 64497 VRF default vrf-id 0
+  BGP table version 1
+  RIB entries 1, using 160 bytes of memory
+  Peers 1, using 23 KiB of memory
+  
+  Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+  192.0.2.1       4      64496         0         0        0    0    0    never         Idle        0 eBGP to r1
+  
+  Total number of neighbors 1
+== r1 : show ip route ==
+  Codes: K - kernel route, C - connected, L - local, S - static,
+         R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+         T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+         f - OpenFabric, t - Table-Direct,
+         > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+         t - trapped, o - offload failure
+  
+  IPv4 unicast VRF default:
+  K>* 0.0.0.0/0 [0/0] via 172.31.255.1, eth0, weight 1, 00:00:03
+  C>* 172.31.255.0/24 is directly connected, eth0, weight 1, 00:00:03
+  L>* 172.31.255.11/32 is directly connected, eth0, weight 1, 00:00:03
+  L * 198.51.100.1/32 is directly connected, lo, weight 1, 00:00:03
+  C>* 198.51.100.1/32 is directly connected, lo, weight 1, 00:00:03
+== r1 : show ip route 198.51.100.2/32 ==
+  % Network not in table
+== r1 : advertised-routes to r2 ==
+== r1 : ping r2 loopback from r1 loopback ==
+  PING 198.51.100.2 (198.51.100.2) from 198.51.100.1: 56 data bytes
+  
+  --- 198.51.100.2 ping statistics ---
+  3 packets transmitted, 0 packets received, 100% packet loss
+== containerlab inspect ==
+  14:58:04 INFO Parsing & checking topology file=p2-smoke.clab.yml
+  ╭─────────────────┬──────────────────────────────┬─────────┬────────────────╮
+  │       Name      │          Kind/Image          │  State  │ IPv4/6 Address │
+  ├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+  │ cib-p2-smoke-r1 │ linux                        │ running │ 172.31.255.11  │
+  │                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+  ├─────────────────┼──────────────────────────────┼─────────┼────────────────┤
+  │ cib-p2-smoke-r2 │ linux                        │ running │ 172.31.255.12  │
+  │                 │ quay.io/frrouting/frr:10.7.1 │         │ N/A            │
+  ╰─────────────────┴──────────────────────────────┴─────────┴────────────────╯
+== verdict ==
+  [FAIL] OSPF neighbour Full on r1
+  [FAIL] OSPF neighbour Full on r2
+  [FAIL] eBGP r1->r2 Established, 1 pfx rcvd
+  [FAIL] eBGP r2->r1 Established, 1 pfx rcvd
+  [FAIL] r1 selects 198.51.100.2/32 via BGP
+  [FAIL] r1 advertises only its own loopback
+  [FAIL] loopback-to-loopback ping
+  [PASS] mgmt IPs on 172.31.255.0/24 (not mora's 172.20.20.0/24)
+RESULT: 1 passed, 7 failed -> FAIL

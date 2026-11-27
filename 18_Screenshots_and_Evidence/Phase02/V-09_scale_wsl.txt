@@ -1,0 +1,10 @@
+CIB-Banking-Network :: Phase 2 test V-09 (capacity baseline, FRR 10.7.1 OSPF chain, N = 10/20/30)
+Run: 2026-11-27 15:07:12 +02:00, duration 150 s | wsl -d Containerlab -u root -- bash 15_Testing/phase2/v09_scale.sh '10 20 30'
+Context: the owner's unrelated mora lab (27 containers) and p2-smoke (2) were running throughout; per-node figures are filtered to cib-scaleN-* containers.
+----
+host: 10 vCPU visible, 13979 MiB WSL RAM; other containers running: 29
+N    deploy_s  converge_s   ctr_mem_MiB per_node_MiB  wsl_delta   cpu_avg%  lsdb_router_lsas
+10   3.8       15.7         194         19.4          259MiB      0.01      10
+20   5.1       15.8         378         18.9          431MiB      0.07      20
+30   7.5       15.4         568         18.9          644MiB      0.06      30
+after: other containers running: 29; WSL used 1103 MiB

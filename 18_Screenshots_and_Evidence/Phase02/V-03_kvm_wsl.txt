@@ -1,0 +1,17 @@
+CIB-Banking-Network :: Phase 2 test V-03 (KVM inside WSL2)
+Run: 2026-11-27 14:49:52 +02:00 | wsl.exe -d CIB-Automation -u root -- bash 15_Testing/phase2/v03_kvm_wsl.sh
+----
+kernel        : 6.18.58.1-microsoft-standard-WSL2
+vmx flag      : 20 of 10 vCPUs
+before        : crw-rw---- 1 root kvm 10, 232 Nov 27 14:36 /dev/kvm
+modules before: kvm_intel kvm
+modprobe kvm_intel: ok
+modules after : kvm_intel kvm
+after         : crw-rw---- 1 root kvm 10, 232 Nov 27 14:36 /dev/kvm
+nested param  : Y
+ept param     : Y
+KVM_GET_API_VERSION = 12 (expect 12)
+KVM_CREATE_VM       = fd 4 -> a hardware-accelerated VM can be created
+RESULT: PASS
+[    0.079728] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[   23.852894] kvm_intel: Using Hyper-V Enlightened VMCS
