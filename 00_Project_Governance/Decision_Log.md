@@ -26,9 +26,9 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-020 | Naming, site-code, region and site-id standard (drives ASNs and the Phase 6 address plan) | 5 | **Approved** by the project owner | 2026-11-27 |
 | DEC-021 | Physical design standards: dual-homing, diversity, OOB and link classes, enforced by validator rules R01 to R18 | 5 | **Approved** by the project owner | 2026-11-27 |
 | DEC-022 | Dedicated off-site ATM hub per DC (ha01); corrects the HLD v1.0 hub-sizing estimate | 5 | **Approved** by the project owner | 2026-11-27 |
-| DEC-023 | IPv4 addressing architecture: VRF -> region -> site hierarchy in 10/8, site slot = DEC-020 sequence, same-IP DR service blocks, 172.16/12 lab-only | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
-| DEC-024 | VLAN, VRF, VNI, RT and RD numbering conventions | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
-| DEC-025 | Gateway, static, DHCP and management addressing conventions | 6 | **Proposed**: owner approval needed before Phase 7 | 2026-11-27 |
+| DEC-023 | IPv4 addressing architecture: VRF -> region -> site hierarchy in 10/8, site slot = DEC-020 sequence, same-IP DR service blocks, 172.16/12 lab-only | 6 | **Approved** by the project owner | 2026-11-27 |
+| DEC-024 | VLAN, VRF, VNI, RT and RD numbering conventions | 6 | **Approved** by the project owner | 2026-11-27 |
+| DEC-025 | Gateway, static, DHCP and management addressing conventions | 6 | **Approved** by the project owner | 2026-11-27 |
 
 ---
 
@@ -421,7 +421,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A device addressed by hand outside the generator: I04/I06/I09 catch duplicates, overlaps and name/prefix mismatches (proven by mutations M01, M06, M07). |
 | Validation approach | `ipam_validate.py` I01–I12 (T-23): 12/12 PASS; `test_ipam.py`: 15/15 (14 injected faults plus the clean copy). |
 | Sources | RFC 1918, RFC 5737, RFC 6598, RFC 6996; DEC-009, DEC-014, DEC-020 |
-| Approval | **Proposed.** Owner approval needed before Phase 7. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-024: VLAN, VRF, VNI, RT and RD numbering conventions
 
@@ -437,7 +437,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | A VLAN placed in the wrong VRF range or misnamed: I10 fails (mutation M08). |
 | Validation approach | I10; mutation M08. |
 | Sources | PF-01 evidence (explicit RTs); RFC 7432 (route distinguishers and targets); DEC-012 |
-| Approval | **Proposed.** Owner approval needed before Phase 7. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |
 
 ## DEC-025: Gateway, static, DHCP and management addressing conventions
 
@@ -453,4 +453,4 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | DHCP range overlapping the gateway or statics: I05 fails (mutation M03). |
 | Validation approach | I05, I11; mutations M02, M03, M04, M14. |
 | Sources | HLD v1.1 §11 (management), AP-8; PCI DSS v4.0.1 Req. 1 and 2 [K] |
-| Approval | **Proposed.** Owner approval needed before Phase 7. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all three"), as proposed. |

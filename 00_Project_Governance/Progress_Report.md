@@ -12,7 +12,7 @@ Last updated: **2026-11-27**
 | 3 | Research and business requirements | **Done. Approved**: DEC-009, DEC-010, DEC-011 approved by the owner 2026-11-27 (Phase 11 conditions P3-02, P3-07 remain) | `PHASE-03_Examiner_Review.md`, `01_Research/PHASE-03_Research_Findings.md`, `02_Business_Requirements/*` |
 | 4 | High-Level Architecture | **Done. Approved**: DEC-012 to DEC-019 approved 2026-11-27; HLD baselined v1.0 (PF-02 to PF-05 remain at their phases) | `03_High_Level_Design/HLD.md`, `PHASE-04_Examiner_Review.md`, PF-00/01/01b |
 | 5 | Physical and logical topology | **Done. Approved**: DEC-020 to DEC-022 approved 2026-11-27; HLD v1.1 | `07_Physical_Topology/`, `08_Logical_Topology/`, `PHASE-05_Examiner_Review.md` |
-| 6 | IP addressing, VLANs and VRFs | **Done. Approved with conditions**: owner decides DEC-023 to DEC-025 and DEC-008 before Phase 7 | `05_IP_Addressing/`, `06_VLAN_and_VRF/`, `PHASE-06_Examiner_Review.md` |
+| 6 | IP addressing, VLANs and VRFs | **Done. Approved**: DEC-023 to DEC-025 approved 2026-11-27; plan baselined v1.0 (DEC-008 still open, blocks Phase 7) | `05_IP_Addressing/`, `06_VLAN_and_VRF/`, `PHASE-06_Examiner_Review.md` |
 | 7 | Campus network implementation | Not started | — |
 | 8 | WAN implementation | Not started | — |
 | 9 | Banking branch implementation | Not started | — |
@@ -49,7 +49,7 @@ Phase 0 and Phase 1 owner items are all closed (DEC-001, DEC-004, DEC-007 approv
 | 4 | **DEC-008**: choose the lab persistence option (recommended: keep-alive helper) | Phase 7 |
 | 7 | ~~DEC-012 to DEC-019~~: **approved 2026-11-27** | Phase 5 |
 | 8 | ~~DEC-020 to DEC-022~~: **approved 2026-11-27** (HLD updated to v1.1) | Phase 6 |
-| 9 | **DEC-023 to DEC-025**: addressing architecture, VLAN/VRF/VNI conventions, gateway/DHCP/management conventions | Phase 7 |
+| 9 | ~~DEC-023 to DEC-025~~: **approved 2026-11-27** | Phase 7 |
 | 5 | Optional: save CIB's FY25 earnings release and 2025 annual report from your own browser, so the [P*] figures can be re-read (P3-01) | non-blocking |
 | 6 | Optional privacy choices: GNS3 crash reports (`report_errors = True`), Ubuntu Insights consent, System Protection on C:, deleting the unused GNS3 VMware zip | non-blocking |
 
@@ -105,4 +105,4 @@ Phase 0 and Phase 1 owner items are all closed (DEC-001, DEC-004, DEC-007 approv
 
 ## Next engineering dependency
 
-**Phase 7 (campus implementation) is blocked on DEC-023 to DEC-025 and DEC-008.** Phase 7 builds the first long-running lab (LAB 1), so the lab persistence decision (DEC-008, open since Phase 2) must be made now. The five Phase 3 platform challenges are settled in the HLD: routed vs Layer 2 access (DEC-012), SD-WAN honesty (DEC-013), EVPN-VXLAN proven (PF-01), guest breakout (DEC-018), MPLS encryption (DEC-013); firewall HA is PF-03. DEC-008 is needed before Phase 7.
+**Phase 7 (campus implementation) is blocked only on DEC-008** (lab persistence, open since Phase 2). DEC-023 to DEC-025 were approved on 2026-11-27. Phase 7 builds the first long-running lab (LAB 1), so DEC-008 must be decided first. The five Phase 3 platform challenges are settled in the HLD: routed vs Layer 2 access (DEC-012), SD-WAN honesty (DEC-013), EVPN-VXLAN proven (PF-01), guest breakout (DEC-018), MPLS encryption (DEC-013); firewall HA is PF-03. DEC-008 is needed before Phase 7.

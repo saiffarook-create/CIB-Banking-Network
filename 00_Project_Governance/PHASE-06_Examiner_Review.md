@@ -5,7 +5,7 @@
 | Document ID | CIB-NET-REV-P06-001 |
 | Date | 2026-11-27 |
 | Scope | `05_IP_Addressing/` (plan, 4 CSVs, `IP_Plan.xlsx`), `06_VLAN_and_VRF/` (allocation, 2 CSVs), `14_Automation/ipam/` (generator, validator, mutation tests, workbook export), DEC-023 to DEC-025 |
-| **Verdict** | **Approved with conditions** (section 4). The owner must decide DEC-023 to DEC-025, and DEC-008, before Phase 7. |
+| **Verdict** | **Approved with conditions** (section 4). DEC-023 to DEC-025 approved on 2026-11-27. **DEC-008 is still open** and blocks Phase 7. |
 
 ## 1. Evidence
 
@@ -45,6 +45,6 @@
 
 Phase 6 is **approved with conditions**:
 
-1. **Before Phase 7:** owner approves, amends or rejects **DEC-023** (addressing architecture), **DEC-024** (VLAN/VRF/VNI conventions) and **DEC-025** (gateway/DHCP/management conventions).
+1. ~~**Before Phase 7:** owner approves, amends or rejects DEC-023, DEC-024 and DEC-025.~~ **Met 2026-11-27**: all three approved as proposed.
 2. **Before Phase 7:** **DEC-008** (lab persistence). Phase 7 builds the first long-running lab, and that decision has been open since Phase 2.
 3. Carried forward: P6-02 to Phase 11; P6-03 with P4-04 to Phase 10; PF-02 to PF-05 at their phases.

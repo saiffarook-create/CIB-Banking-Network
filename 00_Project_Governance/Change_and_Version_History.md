@@ -42,3 +42,4 @@ Format, per device file in `09_Device_Configurations/`:
 | 0.5.0 | 2026-11-27 | Phase 5: topology source of truth (generator, validator with mutation tests, diagram generator), physical and logical topology, naming standard, DEC-020 to DEC-022, HLD erratum, Phase 5 review. No host changes. |
 | 0.5.1 | 2026-11-27 | DEC-020 to DEC-022 approved. **HLD v1.1** (DEC-022: dedicated ATM hub per DC, hub sizing corrected); Phase 5 documents baselined at v1.0. |
 | 0.6.0 | 2026-11-27 | Phase 6: IP/VLAN/VRF plan as code (generator, validator I01–I12 with mutation tests, workbook export), IP addressing plan, VLAN/VRF allocation, DEC-023 to DEC-025, Phase 6 review. No host changes (workbook built with the existing Windows Python 3.14 + openpyxl 3.1.5). |
+| 0.6.1 | 2026-11-27 | DEC-023 to DEC-025 approved; IP addressing plan and VLAN/VRF allocation baselined at v1.0. |
