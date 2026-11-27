@@ -58,7 +58,8 @@ Last updated: **2026-11-27**
 | F.3 VMware 26H1u1 upgrade | Waiting for the owner's download | — |
 | DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
 | F.4 WSL tuning | Pending | — |
-| F.5 Applications | Pending (after C: is freed) | — |
+| F.5 Applications: downloads | **Done, all verified** (Wireshark, draw.io, GNS3, GNS3 VM) | HCL-004 |
+| F.5 Applications: installs | Pending (after C: is freed) | — |
 
 ## Next engineering dependency
 

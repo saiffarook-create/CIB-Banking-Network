@@ -1,0 +1,40 @@
+CIB-Banking-Network :: HCL-004  Phase 1 / F.5 public downloads (download + verify ONLY; nothing installed)
+Date     : 2026-11-27 02:19-02:28 (UTC+02:00)
+Approval : project owner, 2026-11-27 ("u download anything u need to download")
+Tools    : 14_Automation/host/Invoke-Phase1Downloads.ps1 -> Get-VerifiedDownload.ps1 (curl.exe, HTTPS only)
+Storage  : one new, empty folder per file under D:\Lab-Downloads; D: free 19.1 GB -> 17.9 GB
+
+| File                                   | Size     | SHA-256 source(s)                               | Authenticode signer (issuer)                                   | Result   |
+|----------------------------------------|----------|-------------------------------------------------|----------------------------------------------------------------|----------|
+| Wireshark-4.6.10-x64.exe (Npcap 1.90)  | 93.4 MB  | wireshark.org SIGNATURES-4.6.10.txt (PGP-signed) | CN=Wireshark Foundation (Microsoft ID Verified CS EOC CA 04)   | PASS     |
+| draw.io-32.7.4-windows-installer.exe   | 137.5 MB | GitHub asset digest (jgraph/drawio-desktop)      | CN=draw.io Ltd, Northampton GB (Microsoft ID Verified CS EOC CA 04) | PASS-REV |
+| GNS3-2.2.61-all-in-one.exe             | 104.1 MB | GitHub digest + GNS3 .sha256 sidecar (agree)     | CN="Solarwinds Worldwide, LLC" (Microsoft ID Verified CS AOC CA 04) | PASS-REV |
+| GNS3.VM.Hyper-V.2.2.61.zip             | 875.9 MB | GitHub digest + GNS3.VM.checksums.sha256 (agree) | n/a (archive)                                                  | PASS     |
+
+SHA-256
+  c3bd915305aef0cfaffb29981790623f97b8aa673fb5c790b1c64a3fd85c1e94  Wireshark-4.6.10-x64.exe
+  f4d5cbfa71763c76c0d0834ff27064b55e6e42b28541101f091262002c608346  draw.io-32.7.4-windows-installer.exe
+  32956fb74b130f709ca09a18d05371cd5f7608215daa03f63f3ba745c809f765  GNS3-2.2.61-all-in-one.exe
+  c0d178ade75bd1cc8cd9070ff3b62c83e3ccfe8885cdcccc4020cec56baa5813  GNS3.VM.Hyper-V.2.2.61.zip
+
+PASS-REV = hash verified and signature Valid, but the signer name did not match the pattern I
+assumed beforehand (exit 4). Each was reviewed manually and accepted:
+  - draw.io: signed "draw.io Ltd", Northampton, GB. That is the draw.io publisher, in the same town as
+    JGraph Ltd. The hash equals the GitHub digest of the asset uploaded by drawio-desktop-publisher[bot].
+  - GNS3: signed "Solarwinds Worldwide, LLC". GNS3 Windows builds have long been signed under
+    SolarWinds, the project's sponsor. The hash equals two GNS3-published values (asset uploaded by gns3-build).
+  The signer patterns in Invoke-Phase1Downloads.ps1 were corrected for reproducible re-runs.
+
+Signing certificates are short-lived (about 3-day validity, Microsoft identity-verified code signing)
+and every signature carries a Microsoft RSA timestamp countersignature, so they stay valid after
+the certificate expires.
+
+Mark-of-the-Web (Zone.Identifier ZoneId=3) is set on all three executables, so SmartScreen still
+evaluates them at install time.
+
+Not done here:
+  - PGP verification of the Wireshark SIGNATURES file (the HTTPS-fetched hash + valid Authenticode is relied on)
+  - GNS3 VM zip NOT extracted. Its contents and any bundled import script are read before use (EX-09).
+  - VMware Workstation 26H1u1: requires the owner's Broadcom sign-in and licence acceptance; owner action.
+Install-time note: the GNS3 all-in-one installer offers optional bundled components (older
+Wireshark/Npcap, third-party tools). Deselect them; Wireshark 4.6.10 is installed separately.
