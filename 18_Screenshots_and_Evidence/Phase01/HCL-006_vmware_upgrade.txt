@@ -37,3 +37,8 @@ Benign log noise
 C: free after upgrade: 8.5 GB
 
 RESULT: PASS (one follow-up: disable CEIP)
+
+Follow-up closed (2026-11-27 13:16:54): owner disabled CEIP via Edit > Preferences.
+  %APPDATA%\VMware\preferences.ini  ->  pref.dataCollectionEnabled = "FALSE"   (effective per-user setting)
+  C:\ProgramData\...\config.ini      ->  installerDefaults.dataCollectionEnabled = "yes" (unchanged; only the
+                                         default seeded into NEW user profiles; overridden by the user pref)
