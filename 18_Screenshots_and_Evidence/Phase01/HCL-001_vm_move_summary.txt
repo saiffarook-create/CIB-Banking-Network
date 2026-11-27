@@ -23,6 +23,8 @@ Results
   vm2  robocopy exit 1 (files copied, no failures)  28 files, 8.335 GB (log: Files 28/28, Bytes 8.335 g/8.335 g)
        First verification run: the hashing process was terminated externally
        (exit 0x40010004, DBG_TERMINATE_PROCESS). No result was produced and none was claimed.
+       Root cause (found later): a system restart started from the Start menu at 01:32:24 (System log
+       event 1074, then a cold boot at 01:32:47) ended the process mid-hash. It was not a copy fault.
        Re-verification with -VerifyOnly:
        SHA-256: 28 match / 0 mismatch / 0 extra                      -> PASS  (vm2_manifest.csv, vm2_verify.log)
 
