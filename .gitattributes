@@ -8,6 +8,8 @@
 *.conf      text eol=lf
 *.clab.yml  text eol=lf
 *.proposed  text eol=lf
+# FRR files without an extension (sourced by FRR's shell init; CRLF breaks them)
+**/daemons  text eol=lf
 # Windows-side scripts
 *.ps1       text eol=crlf
 # Documentation
