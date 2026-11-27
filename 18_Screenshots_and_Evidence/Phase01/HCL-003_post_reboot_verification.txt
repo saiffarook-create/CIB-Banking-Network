@@ -1,0 +1,43 @@
+CIB-Banking-Network :: HCL-003  post-reboot verification (Hyper-V role + WHP)
+Date     : 2026-11-27 02:13 (UTC+02:00)
+Method   : non-elevated PowerShell; inventory diff inventory_pre.txt -> inventory_post.txt
+
+Reboot actually happened
+  02:11:18  System 1074  shutdown initiated, type = restart (owner, via Start menu)
+  02:11:54  System 12    OS started
+  02:11:54  Kernel-Boot 27  boot type = 0 (full boot, not a Fast Startup hybrid boot)
+  LastBootUpTime 02:11:54; CBS RebootPending = False
+  Note: two earlier "Rebooted"/"Restarted" replies (02:07, 02:09) were checked against the
+        event log and found NOT to be reboots; verification waited for the real one.
+
+Feature state (inventory diff)
+  HypervisorPlatform, Microsoft-Hyper-V-All, -Hyper-V, -Hypervisor, -Services, -Tools-All,
+  -Management-PowerShell, -Management-Clients : Disabled -> Enabled
+  VirtualMachinePlatform                      : Enabled  (unchanged)
+
+Services
+  vmms (Hyper-V Virtual Machine Management)  Running / Automatic   (new)
+  vmcompute, HvHost                           Running
+
+Hyper-V access without elevation (Hyper-V Administrators membership effective)
+  whoami /groups contains S-1-5-32-578        : True
+  Get-VMHost                                  : OK. 12 logical processors, 31.4 GB
+    VirtualMachinePath   = C:\ProgramData\Microsoft\Windows\Hyper-V          <- default on C:
+    VirtualHardDiskPath  = C:\ProgramData\Microsoft\Windows\Virtual Hard Disks <- default on C:
+  Get-VMSwitch                                : "Default Switch" (Internal, NAT)
+  Get-VM                                      : 0 VMs
+
+Security posture unchanged
+  VBS status = 2 (running); services running = 2 (HVCI), 7 (HVPT): identical to baseline
+
+Other
+  WSL: Containerlab distro Stopped, wslVersion 2 (the WSL vEthernet adapter appears only once WSL starts)
+  VMware: services running; VMnet1/VMnet8 still "Not Present" (unchanged; handled by the upgrade)
+  New adapters: vEthernet (Default Switch), vSwitch (Default Switch)
+
+Finding for the next steps
+  The Hyper-V default VM and VHD paths point to C:. Per DEC-007 the GNS3 VM belongs on E:, so the
+  import (step 5.4) will set explicit paths under E:\Hyper-V. Changing the host defaults with
+  Set-VMHost is optional and needs owner approval.
+
+RESULT: HCL-003 CLOSED, PASS

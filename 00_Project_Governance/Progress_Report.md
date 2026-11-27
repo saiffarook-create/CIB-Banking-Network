@@ -53,7 +53,7 @@ Last updated: **2026-11-27**
 | Step | Status | Evidence |
 |---|---|---|
 | F.1 Backups | Done (restore point not possible) | HCL-002 |
-| F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done, reboot pending** | HCL-003 |
+| F.2 Hyper-V role + WHP + Hyper-V Administrators | **Done and verified after reboot** | HCL-003 |
 | DEC-007 stage 1: copy and verify VMs | Done | HCL-001 |
 | F.3 VMware 26H1u1 upgrade | Waiting for the owner's download | — |
 | DEC-007 stage 2: boot test, remove originals | After the upgrade | — |
