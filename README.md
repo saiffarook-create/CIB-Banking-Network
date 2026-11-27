@@ -12,7 +12,7 @@ An enterprise banking network reference architecture, inspired by Commercial Int
 | 1 | Free software preparation and installation | **Done. Approved** |
 | 2 | Software verification and initial lab test | **Done. Approved with conditions** (8 of 9 tests PASS; V-08 moved to Phase 7) |
 | 3 | Research and business requirements | **Done. Approved** (DEC-009 to DEC-011 approved; requirements baselined at v1.0) |
-| 4 | High-Level Architecture | **Done. Approved with conditions** (owner decides DEC-012 to DEC-019 before Phase 5) |
+| 4 | High-Level Architecture | **Done. Approved** (DEC-012 to DEC-019 approved; HLD baselined v1.0) |
 | 5 to 16 | See `00_Project_Governance/Progress_Report.md` | Not started |
 
 Start with these documents:

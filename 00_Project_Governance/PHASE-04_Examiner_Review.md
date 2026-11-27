@@ -5,7 +5,7 @@
 | Document ID | CIB-NET-REV-P04-001 |
 | Date | 2026-11-27 |
 | Scope | `03_High_Level_Design/HLD.md`, `HLD_Overview.drawio/.png`, DEC-012 to DEC-019, feasibility tests PF-00, PF-01, PF-01b (`15_Testing/phase4/`, `13_Containerlab/pf01-evpn/`, evidence in `18_.../Phase04/`, captures in `16_Wireshark_Captures/PF-01_*`) |
-| **Verdict** | **Approved with conditions** (section 4). The owner must decide DEC-012 to DEC-019 before Phase 5. |
+| **Verdict** | **Approved with conditions** (section 4). The Phase 5 condition was met on 2026-11-27: DEC-012 to DEC-019 approved by the owner. The PF-02 to PF-05 and P4-04 conditions remain at their phases. |
 
 ## 1. Checklist from the brief (§15)
 
@@ -51,7 +51,7 @@
 
 Phase 4 is **approved with conditions**:
 
-1. **Before Phase 5:** owner approves, amends or rejects **DEC-012 to DEC-019**.
+1. ~~**Before Phase 5:** owner approves, amends or rejects DEC-012 to DEC-019.~~ **Met 2026-11-27**: all eight approved as proposed.
 2. **Before Phase 8 design is final:** PF-02 (IPsec + EVPN WAN overlay).
 3. **Phase 10:** split-brain-safe DR activation (P4-04) and PF-04 (EVPN multihoming).
 4. **Phase 7 / 11:** PF-05 (FHRP timing) and PF-03 (firewall HA).

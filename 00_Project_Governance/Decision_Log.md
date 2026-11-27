@@ -15,14 +15,14 @@ Every significant decision is recorded here in a fixed format. The status is one
 | DEC-009 | Fictional "Reference Bank" and scale model (baseline 210 branches / 1,450 ATMs; capacity 400 / 3,000) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-010 | Compliance baseline and restricted-zone scope (EG-FinCSF v2.0, NIST CSF 2.0, PCI DSS v4.0.1 CDE, SWIFT CSCF v2026 secure zone) | 3 | **Approved** by the project owner | 2026-11-27 |
 | DEC-011 | Service-level and convergence targets (assumptions) | 3 | **Approved** by the project owner | 2026-11-27 |
-| DEC-012 | HQ campus: Layer 2 access in a loop-free topology, Layer 3 at distribution, OSPF multi-area | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-013 | WAN: hybrid transports, IPsec overlay on every transport, dual hubs per DC, per-branch eBGP ASN, VRFs as EVPN type-5 | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-014 | DC fabric: eBGP underlay + EVPN-VXLAN symmetric IRB, BFD mandatory, routed DCI, same-IP DR activation | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-015 | Macro-segmentation: nine VRFs, inter-VRF only through firewalls, no route-target leaking | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-016 | Routing domains: OSPF in campus only, BGP elsewhere, no mutual redistribution, summarise at every boundary | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-017 | Internet edge and DR inbound: dual ISP per DC, PDC primary, DRDC prepended standby | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-018 | Guest Wi-Fi: local breakout from a front-door VRF with no route to internal VRFs | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
-| DEC-019 | Management (OOB + MGMT VRF) and SWIFT secure zone (locally hosted, jump servers with MFA) | 4 | **Proposed**: owner approval needed before Phase 5 | 2026-11-27 |
+| DEC-012 | HQ campus: Layer 2 access in a loop-free topology, Layer 3 at distribution, OSPF multi-area | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-013 | WAN: hybrid transports, IPsec overlay on every transport, dual hubs per DC, per-branch eBGP ASN, VRFs as EVPN type-5 | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-014 | DC fabric: eBGP underlay + EVPN-VXLAN symmetric IRB, BFD mandatory, routed DCI, same-IP DR activation | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-015 | Macro-segmentation: nine VRFs, inter-VRF only through firewalls, no route-target leaking | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-016 | Routing domains: OSPF in campus only, BGP elsewhere, no mutual redistribution, summarise at every boundary | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-017 | Internet edge and DR inbound: dual ISP per DC, PDC primary, DRDC prepended standby | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-018 | Guest Wi-Fi: local breakout from a front-door VRF with no route to internal VRFs | 4 | **Approved** by the project owner | 2026-11-27 |
+| DEC-019 | Management (OOB + MGMT VRF) and SWIFT secure zone (locally hosted, jump servers with MFA) | 4 | **Approved** by the project owner | 2026-11-27 |
 
 ---
 
@@ -239,7 +239,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Distribution switch loss: FHRP fails over (target ≤ 1 s, measured in PF-05). Uplink loss: LACP member removal or alternate uplink. A VLAN accidentally extended: Root Guard and BPDU Guard contain it; T-12 tests it. |
 | Validation approach | LAB 1: Packet Tracer (SIM) for Cisco syntax; containerlab (EMU) for convergence measurement; PF-05; tests T-02, T-03, T-11, T-12. |
 | Sources | S-037 (Cisco Campus LAN and WLAN Design Guide; HA Campus Routed Access CVD) |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-013: WAN architecture
 
@@ -255,7 +255,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Transport loss: BFD tears down overlay BGP in about 3 s and traffic moves to the other transport. Hub loss: the second hub in the same DC, then DRDC. Carrier-wide outage: Internet/LTE overlays carry everything. PF-02 failure: lab falls back to per-VRF tunnels; production design unchanged. |
 | Validation approach | PF-02 (Phase 8); LAB 2 tests T-08, T-09, T-10, T-16, T-18, T-26. |
 | Sources | RFC 6996, RFC 7432, RFC 8365, RFC 9136 (EVPN IP prefix routes); PF-01 evidence |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-014: Data-centre fabric and DR model
 
@@ -271,7 +271,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Spine or link loss: ECMP + BFD (≤ 1 s, [V] PF-01/01b). Leaf loss: multihoming or bond. Split brain at DR activation: activation requires PDC prefixes to be withdrawn first (procedure and automated check in Phase 10). |
 | Validation approach | PF-01, PF-01b (done); PF-04 (Phase 10); LAB 4 and LAB 6; tests T-11, T-12, T-19, T-20, T-21. |
 | Sources | RFC 7938, RFC 7432, RFC 8365, RFC 9135 (EVPN IRB), RFC 9136; evidence `18_.../Phase04/PF-01_evpn_run1.txt`, `PF-01b_silent_failure_run1.txt` |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-015: Macro-segmentation model
 
@@ -287,7 +287,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Firewall cluster failure isolates VRFs from each other (fail closed), not from their own services. Covered by firewall HA (PF-03). |
 | Validation approach | T-03, T-05, T-06, T-19, T-20 (segmentation tested from every zone). |
 | Sources | PCI DSS v4.0.1 Req. 1 and 11 [K]; CSCF v2026 1.1 [K]; EG-FinCSF guideline Zero-Trust Principles (S-025) |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-016: Routing-domain design and redistribution policy
 
@@ -303,7 +303,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Missing summary component: discard route prevents loops; monitoring alerts on aggregate state (T-15). Wrong advertisement from a branch: outbound prefix list blocks it (T-16). |
 | Validation approach | T-07, T-08, T-15, T-16; automated routing checks (TR-AUT-02). |
 | Sources | RFC 6996, RFC 5398, RFC 4271 |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-017: Internet edge and DR inbound strategy
 
@@ -319,7 +319,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | ISP loss: the other ISP carries traffic (T-10). Edge router loss: iBGP partner. PDC loss: prepended DRDC path becomes best after DR activation. |
 | Validation approach | T-10, T-13, T-21 in LAB 2 and LAB 6. |
 | Sources | RFC 4271; RFC 5398 (documentation ASNs); RFC 5737 |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-018: Guest Wi-Fi breakout
 
@@ -335,7 +335,7 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Internet transport down: guest service down (acceptable; not a banking service). |
 | Validation approach | T-06 in LAB 3: guest client reaches the Internet test host; every internal VRF unreachable. |
 | Sources | HLD §4, §8 |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |
 
 ## DEC-019: Management architecture and SWIFT secure zone
 
@@ -351,4 +351,4 @@ Every significant decision is recorded here in a fixed format. The status is one
 | Failure scenarios | Production down: OOB path used (T-14 variant). Jump server down: second jump server in the other DC. |
 | Validation approach | T-14, T-20, T-22, T-24, T-25 in LAB 5 and LAB 6. |
 | Sources | S-035, S-036 (CSCF v2026); S-025 (EG-FinCSF Remote Access Security guideline) |
-| Approval | **Proposed.** Owner approval needed before Phase 5. |
+| Approval | **Approved by the project owner on 2026-11-27** ("Approve all eight"), as proposed. |

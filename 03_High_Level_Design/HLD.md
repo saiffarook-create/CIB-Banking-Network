@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | Document ID | CIB-NET-HLD-P04-001 |
-| Version | 0.1 (proposed; owner approval of DEC-012 to DEC-019 required before Phase 5) |
+| Version | 1.0 (baseline; DEC-012 to DEC-019 approved by the project owner on 2026-11-27). Changes go through the decision log. |
 | Date | 2026-11-27 |
 | Inputs | BRD v1.0 and TRD v1.0 (`02_Business_Requirements/`), DEC-001 to DEC-011, feasibility tests PF-00, PF-01, PF-01b (`15_Testing/phase4/`) |
 | Diagram | `03_High_Level_Design/HLD_Overview.drawio` (editable) and `HLD_Overview.png` |
 
 **Tags:**
 
-- **[D]** a proposed design decision (logged as DEC-0xx).
+- **[D]** a design decision (logged as DEC-0xx; DEC-012 to DEC-019 approved).
 - **[A]** an engineering assumption.
 - **[V]** a fact verified by a test on this platform.
 
